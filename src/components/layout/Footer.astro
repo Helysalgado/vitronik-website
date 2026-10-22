@@ -1,9 +1,12 @@
 ---
+import Icon from "~/components/ui/Icon.astro"
+import Mark from "~/components/ui/Mark.astro"
 import { type Locale } from "~/config/locales"
 import { site } from "~/config/site"
 import { t } from "~/i18n/ui"
 import { showConsentBanner } from "~/lib/analytics"
 import { bf } from "~/lib/bf"
+import { localePath } from "~/lib/i18n"
 import type { SiteChrome } from "~/lib/routes"
 
 interface Props {
@@ -13,78 +16,134 @@ interface Props {
 
 const { chrome, locale } = Astro.props
 const year = new Date().getFullYear()
+const homeHref = localePath(locale, "")
+
+const legalHrefs = new Set(
+  [chrome.privacyHref, "/privacidad", "/terminos", "/cookies"].filter(Boolean),
+)
+const navLinks = chrome.footer.links.filter(
+  (item) => !legalHrefs.has(item.href),
+)
+const legalLinks = chrome.footer.links.filter((item) =>
+  legalHrefs.has(item.href),
+)
+
+function socialIcon(label: string): string | undefined {
+  const name = label.toLowerCase()
+  if (name.includes("facebook")) return "facebook"
+  if (name.includes("instagram")) return "instagram"
+  if (name.includes("correo") || name.includes("mail")) return "mail"
+  return undefined
+}
 ---
 
 <footer class="border-line bg-surface-muted border-t">
-  <div class="container-page grid gap-10 py-12 md:grid-cols-3">
-    <div class="md:col-span-2">
-      <p class="text-ink text-lg font-semibold">{site.name}</p>
-      <p
-        class="text-muted mt-2 max-w-md text-sm"
-        {...bf("chrome", "footer", "tagline", "copy")}
-      >
-        {chrome.footer.tagline}
-      </p>
-      <p class="text-muted mt-4 text-sm">
-        <a
-          href={`mailto:${chrome.contact.email}`}
-          class="hover:text-ink underline underline-offset-2"
+  <div class="container-page py-12">
+    <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-4">
+      <div>
+        <Mark href={homeHref} />
+        <p
+          class="text-muted mt-4 max-w-[194px] text-sm leading-5 whitespace-pre-line"
+          {...bf("chrome", "footer", "tagline", "copy")}
         >
-          {chrome.contact.email}
-        </a>
-        {chrome.contact.phone && <span class="mx-2">·</span>}
-        {chrome.contact.phone && (
-          <a
-            href={`tel:${chrome.contact.phone.replace(/\s+/g, "")}`}
-            class="hover:text-ink"
-          >
-            {chrome.contact.phone}
-          </a>
-        )}
-      </p>
-      {chrome.contact.address && (
-        <p class="text-muted mt-1 text-sm">{chrome.contact.address}</p>
-      )}
-    </div>
+          {chrome.footer.tagline}
+        </p>
+      </div>
 
-    <nav aria-label={t(locale, "a11y.footerNav")}>
-      <ul class="flex flex-col gap-2 text-sm">
-        {chrome.footer.links.map((item) => (
-          <li>
-            <a href={item.href} class="text-muted hover:text-ink">
-              {item.label}
-            </a>
-          </li>
-        ))}
-        {showConsentBanner && (
-          <li>
-            <button
-              type="button"
-              data-consent-open
-              class="text-muted hover:text-ink cursor-pointer"
-            >
-              {t(locale, "consent.settings")}
-            </button>
-          </li>
+      <nav aria-label={t(locale, "a11y.footerNav")}>
+        {chrome.footer.navHeading && (
+          <p class="text-ink text-lg leading-6 font-medium">
+            {chrome.footer.navHeading}
+          </p>
         )}
-        {chrome.social.map((item) => (
+        <ul class="mt-4 flex flex-col gap-2 text-sm leading-5">
+          {navLinks.map((item) => (
+            <li>
+              <a href={item.href} class="text-muted hover:text-ink">
+                {item.label}
+              </a>
+            </li>
+          ))}
+          {showConsentBanner && (
+            <li>
+              <button
+                type="button"
+                data-consent-open
+                class="text-muted hover:text-ink cursor-pointer"
+              >
+                {t(locale, "consent.settings")}
+              </button>
+            </li>
+          )}
+        </ul>
+      </nav>
+
+      {chrome.footer.programs && chrome.footer.programs.length > 0 && (
+        <div>
+          {chrome.footer.programsHeading && (
+            <p class="text-ink text-lg leading-6 font-medium">
+              {chrome.footer.programsHeading}
+            </p>
+          )}
+          <ul class="text-muted mt-4 flex flex-col gap-2 text-sm leading-5">
+            {chrome.footer.programs.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div>
+        {chrome.footer.socialHeading && (
+          <p class="text-ink text-lg leading-6 font-medium">
+            {chrome.footer.socialHeading}
+          </p>
+        )}
+        <ul class="mt-4 flex flex-wrap gap-3">
+          {chrome.social.map((item) => {
+            const icon = socialIcon(item.label)
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class="border-line text-ink hover:text-brand-700 flex size-8 items-center justify-center rounded-control border"
+                  rel="noopener me"
+                  target="_blank"
+                >
+                  {icon ? <Icon name={icon} class="size-4" /> : null}
+                  <span class={icon ? "sr-only" : undefined}>{item.label}</span>
+                </a>
+              </li>
+            )
+          })}
           <li>
             <a
-              href={item.href}
-              class="text-muted hover:text-ink"
-              rel="noopener me"
-              target="_blank"
+              href={`mailto:${chrome.contact.email}`}
+              class="border-line text-ink hover:text-brand-700 flex size-8 items-center justify-center rounded-control border"
             >
-              {item.label}
+              <Icon name="mail" class="size-4" />
+              <span class="sr-only">{chrome.contact.email}</span>
             </a>
           </li>
-        ))}
-      </ul>
-    </nav>
-  </div>
-  <div class="border-line border-t">
-    <p class="container-page text-muted py-5 text-xs">
-      {`© ${year} ${site.name}. ${chrome.footer.copyright}`}
-    </p>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-line mt-8 flex flex-col gap-3 border-t pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-muted text-sm leading-5">
+        {`© ${year} ${site.name}. ${chrome.footer.copyright}`}
+      </p>
+      {legalLinks.length > 0 && (
+        <ul class="flex flex-wrap gap-4 text-sm leading-5 font-medium">
+          {legalLinks.map((item) => (
+            <li>
+              <a href={item.href} class="text-muted hover:text-ink">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   </div>
 </footer>

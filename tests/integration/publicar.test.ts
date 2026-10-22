@@ -5,15 +5,24 @@
 import YAML from "yaml"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { createWorkspace, type Workspace } from "./workspace"
+import { createWorkspace, hasDemoHome, type Workspace } from "./workspace"
 
 const OUT = ".vercel/output/static"
+const demoPresent = hasDemoHome()
+
+function siteNameFrom(ws: Workspace): string {
+  const match = ws.read("src/config/site.ts").match(/name: "(.*?)"/)
+  if (!match) throw new Error("no se encontró site.name en src/config/site.ts")
+  return match[1]!
+}
 
 describe("Historia: como editor creo una página nueva y retiro una URL vieja", () => {
   let ws: Workspace
+  let siteName = ""
 
   beforeAll(() => {
     ws = createWorkspace()
+    siteName = siteNameFrom(ws)
     ws.write(
       "src/content/pages/es/servicios.yaml",
       `title: Servicios de diseño y desarrollo web
@@ -49,7 +58,7 @@ sections:
   it("la página se publica con su título, H1 y canonical", () => {
     const html = ws.read(`${OUT}/servicios/index.html`)
     expect(html).toContain(
-      "<title>Servicios de diseño y desarrollo web | Bin Astro Template</title>",
+      `<title>Servicios de diseño y desarrollo web | ${siteName}</title>`,
     )
     expect(html.match(/<h1[\s>]/g)).toHaveLength(1)
     expect(html).toContain(
@@ -195,15 +204,18 @@ This page explains the ${title.toLowerCase()} of this website.
     )
   })
 
-  it("la home compartida usa los mismos bf_id en ambos idiomas", () => {
-    const row = YAML.parse(
-      ws.read("binflow/surface-inventory.yaml"),
-    ).surfaces.find(
-      (item: { bf_id: string }) => item.bf_id === "home.hero.heading",
-    )
-    expect(row.locales).toEqual(["es", "en"])
-    expect(row.path).toBe("src/content/pages/{locale}/index.yaml")
-  })
+  it.skipIf(!demoPresent)(
+    "la home compartida usa los mismos bf_id en ambos idiomas",
+    () => {
+      const row = YAML.parse(
+        ws.read("binflow/surface-inventory.yaml"),
+      ).surfaces.find(
+        (item: { bf_id: string }) => item.bf_id === "home.hero.heading",
+      )
+      expect(row.locales).toEqual(["es", "en"])
+      expect(row.path).toBe("src/content/pages/{locale}/index.yaml")
+    },
+  )
 
   it("SEO y BSI pasan con dos idiomas", () => {
     for (const script of ["scripts/check-seo.mjs", "scripts/check-bsi.mjs"]) {

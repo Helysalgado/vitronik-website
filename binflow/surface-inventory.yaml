@@ -3,7 +3,7 @@
 # Los locators apuntan a ids estables de sección, nunca a índices sections[n].
 # Guía: docs/guias/binflow.md
 version: 1
-project_key: bin-astro-template
+project_key: vitronik
 surfaces:
   - bf_id: gracias.mensaje.shell
     kind: container
@@ -72,174 +72,555 @@ surfaces:
     sample: Volver al inicio
     deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
     notes: "Componente: src/components/sections/SectionCta.astro"
-  - bf_id: home.hero.shell
+  - bf_id: home.presentacion.shell
     kind: container
     area: home
-    section: hero
+    section: presentacion
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.hero
+    locator: github:src/content/pages/es/index.yaml#sections.presentacion
     locales:
       - es
     publication_target: github_content
     sample: ""
     notes: "Componente: src/components/sections/SectionHero.astro"
-  - bf_id: home.hero.eyebrow
+  - bf_id: home.presentacion.eyebrow
     kind: copy
     area: home
-    section: hero
+    section: presentacion
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.hero.eyebrow
+    locator: github:src/content/pages/es/index.yaml#sections.presentacion.eyebrow
     locales:
       - es
     publication_target: github_content
-    sample: Contenido de ejemplo
+    sample: VITRONIK · TECMILENIO · PROGRAMAS FIRST
     notes: "Componente: src/components/sections/SectionHero.astro"
-  - bf_id: home.hero.heading
+  - bf_id: home.presentacion.heading
     kind: style_target
     area: home
-    section: hero
+    section: presentacion
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.hero.heading
+    locator: github:src/content/pages/es/index.yaml#sections.presentacion.heading
     locales:
       - es
     publication_target: github_content
-    sample: Esta página es relleno y se va a borrar
+    sample: Robótica educativa en San Luis Potosí
     notes: "Componente: src/components/sections/SectionHero.astro"
-  - bf_id: home.hero.body
+  - bf_id: home.presentacion.body
     kind: copy
     area: home
-    section: hero
+    section: presentacion
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.hero.body
+    locator: github:src/content/pages/es/index.yaml#sections.presentacion.body
     locales:
       - es
     publication_target: github_content
-    sample: Es la portada de demostración de Bin Astro Template. Sirve para ver cómo se arma una página con bloques antes de diseñar el sitio real. Cuando le pidas a tu agente de IA "crea el home", este contenido se elimina.
+    sample: Somos Vitronik, el equipo de robótica de Tecmilenio San Luis Potosí. Aprendemos tecnología, ingeniería y valores mediante programas FIRST, con trabajo en equipo e impacto social.
     notes: "Componente: src/components/sections/SectionHero.astro"
-  - bf_id: home.hero.image
+  - bf_id: home.presentacion.image
     kind: image
     area: home
-    section: hero
+    section: presentacion
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.hero.image.src
+    locator: github:src/content/pages/es/index.yaml#sections.presentacion.image.src
     locales:
       - es
     publication_target: github_content
-    sample: ../../../assets/images/demo-hero.jpg
-    alt_locator: github:src/content/pages/es/index.yaml#sections.hero.image.alt
+    sample: ../../../assets/images/vitronik-robotica-educativa.avif
+    alt_locator: github:src/content/pages/es/index.yaml#sections.presentacion.image.alt
     presentation: img
     notes: "Componente: src/components/sections/SectionHero.astro"
-  - bf_id: home.hero.cta
+  - bf_id: home.presentacion.cta
     kind: chrome_denied
     area: home
-    section: hero
+    section: presentacion
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.hero.cta
+    locator: github:src/content/pages/es/index.yaml#sections.presentacion.cta
     locales:
       - es
     publication_target: github_content
-    sample: Ver las dos formas de diseñar
+    sample: Conocer los equipos
     deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
     notes: "Componente: src/components/sections/SectionHero.astro"
-  - bf_id: home.hero.secondaryCta
+  - bf_id: home.presentacion.secondaryCta
     kind: chrome_denied
     area: home
-    section: hero
+    section: presentacion
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.hero.secondaryCta
+    locator: github:src/content/pages/es/index.yaml#sections.presentacion.secondaryCta
     locales:
       - es
     publication_target: github_content
-    sample: Qué pedirle al agente
+    sample: Explorar proyectos sociales
     deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
     notes: "Componente: src/components/sections/SectionHero.astro"
-  - bf_id: home.como-disenar.shell
+  - bf_id: home.trayectoria.shell
     kind: container
     area: home
-    section: como-disenar
+    section: trayectoria
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.como-disenar
+    locator: github:src/content/pages/es/index.yaml#sections.trayectoria
     locales:
       - es
     publication_target: github_content
     sample: ""
-    notes: "Componente: src/components/sections/SectionFeatures.astro"
-  - bf_id: home.como-disenar.eyebrow
-    kind: copy
-    area: home
-    section: como-disenar
-    path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.como-disenar.eyebrow
-    locales:
-      - es
-    publication_target: github_content
-    sample: Dos caminos
-    notes: "Componente: src/components/sections/SectionFeatures.astro"
-  - bf_id: home.como-disenar.heading
-    kind: style_target
-    area: home
-    section: como-disenar
-    path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.como-disenar.heading
-    locales:
-      - es
-    publication_target: github_content
-    sample: Dos formas de diseñar tu sitio
-    notes: "Componente: src/components/sections/SectionFeatures.astro"
-  - bf_id: home.como-disenar.body
-    kind: copy
-    area: home
-    section: como-disenar
-    path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.como-disenar.body
-    locales:
-      - es
-    publication_target: github_content
-    sample: Elige una. En las dos, el contenido termina en archivos YAML de src/content/ y el código pasa las mismas revisiones automáticas.
-    notes: "Componente: src/components/sections/SectionFeatures.astro"
-  - bf_id: home.siguiente-paso.shell
+    notes: "Componente: src/components/sections/SectionMetrics.astro"
+  - bf_id: home.equipos.shell
     kind: container
     area: home
-    section: siguiente-paso
+    section: equipos
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.siguiente-paso
+    locator: github:src/content/pages/es/index.yaml#sections.equipos
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.equipos.eyebrow
+    kind: copy
+    area: home
+    section: equipos
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.equipos.eyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: Equipos
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.equipos.heading
+    kind: style_target
+    area: home
+    section: equipos
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.equipos.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Cuatro equipos, una misma pasión por aprender
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.equipos.body
+    kind: copy
+    area: home
+    section: equipos
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.equipos.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: Conoce nuestros equipos y descubre cómo cada programa FIRST conecta la tecnología con el trabajo en equipo.
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.equipos.cta
+    kind: chrome_denied
+    area: home
+    section: equipos
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.equipos.cta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Explorar Equipos
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.equipos.secondaryCta
+    kind: chrome_denied
+    area: home
+    section: equipos
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.equipos.secondaryCta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Consultar reclutamiento en Contacto
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.proyectos-sociales.shell
+    kind: container
+    area: home
+    section: proyectos-sociales
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.proyectos-sociales
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.proyectos-sociales.eyebrow
+    kind: copy
+    area: home
+    section: proyectos-sociales
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.proyectos-sociales.eyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: Proyectos sociales
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.proyectos-sociales.heading
+    kind: style_target
+    area: home
+    section: proyectos-sociales
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.proyectos-sociales.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: La robótica también transforma nuestra comunidad
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.proyectos-sociales.body
+    kind: copy
+    area: home
+    section: proyectos-sociales
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.proyectos-sociales.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Llevamos lo que aprendemos más allá de la competencia: talleres, demostraciones, mentoría y pláticas para acercar a más personas a STEM."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.proyectos-sociales.cta
+    kind: chrome_denied
+    area: home
+    section: proyectos-sociales
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.proyectos-sociales.cta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Conocer Proyectos
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.proyectos-sociales.secondaryCta
+    kind: chrome_denied
+    area: home
+    section: proyectos-sociales
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.proyectos-sociales.secondaryCta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Solicitar colaboración en Contacto
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.proyectos-sociales.footnote
+    kind: copy
+    area: home
+    section: proyectos-sociales
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.proyectos-sociales.footnote
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Escuelas, universidades y organizaciones: conozcan nuestras iniciativas y conversemos sobre cómo colaborar."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.temporadas.shell
+    kind: container
+    area: home
+    section: temporadas
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.temporadas
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionSplit-points.astro"
+  - bf_id: home.temporadas.eyebrow
+    kind: copy
+    area: home
+    section: temporadas
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.temporadas.eyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: Temporadas
+    notes: "Componente: src/components/sections/SectionSplit-points.astro"
+  - bf_id: home.temporadas.heading
+    kind: style_target
+    area: home
+    section: temporadas
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.temporadas.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Cada competencia deja un aprendizaje
+    notes: "Componente: src/components/sections/SectionSplit-points.astro"
+  - bf_id: home.temporadas.body
+    kind: copy
+    area: home
+    section: temporadas
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.temporadas.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Explora el archivo de temporadas de nuestros equipos: competencias, resultados y experiencias que forman parte de nuestra trayectoria en FIRST."
+    notes: "Componente: src/components/sections/SectionSplit-points.astro"
+  - bf_id: home.temporadas.cta
+    kind: chrome_denied
+    area: home
+    section: temporadas
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.temporadas.cta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Explorar el archivo de Temporadas
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionSplit-points.astro"
+  - bf_id: home.comunidad.shell
+    kind: container
+    area: home
+    section: comunidad
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.comunidad
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.comunidad.eyebrow
+    kind: copy
+    area: home
+    section: comunidad
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.comunidad.eyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: Comunidad
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.comunidad.heading
+    kind: style_target
+    area: home
+    section: comunidad
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.comunidad.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Conocimiento que se comparte, equipos que crecen
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.comunidad.body
+    kind: copy
+    area: home
+    section: comunidad
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.comunidad.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Una caja de herramientas para ingeniería y administración: mecánica, programación, electrónica, patrocinios y comunicación."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.comunidad.cta
+    kind: chrome_denied
+    area: home
+    section: comunidad
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.comunidad.cta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Explorar recursos en Comunidad
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.comunidad.footnote
+    kind: copy
+    area: home
+    section: comunidad
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.comunidad.footnote
+    locales:
+      - es
+    publication_target: github_content
+    sample: "También: Proceso de Diseño Iterativo, Checklist Pre-Competencia y Manual de Comunicación y Redes Sociales."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.blog.shell
+    kind: container
+    area: home
+    section: blog
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.blog
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.blog.eyebrow
+    kind: copy
+    area: home
+    section: blog
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.blog.eyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: Blog
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.blog.heading
+    kind: style_target
+    area: home
+    section: blog
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.blog.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Historias de nuestro trabajo en equipo
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.blog.body
+    kind: copy
+    area: home
+    section: blog
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.blog.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Competencia, aprendizaje y colaboración: conoce estas publicaciones destacadas de Vitronik."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.blog.cta
+    kind: chrome_denied
+    area: home
+    section: blog
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.blog.cta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Ver publicaciones del Blog
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.preguntas-frecuentes.shell
+    kind: container
+    area: home
+    section: preguntas-frecuentes
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.preguntas-frecuentes
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionFaq.astro"
+  - bf_id: home.preguntas-frecuentes.eyebrow
+    kind: copy
+    area: home
+    section: preguntas-frecuentes
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.preguntas-frecuentes.eyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: Preguntas frecuentes
+    notes: "Componente: src/components/sections/SectionFaq.astro"
+  - bf_id: home.preguntas-frecuentes.heading
+    kind: style_target
+    area: home
+    section: preguntas-frecuentes
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.preguntas-frecuentes.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Encuentra por dónde empezar
+    notes: "Componente: src/components/sections/SectionFaq.astro"
+  - bf_id: home.patrocinadores.shell
+    kind: container
+    area: home
+    section: patrocinadores
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.patrocinadores
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionLogos.astro"
+  - bf_id: home.patrocinadores.heading
+    kind: style_target
+    area: home
+    section: patrocinadores
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.patrocinadores.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Nuestros patrocinadores
+    notes: "Componente: src/components/sections/SectionLogos.astro"
+  - bf_id: home.contacto.shell
+    kind: container
+    area: home
+    section: contacto
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.contacto
     locales:
       - es
     publication_target: github_content
     sample: ""
     notes: "Componente: src/components/sections/SectionCta.astro"
-  - bf_id: home.siguiente-paso.heading
-    kind: style_target
-    area: home
-    section: siguiente-paso
-    path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.siguiente-paso.heading
-    locales:
-      - es
-    publication_target: github_content
-    sample: Pídele a tu agente "crea el home"
-    notes: "Componente: src/components/sections/SectionCta.astro"
-  - bf_id: home.siguiente-paso.body
+  - bf_id: home.contacto.eyebrow
     kind: copy
     area: home
-    section: siguiente-paso
+    section: contacto
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.siguiente-paso.body
+    locator: github:src/content/pages/es/index.yaml#sections.contacto.eyebrow
     locales:
       - es
     publication_target: github_content
-    sample: Te preguntará qué camino prefieres, borrará esta portada de ejemplo y construirá la real contigo.
+    sample: Contacto
     notes: "Componente: src/components/sections/SectionCta.astro"
-  - bf_id: home.siguiente-paso.cta
+  - bf_id: home.contacto.heading
+    kind: style_target
+    area: home
+    section: contacto
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.contacto.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Construyamos el siguiente paso
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: home.contacto.body
+    kind: copy
+    area: home
+    section: contacto
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.contacto.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: ¿Quieres conocer los equipos o colaborar con Vitronik? Estudiantes, familias, instituciones y empresas tienen un punto de encuentro en Contacto.
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: home.contacto.email
+    kind: copy
+    area: home
+    section: contacto
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.contacto.email
+    locales:
+      - es
+    publication_target: github_content
+    sample: 6170vitronik@gmail.com
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: home.contacto.location
+    kind: copy
+    area: home
+    section: contacto
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.contacto.location
+    locales:
+      - es
+    publication_target: github_content
+    sample: Tecmilenio San Luis Potosí
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: home.contacto.cta
     kind: chrome_denied
     area: home
-    section: siguiente-paso
+    section: contacto
     path: src/content/pages/es/index.yaml
-    locator: github:src/content/pages/es/index.yaml#sections.siguiente-paso.cta
+    locator: github:src/content/pages/es/index.yaml#sections.contacto.cta
     locales:
       - es
     publication_target: github_content
-    sample: Leer la guía de diseño
+    sample: Ir a Contacto
     deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
     notes: "Componente: src/components/sections/SectionCta.astro"
   - bf_id: privacidad.document.shell
@@ -309,5 +690,5 @@ surfaces:
     locales:
       - es
     publication_target: github_content
-    sample: Sitio construido con Astro, rápido, accesible y fácil de mantener.
+    sample: "Equipo de robótica del Tecmilenio San Luis Potosí Competitivo en programas FIRST: FRC, FTC y FLL"
     notes: "Componente: src/components/layout/Footer.astro"

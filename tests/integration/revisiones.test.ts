@@ -1,11 +1,16 @@
 /**
  * Cada revisión automática detecta el error que promete detectar, y deja
  * pasar el caso correcto. Se prueban sobre una copia temporal del repo.
+ *
+ * Algunas aserciones usan ids de la portada demo (`como-disenar`, `home.hero`);
+ * si el demo ya no está, esas pruebas se saltan.
  */
 import YAML from "yaml"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 
-import { createWorkspace, type Workspace } from "./workspace"
+import { createWorkspace, hasDemoHome, type Workspace } from "./workspace"
+
+const demoPresent = hasDemoHome()
 
 let ws: Workspace
 
@@ -44,14 +49,17 @@ describe("Historia: como editor agrego una sección y Binflow se entera", () => 
     expect(ws.run("scripts/check-bsi.mjs").status).toBe(0)
   })
 
-  it("renombrar el id de una sección sin sincronizar rompe check:bsi", () => {
-    ws.edit("src/content/pages/es/index.yaml", (yaml) =>
-      yaml.replace("id: como-disenar", "id: lo-que-hacemos"),
-    )
-    expect(ws.run("scripts/check-bsi.mjs").status).not.toBe(0)
-  })
+  it.skipIf(!demoPresent)(
+    "renombrar el id de una sección sin sincronizar rompe check:bsi",
+    () => {
+      ws.edit("src/content/pages/es/index.yaml", (yaml) =>
+        yaml.replace("id: como-disenar", "id: lo-que-hacemos"),
+      )
+      expect(ws.run("scripts/check-bsi.mjs").status).not.toBe(0)
+    },
+  )
 
-  it("bsi:sync conserva las notas escritas a mano", () => {
+  it.skipIf(!demoPresent)("bsi:sync conserva las notas escritas a mano", () => {
     ws.edit("binflow/surface-inventory.yaml", (yaml) => {
       const doc = YAML.parse(yaml)
       const row = doc.surfaces.find(
@@ -70,10 +78,7 @@ describe("Historia: como editor agrego una sección y Binflow se entera", () => 
 describe("Protecciones del contenido", () => {
   it("check:placeholders bloquea texto de relleno", () => {
     ws.edit("src/content/pages/es/index.yaml", (yaml) =>
-      yaml.replace(
-        "heading: Dos formas de diseñar tu sitio",
-        "heading: Lorem ipsum dolor sit amet",
-      ),
+      yaml.replace(/^( {4}heading: ).+$/m, "$1Lorem ipsum dolor sit amet"),
     )
     const result = ws.run("scripts/check-content-placeholders.mjs")
     expect(result.status).not.toBe(0)

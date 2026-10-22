@@ -1,0 +1,71 @@
+---
+import ButtonLink from "~/components/ui/ButtonLink.astro"
+import Heading from "~/components/ui/Heading.astro"
+import Icon from "~/components/ui/Icon.astro"
+import { bf } from "~/lib/bf"
+
+import type { SectionProps } from "./registry"
+
+type Props = SectionProps<"points">
+
+const { id, area, isFirst, eyebrow, heading, body, cta, points } = Astro.props
+---
+
+<section id={id} class="py-16" {...bf(area, id, "shell", "container")}>
+  <div class="container-page grid items-start gap-10 md:grid-cols-[1.31fr_1fr]">
+    <div class="flex flex-col gap-4">
+      <div class="contents">
+        {eyebrow && (
+          <p
+            class="text-brand-600 text-xs leading-4 font-medium"
+            {...bf(area, id, "eyebrow", "copy")}
+          >
+            {eyebrow}
+          </p>
+        )}
+        <Heading
+          isFirst={isFirst}
+          class="text-ink text-2xl leading-8 font-semibold tracking-tight"
+          {...bf(area, id, "heading", "style_target")}
+        >
+          {heading}
+        </Heading>
+        {body && (
+          <p
+            class="text-muted text-base leading-6"
+            {...bf(area, id, "body", "copy")}
+          >
+            {body}
+          </p>
+        )}
+      </div>
+      {cta && (
+        <ButtonLink
+          href={cta.href}
+          class="self-start"
+          {...bf(area, id, "cta", "chrome_denied")}
+        >
+          {cta.label}
+        </ButtonLink>
+      )}
+    </div>
+    <ul class="bg-brand-50 flex flex-col gap-6 rounded-card p-6">
+      {points.map((point) => (
+        <li class="flex items-start gap-4">
+          {point.icon && (
+            <Icon
+              name={point.icon}
+              class="text-brand-600 mt-0.5 size-6 shrink-0"
+            />
+          )}
+          <div>
+            <h3 class="text-ink text-xl leading-7 font-medium">
+              {point.title}
+            </h3>
+            <p class="text-muted text-sm leading-5">{point.body}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

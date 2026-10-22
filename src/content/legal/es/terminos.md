@@ -4,8 +4,6 @@ description: Condiciones de uso de este sitio web y de la información que se pu
 updatedAt: 2026-09-28
 ---
 
-> **Plantilla de referencia.** Este texto es un punto de partida. Antes de publicar el sitio, créalo con la skill `textos-legales`.
-
 ## Uso del sitio
 
 Al navegar por este sitio aceptas usarlo de forma lícita y sin afectar su funcionamiento ni los derechos de terceros.

@@ -20,8 +20,10 @@ export function sectionToText(section: SectionData): string {
     case "faq":
       return [
         section.heading,
-        ...section.items.map(
-          (item) => `P: ${item.question}\nR: ${item.answer}`,
+        ...section.items.map((item) =>
+          [`P: ${item.question}`, `R: ${item.answer}`, item.link?.label]
+            .filter(Boolean)
+            .join("\n"),
         ),
       ].join("\n\n")
     case "cta":
@@ -30,5 +32,32 @@ export function sectionToText(section: SectionData): string {
       return [section.heading, section.body].filter(Boolean).join("\n\n")
     case "prose":
       return [section.heading, section.body].filter(Boolean).join("\n\n")
+    case "metrics":
+      return section.items
+        .map((item) => `${item.value} ${item.label}`)
+        .join("\n")
+    case "cards":
+      return [
+        section.heading,
+        section.body,
+        ...section.items.map((item) =>
+          [item.badge, item.title, item.body, item.meta, item.author]
+            .filter(Boolean)
+            .join(" — "),
+        ),
+        section.footnote,
+      ]
+        .filter(Boolean)
+        .join("\n")
+    case "points":
+      return [
+        section.heading,
+        section.body,
+        ...section.points.map((point) => `- ${point.title}: ${point.body}`),
+      ]
+        .filter(Boolean)
+        .join("\n")
+    case "logos":
+      return section.heading
   }
 }

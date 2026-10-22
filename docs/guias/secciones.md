@@ -123,6 +123,47 @@ sección no aparece y no deja huecos.
 | `heading` | sí          | Título      |
 | `body`    | no          | Texto       |
 
+### `metrics` — Cifras
+
+Franja de indicadores (valor + etiqueta).
+
+| Campo   | Obligatorio | Descripción                 |
+| ------- | ----------- | --------------------------- |
+| `items` | sí (1 a 6)  | Lista de `{ value, label }` |
+
+### `cards` — Cuadrícula de tarjetas
+
+Equipos, proyectos, recursos o publicaciones con el mismo patrón visual.
+
+| Campo          | Obligatorio | Descripción                      |
+| -------------- | ----------- | -------------------------------- |
+| `eyebrow`      | no          | Etiqueta de sección              |
+| `heading`      | sí          | Título                           |
+| `body`         | no          | Introducción                     |
+| `items`        | sí (1 a 12) | `{ badge?, title, body, meta? }` |
+| `cta`          | no          | Botón principal                  |
+| `secondaryCta` | no          | Botón secundario                 |
+| `footnote`     | no          | Nota al pie del bloque           |
+
+### `points` — Texto con lista de puntos
+
+Columna de texto (y botón) junto a una lista de `{ title, body }`.
+
+| Campo     | Obligatorio | Descripción                |
+| --------- | ----------- | -------------------------- |
+| `eyebrow` | no          | Etiqueta de sección        |
+| `heading` | sí          | Título                     |
+| `body`    | no          | Introducción               |
+| `cta`     | no          | Botón                      |
+| `points`  | sí (1 a 6)  | Lista de `{ title, body }` |
+
+### `logos` — Franja de logotipos
+
+| Campo     | Obligatorio | Descripción             |
+| --------- | ----------- | ----------------------- |
+| `heading` | sí          | Título                  |
+| `items`   | sí (1 a 12) | Imágenes `{ src, alt }` |
+
 ## Cómo está construida una sección
 
 Este es el patrón que el template aporta y que siguen tanto los tipos de arranque como los que

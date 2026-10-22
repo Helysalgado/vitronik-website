@@ -1,0 +1,29 @@
+---
+/**
+ * Marca del frame: cuadrado azul con la inicial y el nombre del sitio.
+ * La inicial es decorativa; el nombre es el texto accesible.
+ */
+import { site } from "~/config/site"
+
+interface Props {
+  href?: string
+  class?: string
+}
+
+const { href, class: className } = Astro.props
+const Tag = href ? "a" : "div"
+const initial = site.name.slice(0, 1)
+---
+
+<Tag
+  {...(href ? { href } : {})}
+  class:list={["inline-flex items-center gap-3", className]}
+>
+  <span
+    aria-hidden="true"
+    class="bg-brand-600 text-ink-inverse flex size-10 items-center justify-center rounded-field text-base leading-6 font-bold"
+  >
+    {initial}
+  </span>
+  <span class="text-ink text-xl leading-7 font-bold">{site.name}</span>
+</Tag>

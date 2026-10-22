@@ -59,6 +59,20 @@ describe("Historia: el agente revisa qué datos recaba el sitio", () => {
 
   it("un texto legal adaptado se publica sin avisos de borrador", () => {
     ws.write("template.lock.json", "{}")
+    // Si el sitio ya quitó el aviso de plantilla, lo reinsertamos para probar
+    // el ciclo completo (bloqueo → adaptación → paso).
+    if (
+      !/> \*\*Plantilla de referencia\.\*\*/.test(
+        ws.read("src/content/legal/es/privacidad.md"),
+      )
+    ) {
+      ws.edit("src/content/legal/es/privacidad.md", (md) =>
+        md.replace(
+          /^---\n([\s\S]*?)---\n/,
+          "---\n$1---\n\n> **Plantilla de referencia.** Texto de prueba para la revisión.\n",
+        ),
+      )
+    }
     const before = ws.run("scripts/check-content-placeholders.mjs")
     expect(before.output).toMatch(
       /privacidad\.md:\d+: aviso legal de plantilla/,

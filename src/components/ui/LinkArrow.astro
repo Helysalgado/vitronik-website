@@ -1,0 +1,27 @@
+---
+import type { HTMLAttributes } from "astro/types"
+
+import Icon from "./Icon.astro"
+
+type Props = HTMLAttributes<"a"> & {
+  href: string
+  tone?: "brand" | "inverse"
+}
+
+const { href, tone = "brand", class: className, ...rest } = Astro.props
+const isExternal = /^https?:\/\//.test(href)
+---
+
+<a
+  href={href}
+  class:list={[
+    "inline-flex items-center gap-2 text-sm leading-5 font-medium",
+    tone === "inverse" ? "text-white" : "text-brand-600",
+    className,
+  ]}
+  {...(isExternal ? { rel: "noopener", target: "_blank" } : {})}
+  {...rest}
+>
+  <slot />
+  <Icon name="arrow-right" class="size-4" />
+</a>

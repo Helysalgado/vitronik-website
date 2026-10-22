@@ -89,6 +89,13 @@ const siteChrome = defineCollection({
         tagline: z.string().min(1),
         links: z.array(linkSchema),
         copyright: z.string().min(1),
+        /** Título de la columna de navegación (si no, no se muestra título). */
+        navHeading: z.string().min(1).optional(),
+        /** Programas que se listan en el pie, como texto (no son enlaces). */
+        programsHeading: z.string().min(1).optional(),
+        programs: z.array(z.string().min(1)).optional(),
+        /** Título de la columna de redes. */
+        socialHeading: z.string().min(1).optional(),
       }),
       contact: z.object({
         email: z.email(),

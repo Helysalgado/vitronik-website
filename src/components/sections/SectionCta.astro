@@ -1,41 +1,109 @@
 ---
 import ButtonLink from "~/components/ui/ButtonLink.astro"
 import Heading from "~/components/ui/Heading.astro"
+import Icon from "~/components/ui/Icon.astro"
 import { bf } from "~/lib/bf"
 
 import type { SectionProps } from "./registry"
 
 type Props = SectionProps<"cta">
 
-const { id, area, isFirst, heading, body, cta } = Astro.props
+const {
+  id,
+  area,
+  isFirst,
+  variant,
+  eyebrow,
+  heading,
+  body,
+  email,
+  location,
+  cta,
+} = Astro.props
+const panel = variant === "panel"
 ---
 
-<section id={id} class="py-16 md:py-24" {...bf(area, id, "shell", "container")}>
+<section id={id} class="py-16" {...bf(area, id, "shell", "container")}>
   <div class="container-page">
-    <div class="bg-surface-inverse text-ink-inverse rounded-card px-6 py-14 text-center sm:px-16">
-      <Heading
-        isFirst={isFirst}
-        class="text-3xl font-bold tracking-tight text-balance sm:text-4xl"
-        {...bf(area, id, "heading", "style_target")}
-      >
-        {heading}
-      </Heading>
-      {body && (
-        <p
-          class="mx-auto mt-4 max-w-2xl text-lg opacity-80"
-          {...bf(area, id, "body", "copy")}
+    <div
+      class:list={[
+        "rounded-card",
+        panel
+          ? "bg-brand-50 grid items-start gap-10 p-8 md:grid-cols-[minmax(0,1fr)_290px]"
+          : "bg-surface-inverse text-ink-inverse px-6 py-14 text-center sm:px-16",
+      ]}
+    >
+      <div class:list={[panel && "flex flex-col gap-3"]}>
+        {eyebrow && (
+          <p
+            class:list={[
+              panel
+                ? "text-brand-600 text-xs leading-4 font-medium"
+                : "text-sm font-medium opacity-80",
+            ]}
+            {...bf(area, id, "eyebrow", "copy")}
+          >
+            {eyebrow}
+          </p>
+        )}
+        <Heading
+          isFirst={isFirst}
+          class:list={[
+            panel
+              ? "text-ink text-2xl leading-8 font-semibold tracking-tight"
+              : "text-3xl font-bold tracking-tight text-balance sm:text-4xl",
+          ]}
+          {...bf(area, id, "heading", "style_target")}
         >
-          {body}
-        </p>
-      )}
-      <ButtonLink
-        href={cta.href}
-        variant="inverse"
-        class="mt-8"
-        {...bf(area, id, "cta", "chrome_denied")}
-      >
-        {cta.label}
-      </ButtonLink>
+          {heading}
+        </Heading>
+        {body && (
+          <p
+            class:list={[
+              panel
+                ? "text-muted max-w-xl text-base leading-6"
+                : "mx-auto mt-4 max-w-2xl text-lg whitespace-pre-line opacity-80",
+            ]}
+            {...bf(area, id, "body", "copy")}
+          >
+            {body}
+          </p>
+        )}
+      </div>
+      <div class:list={[panel && "flex flex-col items-start gap-4"]}>
+        <ButtonLink
+          href={cta.href}
+          variant={panel ? "primary" : "inverse"}
+          class:list={[!panel && "mt-8"]}
+          {...bf(area, id, "cta", "chrome_denied")}
+        >
+          {cta.label}
+        </ButtonLink>
+        {email && (
+          <a
+            href={`mailto:${email}`}
+            class:list={[
+              panel
+                ? "text-ink inline-flex items-center gap-2 text-sm leading-5"
+                : "mt-4 inline-flex items-center justify-center gap-2",
+            ]}
+            {...bf(area, id, "email", "copy")}
+          >
+            {panel && <Icon name="mail" class="text-brand-600 size-[18px]" />}
+            {email}
+          </a>
+        )}
+        {location && (
+          <p
+            class:list={[
+              panel ? "text-muted text-sm leading-5" : "mt-2 opacity-80",
+            ]}
+            {...bf(area, id, "location", "copy")}
+          >
+            {location}
+          </p>
+        )}
+      </div>
     </div>
   </div>
 </section>

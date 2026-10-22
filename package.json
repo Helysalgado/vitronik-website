@@ -1,8 +1,8 @@
 {
-  "name": "bin-astro-template",
-  "displayName": "Bin Astro Template",
+  "name": "vitronik",
+  "displayName": "Vitronik",
   "version": "0.1.0",
-  "description": "Template Astro sin CMS: contenido en Git, SEO completo, calidad automatizada y listo para Binflow (BSI).",
+  "description": "Sitio web de Vitronik.",
   "private": true,
   "license": "MIT",
   "type": "module",
