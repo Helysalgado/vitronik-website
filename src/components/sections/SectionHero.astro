@@ -3,6 +3,7 @@ import { Image } from "astro:assets"
 
 import ButtonLink from "~/components/ui/ButtonLink.astro"
 import Heading from "~/components/ui/Heading.astro"
+import LinkArrow from "~/components/ui/LinkArrow.astro"
 import { bf } from "~/lib/bf"
 
 import type { SectionProps } from "./registry"
@@ -13,16 +14,26 @@ const { id, area, isFirst, eyebrow, heading, body, image, cta, secondaryCta } =
   Astro.props
 ---
 
-<section
-  id={id}
-  class="bg-surface-muted"
-  {...bf(area, id, "shell", "container")}
->
-  <div class="container-page grid items-center gap-12 py-16 md:py-24 lg:grid-cols-2">
-    <div>
+{image ? (
+  <section
+    id={id}
+    class="relative min-h-[490px] overflow-hidden"
+    {...bf(area, id, "shell", "container")}
+  >
+    <Image
+      src={image.src}
+      alt={image.alt}
+      widths={[640, 960, 1280, 1840]}
+      sizes="100vw"
+      priority={isFirst}
+      class="absolute inset-0 size-full object-cover"
+      {...bf(area, id, "image", "image", { presentation: "img" })}
+    />
+    <div class="hero-scrim absolute inset-0" aria-hidden="true" />
+    <div class="container-page relative flex min-h-[490px] flex-col gap-6 py-12">
       {eyebrow && (
         <p
-          class="text-brand-700 text-sm font-semibold tracking-wide uppercase"
+          class="text-sm leading-5 font-semibold text-white"
           {...bf(area, id, "eyebrow", "copy")}
         >
           {eyebrow}
@@ -30,21 +41,26 @@ const { id, area, isFirst, eyebrow, heading, body, image, cta, secondaryCta } =
       )}
       <Heading
         isFirst={isFirst}
-        class="text-ink mt-3 text-4xl font-bold tracking-tight text-balance sm:text-5xl"
+        class="max-w-[700px] text-[2rem] leading-10 font-bold tracking-tight text-balance text-white sm:text-[48px] sm:leading-[56px]"
         {...bf(area, id, "heading", "style_target")}
       >
         {heading}
       </Heading>
       {body && (
         <p
-          class="text-muted mt-6 max-w-xl text-lg leading-8"
+          class="max-w-[620px] text-lg leading-7 text-white"
           {...bf(area, id, "body", "copy")}
         >
           {body}
         </p>
       )}
+      {image.caption && (
+        <p class="sr-only" {...bf(area, id, "caption", "copy")}>
+          {image.caption}
+        </p>
+      )}
       {(cta || secondaryCta) && (
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="flex flex-wrap items-center gap-6">
           {cta && (
             <ButtonLink
               href={cta.href}
@@ -54,37 +70,44 @@ const { id, area, isFirst, eyebrow, heading, body, image, cta, secondaryCta } =
             </ButtonLink>
           )}
           {secondaryCta && (
-            <ButtonLink
+            <LinkArrow
               href={secondaryCta.href}
-              variant="secondary"
+              tone="inverse"
               {...bf(area, id, "secondaryCta", "chrome_denied")}
             >
               {secondaryCta.label}
-            </ButtonLink>
+            </LinkArrow>
           )}
         </div>
       )}
     </div>
-    {image && (
-      <figure>
-        <Image
-          src={image.src}
-          alt={image.alt}
-          widths={[480, 768, 1024, 1280]}
-          sizes="(min-width: 1024px) 50vw, 100vw"
-          priority={isFirst}
-          class="rounded-card aspect-[4/3] w-full object-cover shadow-xl"
-          {...bf(area, id, "image", "image", { presentation: "img" })}
-        />
-        {image.caption && (
-          <figcaption
-            class="text-muted mt-3 text-sm"
-            {...bf(area, id, "caption", "copy")}
-          >
-            {image.caption}
-          </figcaption>
-        )}
-      </figure>
-    )}
-  </div>
-</section>
+  </section>
+) : (
+  <section id={id} class="py-16" {...bf(area, id, "shell", "container")}>
+    <div class="container-page">
+      {eyebrow && (
+        <p
+          class="text-brand-600 text-sm leading-5 font-semibold"
+          {...bf(area, id, "eyebrow", "copy")}
+        >
+          {eyebrow}
+        </p>
+      )}
+      <Heading
+        isFirst={isFirst}
+        class="text-ink mt-2 text-4xl font-bold tracking-tight"
+        {...bf(area, id, "heading", "style_target")}
+      >
+        {heading}
+      </Heading>
+      {body && (
+        <p
+          class="text-muted mt-4 max-w-xl text-lg leading-7"
+          {...bf(area, id, "body", "copy")}
+        >
+          {body}
+        </p>
+      )}
+    </div>
+  </section>
+)}

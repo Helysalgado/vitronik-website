@@ -1,0 +1,209 @@
+---
+import ButtonLink from "~/components/ui/ButtonLink.astro"
+import Heading from "~/components/ui/Heading.astro"
+import Icon from "~/components/ui/Icon.astro"
+import LinkArrow from "~/components/ui/LinkArrow.astro"
+import { bf } from "~/lib/bf"
+
+import type { SectionProps } from "./registry"
+
+type Props = SectionProps<"cards">
+
+const {
+  id,
+  area,
+  isFirst,
+  eyebrow,
+  heading,
+  body,
+  items,
+  cta,
+  secondaryCta,
+  footnote,
+  layout,
+} = Astro.props
+
+const muted = layout === "impact" || layout === "resources"
+---
+
+<section
+  id={id}
+  class:list={["py-16", muted && "bg-surface-muted"]}
+  {...bf(area, id, "shell", "container")}
+>
+  <div class="container-page flex flex-col gap-6">
+    {layout === "posts" ? (
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="flex flex-col gap-2">
+          {eyebrow && (
+            <p
+              class="text-brand-600 text-xs leading-4 font-medium"
+              {...bf(area, id, "eyebrow", "copy")}
+            >
+              {eyebrow}
+            </p>
+          )}
+          <Heading
+            isFirst={isFirst}
+            class="text-ink text-2xl leading-8 font-semibold tracking-tight"
+            {...bf(area, id, "heading", "style_target")}
+          >
+            {heading}
+          </Heading>
+        </div>
+        {cta && (
+          <LinkArrow href={cta.href} {...bf(area, id, "cta", "chrome_denied")}>
+            {cta.label}
+          </LinkArrow>
+        )}
+      </div>
+    ) : (
+      <div class="flex flex-col gap-2">
+        {eyebrow && (
+          <p
+            class="text-brand-600 text-xs leading-4 font-medium"
+            {...bf(area, id, "eyebrow", "copy")}
+          >
+            {eyebrow}
+          </p>
+        )}
+        <Heading
+          isFirst={isFirst}
+          class="text-ink text-2xl leading-8 font-semibold tracking-tight"
+          {...bf(area, id, "heading", "style_target")}
+        >
+          {heading}
+        </Heading>
+        {body && (
+          <p
+            class="text-muted text-base leading-6"
+            {...bf(area, id, "body", "copy")}
+          >
+            {body}
+          </p>
+        )}
+      </div>
+    )}
+
+    {layout === "posts" && body && (
+      <p
+        class="text-muted text-base leading-6"
+        {...bf(area, id, "body", "copy")}
+      >
+        {body}
+      </p>
+    )}
+
+    <ul
+      class:list={[
+        "grid",
+        layout === "directory" && "gap-4 sm:grid-cols-2",
+        layout === "impact" && "gap-4 sm:grid-cols-2 md:grid-cols-3",
+        layout === "resources" && "gap-3",
+        layout === "posts" && "gap-6 sm:grid-cols-2 md:grid-cols-3",
+      ]}
+    >
+      {items.map((item) =>
+        layout === "resources" ? (
+          <li class="border-line bg-surface flex items-center gap-4 rounded-card border p-5">
+            {item.icon && (
+              <span class="bg-brand-50 text-brand-600 flex size-11 shrink-0 items-center justify-center rounded-control">
+                <Icon name={item.icon} />
+              </span>
+            )}
+            <div class="min-w-0 flex-1">
+              <h3 class="text-ink text-xl leading-7 font-medium">
+                {item.title}
+              </h3>
+              <p class="text-muted text-sm leading-5">{item.body}</p>
+            </div>
+            {item.badge && (
+              <p class="bg-surface-muted text-muted hidden shrink-0 rounded-pill px-3 py-1 text-xs leading-4 font-medium sm:block">
+                {item.badge}
+              </p>
+            )}
+          </li>
+        ) : (
+          <li
+            class:list={[
+              "border-line bg-surface flex h-full flex-col rounded-card border",
+              layout === "posts"
+                ? "min-h-[292px] gap-4 p-5"
+                : layout === "impact"
+                  ? "gap-4 p-6"
+                  : "gap-3 p-6",
+            ]}
+          >
+            {item.icon && (
+              <span class="bg-brand-50 text-brand-600 flex size-11 items-center justify-center rounded-control">
+                <Icon name={item.icon} />
+              </span>
+            )}
+            {item.badge && (
+              <p class="bg-brand-50 text-brand-600 w-fit rounded-pill px-3 py-1 text-xs leading-4 font-medium">
+                {item.badge}
+              </p>
+            )}
+            <h3 class="text-ink text-xl leading-7 font-medium">{item.title}</h3>
+            <p class="text-muted text-sm leading-5">{item.body}</p>
+            {(item.meta || item.author) && (
+              <p class="text-muted mt-auto flex flex-col pt-2 text-xs leading-4">
+                {item.meta && <span>{item.meta}</span>}
+                {item.author && <span>{item.author}</span>}
+              </p>
+            )}
+          </li>
+        ),
+      )}
+    </ul>
+
+    {layout === "posts" ? null : layout === "resources" ? (
+      <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+        {cta && (
+          <ButtonLink href={cta.href} {...bf(area, id, "cta", "chrome_denied")}>
+            {cta.label}
+          </ButtonLink>
+        )}
+        {footnote && (
+          <p
+            class="text-muted max-w-xl text-sm leading-5"
+            {...bf(area, id, "footnote", "copy")}
+          >
+            {footnote}
+          </p>
+        )}
+      </div>
+    ) : (
+      <>
+        {(cta || secondaryCta) && (
+          <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
+            {cta && (
+              <ButtonLink
+                href={cta.href}
+                {...bf(area, id, "cta", "chrome_denied")}
+              >
+                {cta.label}
+              </ButtonLink>
+            )}
+            {secondaryCta && (
+              <LinkArrow
+                href={secondaryCta.href}
+                {...bf(area, id, "secondaryCta", "chrome_denied")}
+              >
+                {secondaryCta.label}
+              </LinkArrow>
+            )}
+          </div>
+        )}
+        {footnote && (
+          <p
+            class="text-muted text-sm leading-5"
+            {...bf(area, id, "footnote", "copy")}
+          >
+            {footnote}
+          </p>
+        )}
+      </>
+    )}
+  </div>
+</section>

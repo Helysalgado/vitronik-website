@@ -51,12 +51,16 @@ export const SECTION_BSI_FIELDS = {
   },
   cta: {
     shell: "container",
+    eyebrow: "copy",
     heading: "style_target",
     body: "copy",
+    email: "copy",
+    location: "copy",
     cta: "chrome_denied",
   },
   faq: {
     shell: "container",
+    eyebrow: "copy",
     heading: "style_target",
     intro: "copy",
   },
@@ -74,6 +78,29 @@ export const SECTION_BSI_FIELDS = {
     shell: "container",
     heading: "style_target",
     body: "copy",
+  },
+  metrics: {
+    shell: "container",
+  },
+  cards: {
+    shell: "container",
+    eyebrow: "copy",
+    heading: "style_target",
+    body: "copy",
+    cta: "chrome_denied",
+    secondaryCta: "chrome_denied",
+    footnote: "copy",
+  },
+  points: {
+    shell: "container",
+    eyebrow: "copy",
+    heading: "style_target",
+    body: "copy",
+    cta: "chrome_denied",
+  },
+  logos: {
+    shell: "container",
+    heading: "style_target",
   },
 } as const satisfies Record<string, Record<string, BfKind>>
 

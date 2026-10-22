@@ -16,6 +16,17 @@ export const sectionId = z
 
 export const text = z.string().trim().min(1, "Este texto no puede ir vacío.")
 
+/** Iconos de línea que usa el home (nombres del frame de Figma). */
+export const sectionIcon = z.enum([
+  "blocks",
+  "lightbulb",
+  "users",
+  "calendar-days",
+  "clipboard-list",
+  "book-open",
+  "file-code",
+])
+
 export const link = z.object({
   label: text,
   href: z

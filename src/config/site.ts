@@ -11,8 +11,8 @@ export const site = {
   organizationType: "Organization",
   /** Ruta pública del logo para JSON-LD (debe existir en public/). */
   logoPath: "/icon-512.png",
-  themeColor: "#010b1c",
-  backgroundColor: "#000000",
+  themeColor: "#0066cc",
+  backgroundColor: "#ffffff",
   /** Usuario de X/Twitter con @, o vacío. */
   twitterHandle: "",
   /** Contacto para /.well-known/security.txt (mailto: o https:). */
