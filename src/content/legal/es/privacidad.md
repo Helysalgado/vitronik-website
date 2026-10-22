@@ -4,11 +4,9 @@ description: Cómo recabamos, usamos y protegemos tus datos personales cuando vi
 updatedAt: 2026-09-28
 ---
 
-> **Plantilla de referencia.** Este texto es un punto de partida. Antes de publicar el sitio, créalo con la skill `textos-legales`, que lo ajusta a la legislación que te aplique (por ejemplo, la Ley Federal de Protección de Datos Personales en Posesión de los Particulares en México o el RGPD en la Unión Europea).
-
 ## Responsable
 
-El responsable del tratamiento de tus datos personales es el titular de este sitio web. Puedes contactarnos en el correo que aparece al pie de esta página.
+El responsable del tratamiento de tus datos personales es Vitronik. Puedes contactarnos en oficialvitronik6170@gmail.com o en el correo que aparece al pie de esta página.
 
 ## Datos que recabamos
 

@@ -12,7 +12,8 @@ nombres como `bg-surface`, `text-ink` o `bg-brand-600`. Cambiar la marca es camb
 | ------------------------------------------ | ---------------------------------------------- |
 | `--color-brand-50` … `--color-brand-900`   | Color principal de la marca (botones, enlaces) |
 | `--color-surface`, `--color-surface-muted` | Fondos                                         |
-| `--color-surface-inverse`                  | Fondos oscuros (pie de página, CTA)            |
+| `--color-surface-inverse`                  | Fondos oscuros (CTA de cierre)                 |
+| `--color-hero-scrim`                       | Velo sobre la fotografía del hero              |
 | `--color-ink`, `--color-ink-inverse`       | Texto principal sobre fondo claro / oscuro     |
 | `--color-muted`                            | Texto secundario                               |
 | `--color-line`                             | Bordes                                         |
@@ -22,6 +23,8 @@ nombres como `bg-surface`, `text-ink` o `bg-brand-600`. Cambiar la marca es camb
 
 La escala `brand` debe tener buen contraste: el texto sobre `brand-600` es blanco, y `brand-700`
 se usa como texto sobre fondo claro. Verifica el contraste (mínimo 4.5:1) al cambiar colores.
+
+El ancho de página del diseño es 920 px (`container-page`), con 24 px de margen a los lados.
 
 ESLint impide escribir colores hexadecimales en componentes, layouts y páginas, para que el
 bloque `@theme` siga siendo la única fuente.

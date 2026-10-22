@@ -18,7 +18,31 @@ const SKIP = new Set([
   "node_modules",
   "playwright-report",
   "test-results",
+  // El .env local (dominio real, claves) no debe contaminar las copias de prueba.
+  ".env",
 ])
+
+/** Marcador de la portada demo del template (`pnpm demo:clear` lo elimina). */
+export const DEMO_MARKER = "bin-astro-template:demo"
+
+/**
+ * ¿El proyecto (o una copia) todavía tiene la portada demo?
+ * Las pruebas que asumen ese contenido se saltan cuando ya no está.
+ */
+export function hasDemoHome(root: string = ROOT): boolean {
+  const pagesDir = path.join(root, "src/content/pages")
+  if (!fs.existsSync(pagesDir)) return false
+  for (const locale of fs.readdirSync(pagesDir)) {
+    const index = path.join(pagesDir, locale, "index.yaml")
+    if (
+      fs.existsSync(index) &&
+      fs.readFileSync(index, "utf8").includes(DEMO_MARKER)
+    ) {
+      return true
+    }
+  }
+  return false
+}
 
 export type RunResult = { status: number; output: string }
 

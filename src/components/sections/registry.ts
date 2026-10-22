@@ -4,13 +4,17 @@ import { z } from "astro/zod"
 import type { Locale } from "~/config/locales"
 import type { SectionType } from "~/lib/bsi-fields"
 
+import { sectionCardsSchema } from "./SectionCards.schema"
 import { sectionContactSchema } from "./SectionContact.schema"
 import { sectionCtaSchema } from "./SectionCta.schema"
 import { sectionFaqSchema } from "./SectionFaq.schema"
 import { sectionFeaturesSchema } from "./SectionFeatures.schema"
 import { sectionHeroSchema } from "./SectionHero.schema"
+import { sectionLogosSchema } from "./SectionLogos.schema"
+import { sectionMetricsSchema } from "./SectionMetrics.schema"
 import { sectionNewsletterSchema } from "./SectionNewsletter.schema"
 import { sectionProseSchema } from "./SectionProse.schema"
+import { sectionPointsSchema } from "./SectionPoints.schema"
 import { sectionSplitSchema } from "./SectionSplit.schema"
 
 /**
@@ -30,6 +34,10 @@ export const sectionsSchema = (ctx: SchemaContext) =>
         sectionProseSchema(),
         sectionContactSchema(),
         sectionNewsletterSchema(),
+        sectionMetricsSchema(),
+        sectionCardsSchema(),
+        sectionPointsSchema(),
+        sectionLogosSchema(ctx),
       ]),
     )
     .min(1, "La página necesita al menos una sección.")

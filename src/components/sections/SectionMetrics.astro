@@ -1,0 +1,28 @@
+---
+import { bf } from "~/lib/bf"
+
+import type { SectionProps } from "./registry"
+
+type Props = SectionProps<"metrics">
+
+const { id, area, items } = Astro.props
+---
+
+<section
+  id={id}
+  class="border-line bg-surface-muted border-y"
+  {...bf(area, id, "shell", "container")}
+>
+  <div class="container-page grid gap-6 py-6 sm:grid-cols-3">
+    <ul class="contents">
+      {items.map((item) => (
+        <li class="flex items-baseline gap-3">
+          <p class="text-brand-600 text-[32px] leading-10 font-bold tracking-tight">
+            {item.value}
+          </p>
+          <p class="text-muted text-sm leading-5">{item.label}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

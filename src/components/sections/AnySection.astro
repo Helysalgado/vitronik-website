@@ -8,14 +8,18 @@ import type { Locale } from "~/config/locales"
 import type { SectionType } from "~/lib/bsi-fields"
 
 import type { SectionData } from "./registry"
+import SectionCards from "./SectionCards.astro"
 import SectionContact from "./SectionContact.astro"
 import SectionCta from "./SectionCta.astro"
 import SectionFaq from "./SectionFaq.astro"
 import SectionFeatures from "./SectionFeatures.astro"
 import SectionHero from "./SectionHero.astro"
+import SectionLogos from "./SectionLogos.astro"
+import SectionMetrics from "./SectionMetrics.astro"
 import SectionNewsletter from "./SectionNewsletter.astro"
 import SectionProse from "./SectionProse.astro"
 import SectionSplit from "./SectionSplit.astro"
+import SectionPoints from "./SectionPoints.astro"
 
 interface Props {
   section: SectionData
@@ -35,6 +39,10 @@ const components = {
   prose: SectionProse,
   contact: SectionContact,
   newsletter: SectionNewsletter,
+  metrics: SectionMetrics,
+  cards: SectionCards,
+  points: SectionPoints,
+  logos: SectionLogos,
 } satisfies Record<SectionType, unknown>
 
 const Component = components[section.type] as (

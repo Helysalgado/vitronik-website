@@ -2,11 +2,14 @@
  * Historia de usuario: "Como desarrollador, quiero convertir el template en
  * el sitio de un cliente con un solo comando, y que las revisiones me digan
  * qué datos de demostración faltan por reemplazar."
+ *
+ * Requiere la portada demo intacta (estado de template fresco). Si ya se
+ * borró con `pnpm demo:clear`, el bloque entero se salta.
  */
 import YAML from "yaml"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
-import { createWorkspace, type Workspace } from "./workspace"
+import { createWorkspace, hasDemoHome, type Workspace } from "./workspace"
 
 let ws: Workspace
 
@@ -16,7 +19,7 @@ beforeAll(() => {
 
 afterAll(() => ws.remove())
 
-describe("pnpm bootstrap", () => {
+describe.skipIf(!hasDemoHome())("pnpm bootstrap", () => {
   it("antes del bootstrap, check:placeholders acepta los datos demo", () => {
     expect(ws.run("scripts/check-content-placeholders.mjs").status).toBe(0)
   })

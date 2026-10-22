@@ -1,29 +1,54 @@
 # Textos globales del sitio en español: navegación, footer, contacto y la
 # imagen por defecto para redes sociales. Guía: docs/guias/contenido.md
-# bin-astro-template:demo · el menú apunta a la portada demo; `pnpm demo:clear` lo vacía.
-tagline: Equipo de robótica de Preparatoria Tecmilenio
+tagline: Equipo de robótica de Tecmilenio San Luis Potosí
 description: >-
-  Equipo de robótica de alumnos de Preparatoria de Tecmilenio, en San Luis
-  Potosí, México.
+  Vitronik es el equipo de robótica de Tecmilenio San Luis Potosí. Aprendemos
+  tecnología, ingeniería y valores mediante programas FIRST.
 ogImage: ../../assets/brand/og-default.jpg
 ogImageAlt: Logo de Vitronik 6170, águila azul y texto del equipo sobre fondo oscuro
 
 nav:
-  - label: Cómo diseñar
-    href: /#como-disenar
-  - label: Siguiente paso
-    href: /#siguiente-paso
-
-headerCta:
-  label: Empezar el diseño
-  href: /#siguiente-paso
+  - label: Equipos
+    href: /#equipos
+  - label: Proyectos
+    href: /#proyectos-sociales
+  - label: Temporadas
+    href: /#temporadas
+  - label: Comunidad
+    href: /#comunidad
+  - label: Blog
+    href: /#blog
+  - label: Contacto
+    href: /#contacto
 
 footer:
-  tagline: Equipo de robótica de Preparatoria Tecmilenio, San Luis Potosí.
+  tagline: |-
+    Equipo de robótica del Tecmilenio San Luis Potosí
+    Competitivo en programas FIRST: FRC, FTC y FLL
+  navHeading: Navegación
+  programsHeading: Programas FIRST
+  programs:
+    - FRC - Robotics Competition
+    - FTC - Tech Challenge
+    - FLL - LEGO League Challenge
+    - FLL - LEGO League Explore
+  socialHeading: Síguenos
   links:
-    - label: Aviso de privacidad
+    - label: Equipos
+      href: /#equipos
+    - label: Proyectos Sociales
+      href: /#proyectos-sociales
+    - label: Temporadas
+      href: /#temporadas
+    - label: Comunidad
+      href: /#comunidad
+    - label: Blog
+      href: /#blog
+    - label: Contacto
+      href: /#contacto
+    - label: Privacidad
       href: /privacidad
-    - label: Términos y condiciones
+    - label: Términos
       href: /terminos
   copyright: Todos los derechos reservados.
 
@@ -33,10 +58,10 @@ contact:
   address: Av. Parque Chapultepec 1550, 78299 San Luis Potosí, S.L.P.
 
 social:
-  - label: Instagram
-    href: https://www.instagram.com/vitronik6170/
   - label: Facebook
     href: https://www.facebook.com/Vitronik6170/
+  - label: Instagram
+    href: https://www.instagram.com/vitronik6170/
 
 privacyHref: /privacidad
 thankYouHref: /gracias

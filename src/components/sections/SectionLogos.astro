@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets"
+
+import Heading from "~/components/ui/Heading.astro"
+import { bf } from "~/lib/bf"
+
+import type { SectionProps } from "./registry"
+
+type Props = SectionProps<"logos">
+
+const { id, area, isFirst, heading, items } = Astro.props
+---
+
+<section
+  id={id}
+  class="bg-surface-muted py-16"
+  {...bf(area, id, "shell", "container")}
+>
+  <div class="container-page">
+    <Heading
+      isFirst={isFirst}
+      class="text-ink text-center text-2xl leading-8 font-semibold tracking-tight"
+      {...bf(area, id, "heading", "style_target")}
+    >
+      {heading}
+    </Heading>
+    <ul class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5 md:gap-8">
+      {items.map((item) => (
+        <li class="border-line bg-surface flex h-32 items-center justify-center rounded-card border p-4">
+          <Image
+            src={item.src}
+            alt={item.alt}
+            widths={[120, 200, 320]}
+            sizes="128px"
+            loading="eager"
+            class="h-16 w-28 object-contain"
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

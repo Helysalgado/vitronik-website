@@ -1,64 +1,245 @@
-# bin-astro-template:demo
-# Portada DE DEMOSTRACIÓN del template: todo este contenido es relleno.
-# No la edites para convertirla en el sitio real: cuando empieces el diseño,
-# pídele a tu agente "crea el home" (skill disenar-sitio) o corre
-# `pnpm demo:clear`, que la borra junto con src/assets/images/demo-*.
-# Guía: docs/guias/disenar-el-sitio.md
-title: Bienvenido a Bin Astro Template
+title: Vitronik, equipo de robótica Tecmilenio
 description: >-
-  Portada de demostración del template. Muestra un par de bloques de ejemplo y
-  explica las dos formas de diseñar el sitio real: desde Figma o con Hallmark.
-updatedAt: 2026-09-29
-
+  Somos Vitronik, el equipo de robótica de Tecmilenio San Luis Potosí.
+  Aprendemos tecnología, ingeniería y valores mediante programas FIRST.
 sections:
   - type: hero
-    id: hero
-    eyebrow: Contenido de ejemplo
-    heading: Esta página es relleno y se va a borrar
+    id: presentacion
+    eyebrow: VITRONIK · TECMILENIO · PROGRAMAS FIRST
+    heading: >-
+      Robótica educativa en San Luis Potosí
     body: >-
-      Es la portada de demostración de Bin Astro Template. Sirve para ver cómo
-      se arma una página con bloques antes de diseñar el sitio real. Cuando le
-      pidas a tu agente de IA "crea el home", este contenido se elimina.
+      Somos Vitronik, el equipo de robótica de Tecmilenio San Luis Potosí.
+      Aprendemos tecnología, ingeniería y valores mediante programas FIRST, con
+      trabajo en equipo e impacto social.
     image:
-      src: ../../../assets/images/demo-hero.jpg
-      alt: Ilustración abstracta de una página web sobre un fondo azul
+      src: ../../../assets/images/vitronik-robotica-educativa.avif
+      alt: >-
+        Estudiantes de robótica trabajando en un robot en el taller de Vitronik
     cta:
-      label: Ver las dos formas de diseñar
-      href: "#como-disenar"
+      label: Conocer los equipos
+      href: "#equipos"
     secondaryCta:
-      label: Qué pedirle al agente
-      href: "#siguiente-paso"
+      label: Explorar proyectos sociales
+      href: "#proyectos-sociales"
 
-  - type: features
-    id: como-disenar
-    eyebrow: Dos caminos
-    heading: Dos formas de diseñar tu sitio
-    body: >-
-      Elige una. En las dos, el contenido termina en archivos YAML de
-      src/content/ y el código pasa las mismas revisiones automáticas.
+  - type: metrics
+    id: trayectoria
     items:
-      - title: "Opción 1: desde Figma"
+      - value: "4"
+        label: equipos
+      - value: 6+
+        label: años compitiendo
+      - value: 50+
+        label: miembros
+
+  - type: cards
+    id: equipos
+    layout: directory
+    eyebrow: Equipos
+    heading: Cuatro equipos, una misma pasión por aprender
+    body: >-
+      Conoce nuestros equipos y descubre cómo cada programa FIRST conecta la
+      tecnología con el trabajo en equipo.
+    items:
+      - badge: "FRC #6647"
+        title: Vitronik
         body: >-
-          Conecta tu archivo con FIGMA_API_KEY y FIGMA_FILE_KEY en .env. El
-          agente lee cada frame por su node-id y construye el sitio página por
-          página.
-      - title: "Opción 2: con Hallmark"
+          Ingeniería y tecnología para construir soluciones en FIRST Robotics
+          Competition.
+      - badge: "FTC #24594"
+        title: Ragnarok
         body: >-
-          Si no tienes un diseño previo, el agente de tu IDE usa la skill
-          Hallmark para proponer un diseño con criterio y lo implementa con las
-          secciones del template.
-      - title: Lo que aporta el template
+          Diseño, programación y colaboración en FIRST Tech Challenge.
+      - badge: FLL Challenge
+        title: Vitronik Junior Challenge
         body: >-
-          La infraestructura: secciones validadas, SEO técnico, formularios,
-          idiomas, integración con Binflow y revisiones automáticas. La
-          estructura y el contenido del sitio los construyes tú desde cero.
+          Retos de robótica, innovación y valores a través de FIRST LEGO League
+          Challenge.
+      - badge: FLL Explore
+        title: Vitronik Junior Explore
+        body: >-
+          Una introducción a la robótica y la exploración con FIRST LEGO League
+          Explore.
+    cta:
+      label: Explorar Equipos
+      href: /#equipos
+    secondaryCta:
+      label: Consultar reclutamiento en Contacto
+      href: /#contacto
+
+  - type: cards
+    id: proyectos-sociales
+    layout: impact
+    eyebrow: Proyectos sociales
+    heading: La robótica también transforma nuestra comunidad
+    body: >-
+      Llevamos lo que aprendemos más allá de la competencia: talleres,
+      demostraciones, mentoría y pláticas para acercar a más personas a STEM.
+    items:
+      - icon: blocks
+        title: Talleres de robótica educativa
+        body: >-
+          En la Escuela Primaria Benito Juárez, acercamos la robótica al aula
+          con LEGO EV3.
+      - icon: lightbulb
+        title: Demostraciones y pláticas STEM
+        body: >-
+          Compartimos la tecnología con la comunidad, como en la Feria de
+          Ciencias Tecmilenio.
+      - icon: users
+        title: Mentoría a equipos FIRST
+        body: >-
+          Acompañamos el aprendizaje de equipos novatos, como en la Mentoría a
+          Equipo FLL Novato.
+    cta:
+      label: Conocer Proyectos
+      href: /#proyectos-sociales
+    secondaryCta:
+      label: Solicitar colaboración en Contacto
+      href: /#contacto
+    footnote: >-
+      Escuelas, universidades y organizaciones: conozcan nuestras iniciativas y
+      conversemos sobre cómo colaborar.
+
+  - type: points
+    id: temporadas
+    eyebrow: Temporadas
+    heading: Cada competencia deja un aprendizaje
+    body: >-
+      Explora el archivo de temporadas de nuestros equipos: competencias,
+      resultados y experiencias que forman parte de nuestra trayectoria en
+      FIRST.
+    cta:
+      label: Explorar el archivo de Temporadas
+      href: /#temporadas
+    points:
+      - icon: calendar-days
+        title: Competencias
+        body: La participación de nuestros equipos.
+      - icon: clipboard-list
+        title: Resultados
+        body: Un registro para conocer el recorrido.
+      - icon: book-open
+        title: Aprendizajes
+        body: Experiencias dentro y fuera del robot.
+
+  - type: cards
+    id: comunidad
+    layout: resources
+    eyebrow: Comunidad
+    heading: Conocimiento que se comparte, equipos que crecen
+    body: >-
+      Una caja de herramientas para ingeniería y administración: mecánica,
+      programación, electrónica, patrocinios y comunicación.
+    items:
+      - icon: book-open
+        badge: Mecánica
+        title: Manual de Construcción Mecánica FRC
+        body: Un punto de partida para el trabajo de construcción.
+      - icon: file-code
+        badge: Programación
+        title: Guía de Programación en Java
+        body: Material de consulta para el desarrollo de software.
+      - icon: clipboard-list
+        badge: Patrocinios
+        title: Plantilla de Propuesta de Patrocinio
+        body: Una base para organizar propuestas de colaboración.
+    cta:
+      label: Explorar recursos en Comunidad
+      href: /#comunidad
+    footnote: >-
+      También: Proceso de Diseño Iterativo, Checklist Pre-Competencia y Manual
+      de Comunicación y Redes Sociales.
+
+  - type: cards
+    id: blog
+    layout: posts
+    eyebrow: Blog
+    heading: Historias de nuestro trabajo en equipo
+    body: >-
+      Competencia, aprendizaje y colaboración: conoce estas publicaciones
+      destacadas de Vitronik.
+    items:
+      - badge: FRC
+        title: Competencia Regional 2026
+        body: Vitronik participa en la regional de FRC con un robot innovador.
+        meta: 10 Abr 2026
+        author: Equipo Vitronik
+      - badge: Ingeniería
+        title: Workshop de programación en Java
+        body: Taller interno sobre desarrollo en Java para FRC.
+        meta: 5 Abr 2026
+        author: Área de Programación
+      - badge: Administración
+        title: Nuevo patrocinio corporativo
+        body: Anuncio de nuevo patrocinador estratégico para la temporada.
+        meta: 1 Abr 2026
+        author: Área de Patrocinios
+    cta:
+      label: Ver publicaciones del Blog
+      href: /#blog
+
+  - type: faq
+    id: preguntas-frecuentes
+    eyebrow: Preguntas frecuentes
+    heading: Encuentra por dónde empezar
+    items:
+      - question: ¿Qué programas tiene Vitronik?
+        answer: >-
+          Participamos en FRC, FTC, FLL Challenge y FLL Explore. En Equipos
+          puedes conocer cada programa.
+        link:
+          label: Conocer los programas en Equipos
+          href: /#equipos
+      - question: ¿Cómo puedo consultar mi incorporación?
+        answer: >-
+          Estudiantes y familias pueden escribir a través de Contacto para
+          conocer los equipos y consultar reclutamiento.
+        link:
+          label: Consultar incorporación en Contacto
+          href: /#contacto
+      - question: ¿Cómo solicito una colaboración?
+        answer: >-
+          Escuelas, universidades, organizaciones y empresas pueden conocer
+          Proyectos y plantear su propuesta en Contacto.
+        link:
+          label: Conocer los proyectos sociales
+          href: /#proyectos-sociales
+      - question: ¿Dónde encuentro recursos para mi equipo?
+        answer: >-
+          En Comunidad hay manuales, guías y plantillas de ingeniería,
+          administración y otras áreas del equipo.
+        link:
+          label: Explorar la biblioteca de Comunidad
+          href: /#comunidad
+
+  - type: logos
+    id: patrocinadores
+    heading: Nuestros patrocinadores
+    items:
+      - src: ../../../assets/images/logo-bosch.png
+        alt: Logotipo de Bosch
+      - src: ../../../assets/images/logo-magna.png
+        alt: Logotipo de Magna
+      - src: ../../../assets/images/logo-smip.png
+        alt: Logotipo de SMIP
+      - src: ../../../assets/images/logo-tecmilenio.png
+        alt: Logotipo de Tecmilenio
+      - src: ../../../assets/images/logo-laser-lab.png
+        alt: Logotipo de Láser Lab
 
   - type: cta
-    id: siguiente-paso
-    heading: Pídele a tu agente "crea el home"
+    id: contacto
+    variant: panel
+    eyebrow: Contacto
+    heading: Construyamos el siguiente paso
     body: >-
-      Te preguntará qué camino prefieres, borrará esta portada de ejemplo y
-      construirá la real contigo.
+      ¿Quieres conocer los equipos o colaborar con Vitronik? Estudiantes,
+      familias, instituciones y empresas tienen un punto de encuentro en
+      Contacto.
+    email: 6170vitronik@gmail.com
+    location: Tecmilenio San Luis Potosí
     cta:
-      label: Leer la guía de diseño
-      href: https://github.com/arrobabeto/Bin-Astro-Template/blob/main/docs/guias/disenar-el-sitio.md
+      label: Ir a Contacto
+      href: /#contacto
