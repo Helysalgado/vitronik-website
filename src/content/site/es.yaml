@@ -1,12 +1,12 @@
 # Textos globales del sitio en español: navegación, footer, contacto y la
 # imagen por defecto para redes sociales. Guía: docs/guias/contenido.md
 # bin-astro-template:demo · el menú apunta a la portada demo; `pnpm demo:clear` lo vacía.
-tagline: Base en Astro para sitios web sin CMS
+tagline: Equipo de robótica de Preparatoria Tecmilenio
 description: >-
-  Template profesional para sitios web en Astro: contenido en Git, SEO técnico
-  completo, formularios opcionales y listo para integrarse con Binflow.
+  Equipo de robótica de alumnos de Preparatoria de Tecmilenio, en San Luis
+  Potosí, México.
 ogImage: ../../assets/brand/og-default.jpg
-ogImageAlt: Logotipo y nombre del sitio sobre un fondo azul oscuro
+ogImageAlt: Logo de Vitronik 6170, águila azul y texto del equipo sobre fondo oscuro
 
 nav:
   - label: Cómo diseñar
@@ -19,7 +19,7 @@ headerCta:
   href: /#siguiente-paso
 
 footer:
-  tagline: Sitio construido con Astro, rápido, accesible y fácil de mantener.
+  tagline: Equipo de robótica de Preparatoria Tecmilenio, San Luis Potosí.
   links:
     - label: Aviso de privacidad
       href: /privacidad
@@ -28,11 +28,15 @@ footer:
   copyright: Todos los derechos reservados.
 
 contact:
-  email: hola@tu-dominio.mx
-  phone: "+52 55 0000 0000"
-  address: Ciudad de México, México
+  email: oficialvitronik6170@gmail.com
+  phone: "444 129 2200"
+  address: Av. Parque Chapultepec 1550, 78299 San Luis Potosí, S.L.P.
 
-social: []
+social:
+  - label: Instagram
+    href: https://www.instagram.com/vitronik6170/
+  - label: Facebook
+    href: https://www.facebook.com/Vitronik6170/
 
 privacyHref: /privacidad
 thankYouHref: /gracias

@@ -1,0 +1,18 @@
+{
+  "template": "bin-astro-template",
+  "templateVersion": "0.1.0",
+  "bootstrappedAt": "2026-10-22T01:18:16.410Z",
+  "site": {
+    "name": "Vitronik",
+    "url": "https://vitronik.org",
+    "projectKey": "vitronik"
+  },
+  "demoFiles": {
+    "src/content/pages/es/gracias.yaml": "fefbc3c6ddcdedee42b27bb784997042cdb2908697c718f82ac457907583d44b",
+    "src/content/pages/es/index.yaml": "663b7ab1f8cc36cf63acc118649f096b73a78b7b20794fb915915e01dface3a6",
+    "src/content/legal/es/privacidad.md": "58e650b5d887ebee4e0426714f2fc7efe0ba9cf07405ac4397a3db2e732d7077",
+    "src/content/legal/es/terminos.md": "0bcb96d8f6a9a317ebdeb67d72cf66ba09e0b7440e7136a9b910a05b7e38580f",
+    "src/assets/images/demo-hero.jpg": "850314c4aa8c1eb6e1ffc30de1ef693bceb9f4440af1608d91cd1987e593ece9",
+    "public/favicon.svg": "e96b98c5e83084e83f783d735ed47356d713d1c56e975deb91cc93375fc1558c"
+  }
+}

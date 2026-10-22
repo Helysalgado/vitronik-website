@@ -3,7 +3,7 @@
 # Los locators apuntan a ids estables de sección, nunca a índices sections[n].
 # Guía: docs/guias/binflow.md
 version: 1
-project_key: bin-astro-template
+project_key: vitronik
 surfaces:
   - bf_id: gracias.mensaje.shell
     kind: container
