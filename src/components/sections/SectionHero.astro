@@ -10,8 +10,19 @@ import type { SectionProps } from "./registry"
 
 type Props = SectionProps<"hero">
 
-const { id, area, isFirst, eyebrow, heading, body, image, cta, secondaryCta } =
-  Astro.props
+const {
+  id,
+  area,
+  isFirst,
+  tone,
+  eyebrow,
+  heading,
+  body,
+  image,
+  cta,
+  secondaryCta,
+} = Astro.props
+const inverse = tone === "inverse"
 ---
 
 {image ? (
@@ -83,11 +94,20 @@ const { id, area, isFirst, eyebrow, heading, body, image, cta, secondaryCta } =
     </div>
   </section>
 ) : (
-  <section id={id} class="py-16" {...bf(area, id, "shell", "container")}>
+  <section
+    id={id}
+    class:list={[
+      inverse ? "bg-gradient-to-br from-brand-600 to-brand-400 py-16" : "py-16",
+    ]}
+    {...bf(area, id, "shell", "container")}
+  >
     <div class="container-page">
       {eyebrow && (
         <p
-          class="text-brand-600 text-sm leading-5 font-semibold"
+          class:list={[
+            "text-sm leading-5 font-semibold",
+            inverse ? "text-white" : "text-brand-600",
+          ]}
           {...bf(area, id, "eyebrow", "copy")}
         >
           {eyebrow}
@@ -95,14 +115,24 @@ const { id, area, isFirst, eyebrow, heading, body, image, cta, secondaryCta } =
       )}
       <Heading
         isFirst={isFirst}
-        class="text-ink mt-2 text-4xl font-bold tracking-tight"
+        class:list={[
+          "font-bold tracking-tight",
+          inverse
+            ? "max-w-[768px] text-[2rem] leading-10 text-white"
+            : "text-ink mt-2 text-4xl",
+        ]}
         {...bf(area, id, "heading", "style_target")}
       >
         {heading}
       </Heading>
       {body && (
         <p
-          class="text-muted mt-4 max-w-xl text-lg leading-7"
+          class:list={[
+            "mt-4",
+            inverse
+              ? "max-w-[768px] text-xl leading-7 text-white"
+              : "text-muted max-w-xl text-lg leading-7",
+          ]}
           {...bf(area, id, "body", "copy")}
         >
           {body}

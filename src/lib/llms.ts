@@ -34,7 +34,9 @@ export function sectionToText(section: SectionData): string {
       return [section.heading, section.body].filter(Boolean).join("\n\n")
     case "metrics":
       return section.items
-        .map((item) => `${item.value} ${item.label}`)
+        .map((item) =>
+          [item.value, item.label, item.detail].filter(Boolean).join(" "),
+        )
         .join("\n")
     case "cards":
       return [
@@ -59,5 +61,25 @@ export function sectionToText(section: SectionData): string {
         .join("\n")
     case "logos":
       return section.heading
+    case "teams":
+      return section.items
+        .map((item) =>
+          [
+            item.badge,
+            item.title,
+            item.meta,
+            item.season,
+            item.body,
+            ...(item.facts ?? []).map((fact) => `${fact.label}: ${fact.value}`),
+            item.awards
+              ? `${item.awards.label}: ${item.awards.items.join("; ")}`
+              : "",
+            item.imageNote,
+            item.link.label,
+          ]
+            .filter(Boolean)
+            .join("\n"),
+        )
+        .join("\n\n")
   }
 }

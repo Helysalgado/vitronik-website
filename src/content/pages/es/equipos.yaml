@@ -1,0 +1,147 @@
+# Página Equipos. Textos tomados del frame de Figma «Vitronik / Equipos».
+title: Nuestros equipos FIRST de Vitronik
+description: >-
+  Conoce los cuatro equipos de Vitronik en Tecmilenio San Luis Potosí.
+  Aprendemos y compartimos ciencia y tecnología mediante programas FIRST.
+
+sections:
+  - type: hero
+    id: introduccion
+    tone: inverse
+    heading: Nuestros Equipos
+    body: >-
+      Conoce los cuatro equipos de Vitronik en Tecmilenio San Luis Potosí.
+      Aprendemos y compartimos ciencia y tecnología mediante programas FIRST,
+      desde primaria hasta preparatoria.
+
+  - type: metrics
+    id: cifras
+    variant: cards
+    items:
+      - value: "4"
+        label: equipos
+        detail: Primaria, secundaria y preparatoria
+      - value: "3"
+        label: programas FIRST
+        detail: FRC, FTC y FLL
+      - value: Desde 2015
+        detail: Trayectoria de Vitronik
+
+  - type: teams
+    id: fichas
+    items:
+      - id: vitronik
+        program: frc
+        badge: FRC
+        title: Vitronik
+        meta: "FRC #6170"
+        body: >-
+          Fundado en 2015 y participante en FRC desde 2016. Integramos diseño,
+          mecánica, electrónica, programación y estrategia para desarrollar
+          robots y resolver retos en equipo.
+        facts:
+          - label: Nivel del equipo
+            value: Preparatoria
+          - label: Edades del programa
+            value: 14–18 años
+        awards:
+          label: Reconocimientos destacados
+          items:
+            - Chairman’s Regional Award — 2021.
+            - Judges’ Award — Regional Monterrey, 2020.
+            - Gracious Professionalism Award — Regional Laguna, 2019.
+        image:
+          src: ../../../assets/images/equipo-frc-vitronik.avif
+          alt: Robot de competencia FRC del equipo Vitronik, con el número 6170 en el parachoques azul.
+        link:
+          label: Ver perfil
+          href: "#vitronik"
+
+      - id: ragnarok
+        program: ftc
+        badge: FTC
+        title: Ragnarok
+        meta: "FTC #24198"
+        body: >-
+          Desarrollamos habilidades de diseño, construcción, programación y
+          estrategia mediante los retos de FIRST Tech Challenge, con
+          acompañamiento y trabajo colaborativo.
+        facts:
+          - label: Nivel del equipo
+            value: Secundaria
+          - label: Edades del programa
+            value: 12–18 años
+          - label: Trayectoria destacada
+            value: >-
+              Bajo el nombre Vitronik Jr. 24198, el equipo participó en los
+              regionales de Toluca y Ciudad de México durante la temporada
+              2023–2024.
+        image:
+          src: ../../../assets/images/equipo-ftc-ragnarok.avif
+          alt: Integrantes de Ragnarok ajustan su robot de FTC, con el número 24198.
+        link:
+          label: Ver perfil
+          href: "#ragnarok"
+
+      - id: vitronik-junior-challenge
+        program: fll-challenge
+        badge: FLL Challenge
+        title: Vitronik Junior Challenge
+        meta: FLL Challenge
+        season: Última temporada 2026–2027
+        body: >-
+          Exploramos la construcción y programación de robots LEGO, la
+          investigación y la resolución de retos, aprendiendo a colaborar y
+          compartir nuestras ideas.
+        facts:
+          - label: Nivel del equipo
+            value: Primaria
+          - label: Edades del programa
+            value: 9–16 años
+          - label: Nota
+            value: El rango de edad del programa puede variar por país.
+        image:
+          src: ../../../assets/images/equipo-fll-challenge-vitronik-junior.avif
+          alt: Mesa de FIRST LEGO League Challenge con un robot LEGO sobre el tapete de misiones.
+        link:
+          label: Ver perfil
+          href: "#vitronik-junior-challenge"
+
+      - id: vitronik-junior-explore
+        program: fll-explore
+        badge: FLL Explore
+        title: Vitronik Junior Explore
+        meta: FLL Explore
+        season: Última temporada 2026–2027
+        imageNote: Imagen pendiente
+        body: >-
+          Descubrimos la ciencia y la tecnología mediante construcciones LEGO,
+          exploración y actividades colaborativas que desarrollan la creatividad
+          y la curiosidad.
+        facts:
+          - label: Nivel del equipo
+            value: Primaria
+          - label: Edades del programa
+            value: 6–10 años
+        link:
+          label: Ver perfil
+          href: "#vitronik-junior-explore"
+
+  - type: prose
+    id: nota-fll
+    variant: note
+    body: |-
+      La temporada 2026–2027 será la última de FIRST LEGO League. Conservamos estas experiencias como parte de la trayectoria de Vitronik.
+
+      Consulta en Contacto los requisitos y las opciones de participación disponibles.
+
+  - type: cta
+    id: informes
+    variant: card
+    heading: ¿Quieres conocer nuestras opciones de participación?
+    body: >-
+      Contáctanos para pedir informes sobre los equipos y las opciones
+      disponibles.
+    cta:
+      label: Pedir informes
+      href: /#contacto

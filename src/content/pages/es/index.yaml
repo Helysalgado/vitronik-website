@@ -63,7 +63,7 @@ sections:
           Explore.
     cta:
       label: Explorar Equipos
-      href: /#equipos
+      href: /equipos
     secondaryCta:
       label: Consultar reclutamiento en Contacto
       href: /#contacto
@@ -191,7 +191,7 @@ sections:
           puedes conocer cada programa.
         link:
           label: Conocer los programas en Equipos
-          href: /#equipos
+          href: /equipos
       - question: ¿Cómo puedo consultar mi incorporación?
         answer: >-
           Estudiantes y familias pueden escribir a través de Contacto para

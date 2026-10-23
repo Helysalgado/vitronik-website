@@ -21,19 +21,31 @@ const {
   cta,
 } = Astro.props
 const panel = variant === "panel"
+const card = variant === "card"
 ---
 
-<section id={id} class="py-16" {...bf(area, id, "shell", "container")}>
+<section
+  id={id}
+  class:list={[card ? "pt-16 pb-12" : "py-16"]}
+  {...bf(area, id, "shell", "container")}
+>
   <div class="container-page">
     <div
       class:list={[
         "rounded-card",
-        panel
-          ? "bg-brand-50 grid items-start gap-10 p-8 md:grid-cols-[minmax(0,1fr)_290px]"
-          : "bg-surface-inverse text-ink-inverse px-6 py-14 text-center sm:px-16",
+        card
+          ? "border-line flex flex-col gap-6 border p-8"
+          : panel
+            ? "bg-brand-50 grid items-start gap-10 p-8 md:grid-cols-[minmax(0,1fr)_290px]"
+            : "bg-surface-inverse text-ink-inverse px-6 py-14 text-center sm:px-16",
       ]}
     >
-      <div class:list={[panel && "flex flex-col gap-3"]}>
+      <div
+        class:list={[
+          panel && "flex flex-col gap-3",
+          card && "flex w-full flex-col gap-6",
+        ]}
+      >
         {eyebrow && (
           <p
             class:list={[
@@ -49,9 +61,11 @@ const panel = variant === "panel"
         <Heading
           isFirst={isFirst}
           class:list={[
-            panel
-              ? "text-ink text-2xl leading-8 font-semibold tracking-tight"
-              : "text-3xl font-bold tracking-tight text-balance sm:text-4xl",
+            card
+              ? "text-ink w-full text-center text-2xl leading-8 font-semibold tracking-tight"
+              : panel
+                ? "text-ink text-2xl leading-8 font-semibold tracking-tight"
+                : "text-3xl font-bold tracking-tight text-balance sm:text-4xl",
           ]}
           {...bf(area, id, "heading", "style_target")}
         >
@@ -60,9 +74,11 @@ const panel = variant === "panel"
         {body && (
           <p
             class:list={[
-              panel
-                ? "text-muted max-w-xl text-base leading-6"
-                : "mx-auto mt-4 max-w-2xl text-lg whitespace-pre-line opacity-80",
+              card
+                ? "text-muted w-full text-center text-base leading-6"
+                : panel
+                  ? "text-muted max-w-xl text-base leading-6"
+                  : "mx-auto mt-4 max-w-2xl text-lg whitespace-pre-line opacity-80",
             ]}
             {...bf(area, id, "body", "copy")}
           >
@@ -73,8 +89,8 @@ const panel = variant === "panel"
       <div class:list={[panel && "flex flex-col items-start gap-4"]}>
         <ButtonLink
           href={cta.href}
-          variant={panel ? "primary" : "inverse"}
-          class:list={[!panel && "mt-8"]}
+          variant={panel || card ? "primary" : "inverse"}
+          class:list={[!panel && !card && "mt-8"]}
           {...bf(area, id, "cta", "chrome_denied")}
         >
           {cta.label}

@@ -102,6 +102,9 @@ export const SECTION_BSI_FIELDS = {
     shell: "container",
     heading: "style_target",
   },
+  teams: {
+    shell: "container",
+  },
 } as const satisfies Record<string, Record<string, BfKind>>
 
 export type SectionType = keyof typeof SECTION_BSI_FIELDS
