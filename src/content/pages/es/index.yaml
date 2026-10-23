@@ -28,8 +28,7 @@ sections:
     items:
       - value: "4"
         label: equipos
-      - value: 6+
-        label: años compitiendo
+      - value: Desde 2015
       - value: 50+
         label: miembros
 
@@ -42,12 +41,12 @@ sections:
       Conoce nuestros equipos y descubre cómo cada programa FIRST conecta la
       tecnología con el trabajo en equipo.
     items:
-      - badge: "FRC #6647"
+      - badge: "FRC #6170"
         title: Vitronik
         body: >-
           Ingeniería y tecnología para construir soluciones en FIRST Robotics
           Competition.
-      - badge: "FTC #24594"
+      - badge: "FTC #24198"
         title: Ragnarok
         body: >-
           Diseño, programación y colaboración en FIRST Tech Challenge.
@@ -238,7 +237,7 @@ sections:
       ¿Quieres conocer los equipos o colaborar con Vitronik? Estudiantes,
       familias, instituciones y empresas tienen un punto de encuentro en
       Contacto.
-    email: 6170vitronik@gmail.com
+    email: oficialvitronik6170@gmail.com
     location: Tecmilenio San Luis Potosí
     cta:
       label: Ir a Contacto
