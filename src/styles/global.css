@@ -54,8 +54,11 @@
   /* Programas FIRST (el nombre va siempre con el color) */
   --color-program-frc: #0066cc;
   --color-program-ftc: #dc2626;
+  --color-program-ftc-soft: #fce9e9;
   --color-program-fll-challenge: #10b981;
+  --color-program-fll-challenge-soft: #e7f8f2;
   --color-program-fll-explore: #f59e0b;
+  --color-program-fll-explore-soft: #fef5e7;
 
   /* Radios según función en Figma */
   --radius-field: 0.25rem; /* 4px · campos */

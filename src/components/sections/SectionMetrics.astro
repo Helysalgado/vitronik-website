@@ -5,24 +5,50 @@ import type { SectionProps } from "./registry"
 
 type Props = SectionProps<"metrics">
 
-const { id, area, items } = Astro.props
+const { id, area, variant, items } = Astro.props
+const cards = variant === "cards"
 ---
 
 <section
   id={id}
-  class="border-line bg-surface-muted border-y"
+  class:list={[cards ? "pt-12" : "border-line bg-surface-muted border-y"]}
   {...bf(area, id, "shell", "container")}
 >
-  <div class="container-page grid gap-6 py-6 sm:grid-cols-3">
-    <ul class="contents">
-      {items.map((item) => (
-        <li class="flex items-baseline gap-3">
-          <p class="text-brand-600 text-[32px] leading-10 font-bold tracking-tight">
-            {item.value}
-          </p>
-          <p class="text-muted text-sm leading-5">{item.label}</p>
-        </li>
-      ))}
-    </ul>
+  <div class="container-page">
+    {cards ? (
+      <ul class="grid gap-6 sm:grid-cols-3">
+        {items.map((item) => (
+          <li class="border-line flex flex-col items-center justify-center gap-1 rounded-card border p-6 text-center">
+            <p class="text-brand-600 text-[32px] leading-10 font-bold whitespace-nowrap sm:text-[22px] sm:leading-7 lg:text-[32px] lg:leading-10">
+              {item.value}
+            </p>
+            {item.label && (
+              <p class="text-muted text-sm leading-5">{item.label}</p>
+            )}
+            {item.detail && (
+              <p class="text-muted text-sm leading-5">{item.detail}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul class="grid gap-6 py-6 sm:grid-cols-3">
+        {items.map((item) => (
+          <li class="flex flex-col gap-1">
+            <div class="flex items-baseline gap-3">
+              <p class="text-brand-600 text-[32px] leading-10 font-bold tracking-tight">
+                {item.value}
+              </p>
+              {item.label && (
+                <p class="text-muted text-sm leading-5">{item.label}</p>
+              )}
+            </div>
+            {item.detail && (
+              <p class="text-muted text-sm leading-5">{item.detail}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </section>

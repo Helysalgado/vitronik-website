@@ -9,7 +9,7 @@ ogImageAlt: Logo de Vitronik 6170, águila azul y texto del equipo sobre fondo o
 
 nav:
   - label: Equipos
-    href: /#equipos
+    href: /equipos
   - label: Proyectos
     href: /#proyectos-sociales
   - label: Temporadas
@@ -35,7 +35,7 @@ footer:
   socialHeading: Síguenos
   links:
     - label: Equipos
-      href: /#equipos
+      href: /equipos
     - label: Proyectos Sociales
       href: /#proyectos-sociales
     - label: Temporadas

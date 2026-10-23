@@ -23,11 +23,8 @@ const hasNav = chrome.nav.length > 0
     <Mark href={homeHref} />
 
     {hasNav && (
-      <nav
-        aria-label={t(locale, "a11y.mainNav")}
-        class="hidden min-[860px]:block"
-      >
-        <ul class="flex items-center gap-8 text-base leading-6 font-medium">
+      <nav aria-label={t(locale, "a11y.mainNav")} class="hidden md:block">
+        <ul class="flex items-center gap-3 text-sm leading-5 font-medium lg:gap-8 lg:text-base lg:leading-6">
           {chrome.nav.map((item) => (
             <li>
               <a href={item.href} class="text-ink hover:text-brand-700">
@@ -70,7 +67,7 @@ const hasNav = chrome.nav.length > 0
       )}
 
       {hasNav && (
-        <details class="relative min-[860px]:hidden">
+        <details class="relative md:hidden">
           <summary
             class="border-line text-ink cursor-pointer list-none rounded-lg border px-3 py-2 text-sm"
             aria-label={t(locale, "a11y.openMenu")}

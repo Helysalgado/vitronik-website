@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 
 import { expect, test } from "@playwright/test"
 
-const PAGES = ["/", "/gracias", "/privacidad", "/terminos"]
+const PAGES = ["/", "/equipos", "/gracias", "/privacidad", "/terminos"]
 
 test.describe("páginas", () => {
   for (const path of PAGES) {
@@ -92,8 +92,11 @@ test.describe("móvil @mobile", () => {
     await menu.click()
     const link = page.locator("header details nav a").first()
     await expect(link).toBeVisible()
+    const href = await link.getAttribute("href")
+    expect(href).toBeTruthy()
+    const target = new URL(href!, page.url()).href
     await link.click()
-    await expect(page).toHaveURL(/#/)
+    await expect(page).toHaveURL(target)
   })
 
   test("no hay scroll horizontal @mobile", async ({ page }) => {

@@ -6,8 +6,8 @@ export const sectionCtaSchema = () =>
   z.object({
     type: z.literal("cta"),
     id: sectionId,
-    /** band: bloque oscuro centrado. panel: invitación en dos columnas. */
-    variant: z.enum(["band", "panel"]).default("band"),
+    /** band: bloque oscuro centrado. panel: invitación en dos columnas. card: recuadro con borde. */
+    variant: z.enum(["band", "panel", "card"]).default("band"),
     eyebrow: text.optional(),
     heading: text,
     body: text.optional(),

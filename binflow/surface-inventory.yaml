@@ -5,6 +5,128 @@
 version: 1
 project_key: vitronik
 surfaces:
+  - bf_id: equipos.introduccion.shell
+    kind: container
+    area: equipos
+    section: introduccion
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.introduccion
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: equipos.introduccion.heading
+    kind: style_target
+    area: equipos
+    section: introduccion
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.introduccion.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Nuestros Equipos
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: equipos.introduccion.body
+    kind: copy
+    area: equipos
+    section: introduccion
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.introduccion.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: Conoce los cuatro equipos de Vitronik en Tecmilenio San Luis Potosí. Aprendemos y compartimos ciencia y tecnología mediante programas FIRST, desde primaria hasta preparatoria.
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: equipos.cifras.shell
+    kind: container
+    area: equipos
+    section: cifras
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.cifras
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionMetrics.astro"
+  - bf_id: equipos.fichas.shell
+    kind: container
+    area: equipos
+    section: fichas
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.fichas
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionTeams.astro"
+  - bf_id: equipos.nota-fll.shell
+    kind: container
+    area: equipos
+    section: nota-fll
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.nota-fll
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionProse.astro"
+  - bf_id: equipos.nota-fll.body
+    kind: copy
+    area: equipos
+    section: nota-fll
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.nota-fll.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: La temporada 2026–2027 será la última de FIRST LEGO League. Conservamos estas experiencias como parte de la trayectoria de Vitronik. Consulta en Contacto los requisitos y las opciones de participación disponibles.
+    notes: "Componente: src/components/sections/SectionProse.astro"
+  - bf_id: equipos.informes.shell
+    kind: container
+    area: equipos
+    section: informes
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.informes
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: equipos.informes.heading
+    kind: style_target
+    area: equipos
+    section: informes
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.informes.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: ¿Quieres conocer nuestras opciones de participación?
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: equipos.informes.body
+    kind: copy
+    area: equipos
+    section: informes
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.informes.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: Contáctanos para pedir informes sobre los equipos y las opciones disponibles.
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: equipos.informes.cta
+    kind: chrome_denied
+    area: equipos
+    section: informes
+    path: src/content/pages/es/equipos.yaml
+    locator: github:src/content/pages/es/equipos.yaml#sections.informes.cta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Pedir informes
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCta.astro"
   - bf_id: gracias.mensaje.shell
     kind: container
     area: gracias
