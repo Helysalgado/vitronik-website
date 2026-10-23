@@ -720,7 +720,7 @@ surfaces:
     locales:
       - es
     publication_target: github_content
-    sample: 6170vitronik@gmail.com
+    sample: oficialvitronik6170@gmail.com
     notes: "Componente: src/components/sections/SectionCta.astro"
   - bf_id: home.contacto.location
     kind: copy
