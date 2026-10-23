@@ -16,6 +16,7 @@ import { sectionNewsletterSchema } from "./SectionNewsletter.schema"
 import { sectionProseSchema } from "./SectionProse.schema"
 import { sectionPointsSchema } from "./SectionPoints.schema"
 import { sectionSplitSchema } from "./SectionSplit.schema"
+import { sectionTeamsSchema } from "./SectionTeams.schema"
 
 /**
  * Registro de secciones. Cada `type` del YAML apunta a un schema aquí y a un
@@ -38,6 +39,7 @@ export const sectionsSchema = (ctx: SchemaContext) =>
         sectionCardsSchema(),
         sectionPointsSchema(),
         sectionLogosSchema(ctx),
+        sectionTeamsSchema(ctx),
       ]),
     )
     .min(1, "La página necesita al menos una sección.")

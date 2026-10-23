@@ -1,0 +1,124 @@
+---
+import { Image } from "astro:assets"
+
+import Icon from "~/components/ui/Icon.astro"
+import { bf } from "~/lib/bf"
+
+import type { SectionProps } from "./registry"
+
+type Props = SectionProps<"teams">
+
+const { id, area, items } = Astro.props
+
+const programs = {
+  frc: {
+    badge: "bg-brand-50 text-program-frc",
+    border: "border-program-frc",
+  },
+  ftc: {
+    badge: "bg-program-ftc-soft text-program-ftc",
+    border: "border-program-ftc",
+  },
+  "fll-challenge": {
+    badge: "bg-program-fll-challenge-soft text-program-fll-challenge",
+    border: "border-program-fll-challenge",
+  },
+  "fll-explore": {
+    badge: "bg-program-fll-explore-soft text-program-fll-explore",
+    border: "border-program-fll-explore",
+  },
+}
+---
+
+<section id={id} class="pt-12" {...bf(area, id, "shell", "container")}>
+  <div class="container-page">
+    <ul class="grid gap-8 sm:grid-cols-2">
+      {items.map((item) => (
+        <li
+          id={item.id}
+          class:list={[
+            "bg-surface flex flex-col overflow-hidden rounded-card border",
+            programs[item.program].border,
+          ]}
+        >
+          <div class="bg-surface-muted aspect-video">
+            {item.image ? (
+              <Image
+                src={item.image.src}
+                alt={item.image.alt}
+                widths={[420, 840]}
+                sizes="(min-width: 640px) 420px, 100vw"
+                class="size-full object-cover"
+              />
+            ) : (
+              <p class="text-muted flex size-full items-center justify-center px-6 text-center text-sm leading-5">
+                {item.imageNote}
+              </p>
+            )}
+          </div>
+          <div class="flex flex-1 flex-col gap-4 p-6">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-baseline justify-between gap-3">
+                <h2 class="text-ink text-xl leading-7 font-medium">
+                  {item.title}
+                </h2>
+                <p class="text-muted shrink-0 text-sm leading-5">{item.meta}</p>
+              </div>
+              <p
+                class:list={[
+                  "w-fit rounded-pill px-3 py-1 text-sm leading-5",
+                  programs[item.program].badge,
+                ]}
+              >
+                {item.badge}
+              </p>
+              {item.season && (
+                <p class="bg-surface-muted text-ink w-fit rounded-control px-3 py-1 text-sm leading-5">
+                  {item.season}
+                </p>
+              )}
+            </div>
+            <p class="text-muted text-sm leading-5">{item.body}</p>
+            {item.facts && item.facts.length > 0 && (
+              <div class="flex flex-col gap-3">
+                {item.facts.map((fact) => (
+                  <div>
+                    <p class="text-muted text-xs leading-4 font-medium">
+                      {fact.label}
+                    </p>
+                    <p class="text-ink mt-1 text-sm leading-5">{fact.value}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+            {item.awards && (
+              <div>
+                <p class="text-muted text-xs leading-4 font-medium">
+                  {item.awards.label}
+                </p>
+                <ul class="mt-2 flex flex-col gap-1">
+                  {item.awards.items.map((award) => (
+                    <li class="text-muted flex gap-2 text-sm leading-5">
+                      <span class="text-brand-600" aria-hidden="true">
+                        •
+                      </span>
+                      <span>{award}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <a
+              href={item.link.href}
+              class="text-muted mt-auto inline-flex items-center justify-between pt-2 text-sm leading-5"
+            >
+              {item.link.label}
+              <span class="sr-only"> {item.title}</span>
+              <Icon name="arrow-right" class="size-4" />
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

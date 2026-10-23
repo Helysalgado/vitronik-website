@@ -7,6 +7,8 @@ export const sectionHeroSchema = (ctx: SchemaContext) =>
   z.object({
     type: z.literal("hero"),
     id: sectionId,
+    /** inverse: fondo azul y texto blanco, cuando la portada no lleva foto. */
+    tone: z.enum(["default", "inverse"]).default("default"),
     eyebrow: text.optional(),
     heading: text,
     body: text.optional(),

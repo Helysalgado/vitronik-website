@@ -41,6 +41,7 @@ Bloque principal al inicio de la página.
 | `heading`      | sí          | Título                                               |
 | `body`         | no          | Texto de apoyo                                       |
 | `image`        | no          | Imagen a un lado (`src`, `alt` y `caption` opcional) |
+| `tone`         | no          | `default` o `inverse` (fondo azul, sin foto)         |
 | `cta`          | no          | Botón principal                                      |
 | `secondaryCta` | no          | Botón secundario                                     |
 
@@ -90,18 +91,20 @@ Genera también los datos estructurados `FAQPage` para Google.
 
 ### `prose` — Texto corrido
 
-| Campo     | Obligatorio | Descripción                    |
-| --------- | ----------- | ------------------------------ |
-| `heading` | no          | Título                         |
-| `body`    | sí          | Texto (admite varios párrafos) |
+| Campo     | Obligatorio | Descripción                     |
+| --------- | ----------- | ------------------------------- |
+| `heading` | no          | Título                          |
+| `body`    | sí          | Texto (admite varios párrafos)  |
+| `variant` | no          | `default` o `note` (nota breve) |
 
 ### `cta` — Llamado a la acción
 
-| Campo     | Obligatorio | Descripción |
-| --------- | ----------- | ----------- |
-| `heading` | sí          | Título      |
-| `body`    | no          | Texto       |
-| `cta`     | sí          | Botón       |
+| Campo     | Obligatorio | Descripción                                      |
+| --------- | ----------- | ------------------------------------------------ |
+| `heading` | sí          | Título                                           |
+| `body`    | no          | Texto                                            |
+| `cta`     | sí          | Botón                                            |
+| `variant` | no          | `band` (oscuro), `panel` (dos columnas) o `card` |
 
 ### `contact` — Formulario de contacto
 
@@ -125,11 +128,12 @@ sección no aparece y no deja huecos.
 
 ### `metrics` — Cifras
 
-Franja de indicadores (valor + etiqueta).
+Franja de indicadores. `strip` los pone en fila; `cards` los pone en tarjetas centradas.
 
-| Campo   | Obligatorio | Descripción                 |
-| ------- | ----------- | --------------------------- |
-| `items` | sí (1 a 6)  | Lista de `{ value, label }` |
+| Campo     | Obligatorio | Descripción                           |
+| --------- | ----------- | ------------------------------------- |
+| `variant` | no          | `strip` (por defecto) o `cards`       |
+| `items`   | sí (1 a 6)  | Lista de `{ value, label?, detail? }` |
 
 ### `cards` — Cuadrícula de tarjetas
 
@@ -163,6 +167,18 @@ Columna de texto (y botón) junto a una lista de `{ title, body }`.
 | --------- | ----------- | ----------------------- |
 | `heading` | sí          | Título                  |
 | `items`   | sí (1 a 12) | Imágenes `{ src, alt }` |
+
+### `teams` — Fichas de equipo
+
+Foto, programa, datos y un enlace por equipo. El color del borde sale del programa
+(`frc`, `ftc`, `fll-challenge`, `fll-explore`).
+
+| Campo   | Obligatorio | Descripción                                                           |
+| ------- | ----------- | --------------------------------------------------------------------- |
+| `items` | sí (1 a 8)  | Fichas con `id`, `program`, `badge`, `title`, `meta`, `body` y `link` |
+
+Cada ficha puede llevar `season`, `facts` (`{ label, value }`), `awards` (`{ label, items }`)
+e `image` (`src` y `alt`). Si no hay foto, `imageNote` explica que está pendiente.
 
 ## Cómo está construida una sección
 
