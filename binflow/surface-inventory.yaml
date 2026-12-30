@@ -5,6 +5,184 @@
 version: 1
 project_key: vitronik
 surfaces:
+  - bf_id: comunidad.introduccion.shell
+    kind: container
+    area: comunidad
+    section: introduccion
+    path: src/content/pages/es/comunidad.yaml
+    locator: github:src/content/pages/es/comunidad.yaml#sections.introduccion
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: comunidad.introduccion.heading
+    kind: style_target
+    area: comunidad
+    section: introduccion
+    path: src/content/pages/es/comunidad.yaml
+    locator: github:src/content/pages/es/comunidad.yaml#sections.introduccion.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Comunidad
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: comunidad.introduccion.body
+    kind: copy
+    area: comunidad
+    section: introduccion
+    path: src/content/pages/es/comunidad.yaml
+    locator: github:src/content/pages/es/comunidad.yaml#sections.introduccion.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Caja de herramientas: recursos, manuales, guías y plantillas organizados por categoría y área"
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: comunidad.introduccion.image
+    kind: image
+    area: comunidad
+    section: introduccion
+    path: src/content/pages/es/comunidad.yaml
+    locator: github:src/content/pages/es/comunidad.yaml#sections.introduccion.image.src
+    locales:
+      - es
+    publication_target: github_content
+    sample: ../../../assets/images/comunidad-fondo.avif
+    alt_locator: github:src/content/pages/es/comunidad.yaml#sections.introduccion.image.alt
+    presentation: img
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: comunidad.recursos.shell
+    kind: container
+    area: comunidad
+    section: recursos
+    path: src/content/pages/es/comunidad.yaml
+    locator: github:src/content/pages/es/comunidad.yaml#sections.recursos
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionLibrary.astro"
+  - bf_id: comunidad.recursos.categoryLabel
+    kind: copy
+    area: comunidad
+    section: recursos
+    path: src/content/pages/es/comunidad.yaml
+    locator: github:src/content/pages/es/comunidad.yaml#sections.recursos.categoryLabel
+    locales:
+      - es
+    publication_target: github_content
+    sample: Categoría
+    notes: "Componente: src/components/sections/SectionLibrary.astro"
+  - bf_id: comunidad.recursos.areaLabel
+    kind: copy
+    area: comunidad
+    section: recursos
+    path: src/content/pages/es/comunidad.yaml
+    locator: github:src/content/pages/es/comunidad.yaml#sections.recursos.areaLabel
+    locales:
+      - es
+    publication_target: github_content
+    sample: Área
+    notes: "Componente: src/components/sections/SectionLibrary.astro"
+  - bf_id: comunidad.recursos.subareaLabel
+    kind: copy
+    area: comunidad
+    section: recursos
+    path: src/content/pages/es/comunidad.yaml
+    locator: github:src/content/pages/es/comunidad.yaml#sections.recursos.subareaLabel
+    locales:
+      - es
+    publication_target: github_content
+    sample: Subárea
+    notes: "Componente: src/components/sections/SectionLibrary.astro"
+  - bf_id: comunidad.recursos.countLabel
+    kind: copy
+    area: comunidad
+    section: recursos
+    path: src/content/pages/es/comunidad.yaml
+    locator: github:src/content/pages/es/comunidad.yaml#sections.recursos.countLabel
+    locales:
+      - es
+    publication_target: github_content
+    sample: 6 recursos encontrados
+    notes: "Componente: src/components/sections/SectionLibrary.astro"
+  - bf_id: comunidad.recursos.actionLabel
+    kind: copy
+    area: comunidad
+    section: recursos
+    path: src/content/pages/es/comunidad.yaml
+    locator: github:src/content/pages/es/comunidad.yaml#sections.recursos.actionLabel
+    locales:
+      - es
+    publication_target: github_content
+    sample: Descargar
+    notes: "Componente: src/components/sections/SectionLibrary.astro"
+  - bf_id: contacto.formulario.shell
+    kind: container
+    area: contacto
+    section: formulario
+    path: src/content/pages/es/contacto.yaml
+    locator: github:src/content/pages/es/contacto.yaml#sections.formulario
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionContact.astro"
+  - bf_id: contacto.formulario.heading
+    kind: style_target
+    area: contacto
+    section: formulario
+    path: src/content/pages/es/contacto.yaml
+    locator: github:src/content/pages/es/contacto.yaml#sections.formulario.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Contáctanos
+    notes: "Componente: src/components/sections/SectionContact.astro"
+  - bf_id: contacto.formulario.body
+    kind: copy
+    area: contacto
+    section: formulario
+    path: src/content/pages/es/contacto.yaml
+    locator: github:src/content/pages/es/contacto.yaml#sections.formulario.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: ¿Tienes preguntas sobre nuestros equipos, proyectos o quieres colaborar con nosotros? Envíanos un mensaje y te responderemos pronto.
+    notes: "Componente: src/components/sections/SectionContact.astro"
+  - bf_id: contacto.formulario.addressLabel
+    kind: copy
+    area: contacto
+    section: formulario
+    path: src/content/pages/es/contacto.yaml
+    locator: github:src/content/pages/es/contacto.yaml#sections.formulario.addressLabel
+    locales:
+      - es
+    publication_target: github_content
+    sample: Dirección
+    notes: "Componente: src/components/sections/SectionContact.astro"
+  - bf_id: contacto.formulario.emailLabel
+    kind: copy
+    area: contacto
+    section: formulario
+    path: src/content/pages/es/contacto.yaml
+    locator: github:src/content/pages/es/contacto.yaml#sections.formulario.emailLabel
+    locales:
+      - es
+    publication_target: github_content
+    sample: E-mail
+    notes: "Componente: src/components/sections/SectionContact.astro"
+  - bf_id: contacto.formulario.socialLabel
+    kind: copy
+    area: contacto
+    section: formulario
+    path: src/content/pages/es/contacto.yaml
+    locator: github:src/content/pages/es/contacto.yaml#sections.formulario.socialLabel
+    locales:
+      - es
+    publication_target: github_content
+    sample: Encuéntranos en
+    notes: "Componente: src/components/sections/SectionContact.astro"
   - bf_id: equipos.introduccion.shell
     kind: container
     area: equipos
@@ -127,6 +305,455 @@ surfaces:
     sample: Pedir informes
     deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
     notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: equipos-ragnarok.perfil.shell
+    kind: container
+    area: equipos-ragnarok
+    section: perfil
+    path: src/content/pages/es/equipos/ragnarok.yaml
+    locator: github:src/content/pages/es/equipos/ragnarok.yaml#sections.perfil
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-ragnarok.perfil.crumb
+    kind: copy
+    area: equipos-ragnarok
+    section: perfil
+    path: src/content/pages/es/equipos/ragnarok.yaml
+    locator: github:src/content/pages/es/equipos/ragnarok.yaml#sections.perfil.crumb
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Equipos / Ragnarok #24198"
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-ragnarok.perfil.heading
+    kind: style_target
+    area: equipos-ragnarok
+    section: perfil
+    path: src/content/pages/es/equipos/ragnarok.yaml
+    locator: github:src/content/pages/es/equipos/ragnarok.yaml#sections.perfil.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Ragnarok #24198"
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-ragnarok.perfil.level
+    kind: copy
+    area: equipos-ragnarok
+    section: perfil
+    path: src/content/pages/es/equipos/ragnarok.yaml
+    locator: github:src/content/pages/es/equipos/ragnarok.yaml#sections.perfil.level
+    locales:
+      - es
+    publication_target: github_content
+    sample: Secundaria
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-ragnarok.perfil.image
+    kind: image
+    area: equipos-ragnarok
+    section: perfil
+    path: src/content/pages/es/equipos/ragnarok.yaml
+    locator: github:src/content/pages/es/equipos/ragnarok.yaml#sections.perfil.image.src
+    locales:
+      - es
+    publication_target: github_content
+    sample: ../../../../assets/images/equipo-ftc-ragnarok.avif
+    alt_locator: github:src/content/pages/es/equipos/ragnarok.yaml#sections.perfil.image.alt
+    presentation: img
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-ragnarok.perfil.aboutHeading
+    kind: style_target
+    area: equipos-ragnarok
+    section: perfil
+    path: src/content/pages/es/equipos/ragnarok.yaml
+    locator: github:src/content/pages/es/equipos/ragnarok.yaml#sections.perfil.aboutHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Acerca del Equipo
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-ragnarok.perfil.aboutBody
+    kind: copy
+    area: equipos-ragnarok
+    section: perfil
+    path: src/content/pages/es/equipos/ragnarok.yaml
+    locator: github:src/content/pages/es/equipos/ragnarok.yaml#sections.perfil.aboutBody
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Ragnarok es el equipo FTC #24198 del ecosistema Vitronik en Tecmilenio San Luis Potosí. Desarrollamos habilidades de diseño, construcción, programación y estrategia mediante los retos de FIRST Tech Challenge, con acompañamiento y trabajo colaborativo. Se fundó en la temporada 2023-2024 como Vitronik Jr. #24198; el cambio de nombre no crea un segundo equipo."
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-ragnarok.perfil.seasonsHeading
+    kind: style_target
+    area: equipos-ragnarok
+    section: perfil
+    path: src/content/pages/es/equipos/ragnarok.yaml
+    locator: github:src/content/pages/es/equipos/ragnarok.yaml#sections.perfil.seasonsHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Temporadas
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-challenge.perfil.shell
+    kind: container
+    area: equipos-vitronik-junior-challenge
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-challenge.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-challenge.yaml#sections.perfil
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-challenge.perfil.crumb
+    kind: copy
+    area: equipos-vitronik-junior-challenge
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-challenge.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-challenge.yaml#sections.perfil.crumb
+    locales:
+      - es
+    publication_target: github_content
+    sample: Equipos / FLL Challenge
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-challenge.perfil.heading
+    kind: style_target
+    area: equipos-vitronik-junior-challenge
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-challenge.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-challenge.yaml#sections.perfil.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: FLL Challenge
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-challenge.perfil.level
+    kind: copy
+    area: equipos-vitronik-junior-challenge
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-challenge.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-challenge.yaml#sections.perfil.level
+    locales:
+      - es
+    publication_target: github_content
+    sample: 9–16 años
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-challenge.perfil.image
+    kind: image
+    area: equipos-vitronik-junior-challenge
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-challenge.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-challenge.yaml#sections.perfil.image.src
+    locales:
+      - es
+    publication_target: github_content
+    sample: ../../../../assets/images/equipo-fll-challenge-vitronik-junior.avif
+    alt_locator: github:src/content/pages/es/equipos/vitronik-junior-challenge.yaml#sections.perfil.image.alt
+    presentation: img
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-challenge.perfil.aboutHeading
+    kind: style_target
+    area: equipos-vitronik-junior-challenge
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-challenge.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-challenge.yaml#sections.perfil.aboutHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Acerca del Equipo
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-challenge.perfil.aboutBody
+    kind: copy
+    area: equipos-vitronik-junior-challenge
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-challenge.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-challenge.yaml#sections.perfil.aboutBody
+    locales:
+      - es
+    publication_target: github_content
+    sample: FIRST LEGO League Challenge es la etapa del ecosistema Vitronik que combina construcción y programación de robots LEGO con investigación, innovación y resolución de problemas. El primer equipo nació en 2025, durante la temporada 2024-2025, y participó en el Regional de Guadalajara con nueve estudiantes, acompañados por mentores jóvenes de preparatoria. El nombre oficial y el número de inscripción del equipo siguen pendientes de confirmar.
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-challenge.perfil.seasonsHeading
+    kind: style_target
+    area: equipos-vitronik-junior-challenge
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-challenge.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-challenge.yaml#sections.perfil.seasonsHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Temporadas
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-explore.perfil.shell
+    kind: container
+    area: equipos-vitronik-junior-explore
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-explore.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-explore.yaml#sections.perfil
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-explore.perfil.crumb
+    kind: copy
+    area: equipos-vitronik-junior-explore
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-explore.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-explore.yaml#sections.perfil.crumb
+    locales:
+      - es
+    publication_target: github_content
+    sample: Equipos / Mini Vitronik
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-explore.perfil.heading
+    kind: style_target
+    area: equipos-vitronik-junior-explore
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-explore.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-explore.yaml#sections.perfil.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Mini Vitronik
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-explore.perfil.level
+    kind: copy
+    area: equipos-vitronik-junior-explore
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-explore.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-explore.yaml#sections.perfil.level
+    locales:
+      - es
+    publication_target: github_content
+    sample: Primaria
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-explore.perfil.image
+    kind: image
+    area: equipos-vitronik-junior-explore
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-explore.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-explore.yaml#sections.perfil.image.src
+    locales:
+      - es
+    publication_target: github_content
+    sample: ../../../../assets/images/equipo-fll-explore-vitronik-junior.avif
+    alt_locator: github:src/content/pages/es/equipos/vitronik-junior-explore.yaml#sections.perfil.image.alt
+    presentation: img
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-explore.perfil.aboutHeading
+    kind: style_target
+    area: equipos-vitronik-junior-explore
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-explore.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-explore.yaml#sections.perfil.aboutHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Acerca del Equipo
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-explore.perfil.aboutBody
+    kind: copy
+    area: equipos-vitronik-junior-explore
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-explore.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-explore.yaml#sections.perfil.aboutBody
+    locales:
+      - es
+    publication_target: github_content
+    sample: Mini Vitronik es la etapa de FIRST LEGO League Explore del ecosistema Vitronik en San Luis Potosí. Acerca a niñas y niños a la ingeniería, la programación y la creatividad con experiencias prácticas de LEGO. La historia local documentada comienza en 2018-2019 con Robosonrisas, una iniciativa de Ciencia con Propósito de Vida. El nombre Mini Vitronik se usa en la etapa reciente; no se asume que ambos nombres correspondan a una misma inscripción oficial.
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik-junior-explore.perfil.seasonsHeading
+    kind: style_target
+    area: equipos-vitronik-junior-explore
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik-junior-explore.yaml
+    locator: github:src/content/pages/es/equipos/vitronik-junior-explore.yaml#sections.perfil.seasonsHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Temporadas
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.shell
+    kind: container
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.crumb
+    kind: copy
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.crumb
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Equipos / Vitronik #6170"
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.heading
+    kind: style_target
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Vitronik #6170"
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.level
+    kind: copy
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.level
+    locales:
+      - es
+    publication_target: github_content
+    sample: Preparatoria
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.image
+    kind: image
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.image.src
+    locales:
+      - es
+    publication_target: github_content
+    sample: ../../../../assets/images/equipo-vitronik-portada.avif
+    alt_locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.image.alt
+    presentation: img
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.aboutHeading
+    kind: style_target
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.aboutHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Acerca del Equipo
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.aboutBody
+    kind: copy
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.aboutBody
+    locales:
+      - es
+    publication_target: github_content
+    sample: Equipo principal de el ecositema de vitronik en la categoria de FRC, fundado en 2015 por 12 estudiantes de Tecmilenio San Luis Potosí. Nos enfocamos en la innovación, vision tecnologica y formación integral de jóvenes ingenieros.
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.orgHeading
+    kind: style_target
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.orgHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Organigrama de mentores
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.orgEyebrow
+    kind: copy
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.orgEyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: FIRST Robotics Competition
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.robotsHeading
+    kind: style_target
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.robotsHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Robots
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.perfil.seasonsHeading
+    kind: style_target
+    area: equipos-vitronik
+    section: perfil
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.perfil.seasonsHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Temporadas
+    notes: "Componente: src/components/sections/SectionProfile.astro"
+  - bf_id: equipos-vitronik.patrocinadores.shell
+    kind: container
+    area: equipos-vitronik
+    section: patrocinadores
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.patrocinadores
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionLogos.astro"
+  - bf_id: equipos-vitronik.patrocinadores.heading
+    kind: style_target
+    area: equipos-vitronik
+    section: patrocinadores
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.patrocinadores.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Patrocinadores
+    notes: "Componente: src/components/sections/SectionLogos.astro"
+  - bf_id: equipos-vitronik.publicaciones.shell
+    kind: container
+    area: equipos-vitronik
+    section: publicaciones
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.publicaciones
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: equipos-vitronik.publicaciones.heading
+    kind: style_target
+    area: equipos-vitronik
+    section: publicaciones
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.publicaciones.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Publicaciones del Equipo
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: equipos-vitronik.publicaciones.cta
+    kind: chrome_denied
+    area: equipos-vitronik
+    section: publicaciones
+    path: src/content/pages/es/equipos/vitronik.yaml
+    locator: github:src/content/pages/es/equipos/vitronik.yaml#sections.publicaciones.cta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Ver todas →
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCards.astro"
   - bf_id: gracias.mensaje.shell
     kind: container
     area: gracias
@@ -236,7 +863,7 @@ surfaces:
     locales:
       - es
     publication_target: github_content
-    sample: Somos Vitronik, el equipo de robótica de Tecmilenio San Luis Potosí. Aprendemos tecnología, ingeniería y valores mediante programas FIRST, con trabajo en equipo e impacto social.
+    sample: Somos la comunidad de robótica de Tecmilenio San Luis Potosí. Desde 2015 aprendemos y compartimos ciencia, tecnología e ingeniería mediante programas FIRST y proyectos con nuestra comunidad.
     notes: "Componente: src/components/sections/SectionHero.astro"
   - bf_id: home.presentacion.image
     kind: image
@@ -354,6 +981,29 @@ surfaces:
     sample: Consultar reclutamiento en Contacto
     deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
     notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.equipos.note
+    kind: copy
+    area: home
+    section: equipos
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.equipos.note
+    locales:
+      - es
+    publication_target: github_content
+    sample: Vitronik nació en otoño de 2015 con 12 estudiantes de Tecmilenio San Luis Potosí y debutó en FIRST Robotics Competition en 2016. Desde entonces, ha ampliado su participación en programas FIRST y proyectos con la comunidad.
+    notes: "Componente: src/components/sections/SectionCards.astro"
+  - bf_id: home.equipos.noteCta
+    kind: chrome_denied
+    area: home
+    section: equipos
+    path: src/content/pages/es/index.yaml
+    locator: github:src/content/pages/es/index.yaml#sections.equipos.noteCta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Conoce nuestra trayectoria
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCards.astro"
   - bf_id: home.proyectos-sociales.shell
     kind: container
     area: home
@@ -396,7 +1046,7 @@ surfaces:
     locales:
       - es
     publication_target: github_content
-    sample: "Llevamos lo que aprendemos más allá de la competencia: talleres, demostraciones, mentoría y pláticas para acercar a más personas a STEM."
+    sample: Compartimos lo que aprendemos mediante experiencias de ciencia y tecnología, iniciativas de equidad de género y acciones de cuidado ambiental.
     notes: "Componente: src/components/sections/SectionCards.astro"
   - bf_id: home.proyectos-sociales.cta
     kind: chrome_denied
@@ -407,7 +1057,7 @@ surfaces:
     locales:
       - es
     publication_target: github_content
-    sample: Conocer Proyectos
+    sample: Conoce todos nuestros proyectos
     deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
     notes: "Componente: src/components/sections/SectionCards.astro"
   - bf_id: home.proyectos-sociales.secondaryCta
@@ -720,7 +1370,7 @@ surfaces:
     locales:
       - es
     publication_target: github_content
-    sample: oficialvitronik6170@gmail.com
+    sample: 6170vitronik@gmail.com
     notes: "Componente: src/components/sections/SectionCta.astro"
   - bf_id: home.contacto.location
     kind: copy
@@ -743,6 +1393,488 @@ surfaces:
       - es
     publication_target: github_content
     sample: Ir a Contacto
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: proyectos.introduccion.shell
+    kind: container
+    area: proyectos
+    section: introduccion
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.introduccion
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: proyectos.introduccion.eyebrow
+    kind: copy
+    area: proyectos
+    section: introduccion
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.introduccion.eyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: Impacto Social
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: proyectos.introduccion.heading
+    kind: style_target
+    area: proyectos
+    section: introduccion
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.introduccion.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Proyectos Sociales
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: proyectos.introduccion.body
+    kind: copy
+    area: proyectos
+    section: introduccion
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.introduccion.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: Acercamos la ciencia, la tecnología y la robótica a nuestras comunidades. Nuestras iniciativas continúan entre temporadas y se organizan en tres pilares.
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: proyectos.introduccion.image
+    kind: image
+    area: proyectos
+    section: introduccion
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.introduccion.image.src
+    locales:
+      - es
+    publication_target: github_content
+    sample: ../../../assets/images/proyectos-fondo.avif
+    alt_locator: github:src/content/pages/es/proyectos.yaml#sections.introduccion.image.alt
+    presentation: img
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: proyectos.cifras.shell
+    kind: container
+    area: proyectos
+    section: cifras
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.cifras
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionMetrics.astro"
+  - bf_id: proyectos.corte.shell
+    kind: container
+    area: proyectos
+    section: corte
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.corte
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionProse.astro"
+  - bf_id: proyectos.corte.body
+    kind: copy
+    area: proyectos
+    section: corte
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.corte.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: "Corte: 29 de diciembre de 2026. El alcance de Ciclo Digno corresponde a su trayectoria y no equivale a personas que recibieron toallas. En el Regional FTC SLP 2026 asistieron 18 de los 20 equipos registrados."
+    notes: "Componente: src/components/sections/SectionProse.astro"
+  - bf_id: proyectos.iniciativas.shell
+    kind: container
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.eyebrow
+    kind: copy
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.eyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: NUESTRO ENFOQUE
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.heading
+    kind: style_target
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Tres pilares para generar impacto
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.body
+    kind: copy
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: Así se organiza el trabajo social de Vitronik, según la Bitácora 2026.
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.initiativesEyebrow
+    kind: copy
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.initiativesEyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: INICIATIVAS
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.initiativesHeading
+    kind: style_target
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.initiativesHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Proyectos y actividades documentados
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.initiativesBody
+    kind: copy
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.initiativesBody
+    locales:
+      - es
+    publication_target: github_content
+    sample: Las temporadas y fechas indican cuándo hay evidencia de actividad; no establecen el inicio ni el cierre de cada iniciativa.
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.timelineEyebrow
+    kind: copy
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.timelineEyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: TRAYECTORIA
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.timelineHeading
+    kind: style_target
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.timelineHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Una historia de continuidad
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.timelineBody
+    kind: copy
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.timelineBody
+    locales:
+      - es
+    publication_target: github_content
+    sample: Hitos de Vitronik y temporadas con actividad documentada.
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.reachHeading
+    kind: style_target
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.reachHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Alcance histórico reportado
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.iniciativas.reachBody
+    kind: copy
+    area: proyectos
+    section: iniciativas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.iniciativas.reachBody
+    locales:
+      - es
+    publication_target: github_content
+    sample: A lo largo de sus primeras temporadas, Vitronik llegó a sus comunidades mediante proyectos sociales, actividades públicas y difusión en medios. Una presentación del equipo de alrededor de 2019 reportó un alcance combinado de 2,026,000. La cifra reúne el alcance directo e indirecto, incluida la difusión mediática, y no representa un conteo de personas únicas.
+    notes: "Componente: src/components/sections/SectionCatalog.astro"
+  - bf_id: proyectos.colaborar.shell
+    kind: container
+    area: proyectos
+    section: colaborar
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.colaborar
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: proyectos.colaborar.heading
+    kind: style_target
+    area: proyectos
+    section: colaborar
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.colaborar.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: ¿Tu institución está interesada?
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: proyectos.colaborar.body
+    kind: copy
+    area: proyectos
+    section: colaborar
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.colaborar.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: Colaboramos con escuelas, universidades y organizaciones para acercar la ciencia y la robótica a más comunidades. Cuéntanos qué le interesa a tu institución.
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: proyectos.colaborar.cta
+    kind: chrome_denied
+    area: proyectos
+    section: colaborar
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.colaborar.cta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Solicitar Proyecto Social
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: proyectos.colaborar.secondaryCta
+    kind: chrome_denied
+    area: proyectos
+    section: colaborar
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.colaborar.secondaryCta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Contactar al Equipo
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: proyectos.programas.shell
+    kind: container
+    area: proyectos
+    section: programas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.programas
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionFeatures.astro"
+  - bf_id: proyectos.programas.heading
+    kind: style_target
+    area: proyectos
+    section: programas
+    path: src/content/pages/es/proyectos.yaml
+    locator: github:src/content/pages/es/proyectos.yaml#sections.programas.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Tipos de Programas que Ofrecemos
+    notes: "Componente: src/components/sections/SectionFeatures.astro"
+  - bf_id: temporadas.introduccion.shell
+    kind: container
+    area: temporadas
+    section: introduccion
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.introduccion
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: temporadas.introduccion.eyebrow
+    kind: copy
+    area: temporadas
+    section: introduccion
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.introduccion.eyebrow
+    locales:
+      - es
+    publication_target: github_content
+    sample: Historial Competitivo
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: temporadas.introduccion.heading
+    kind: style_target
+    area: temporadas
+    section: introduccion
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.introduccion.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Temporadas
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: temporadas.introduccion.body
+    kind: copy
+    area: temporadas
+    section: introduccion
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.introduccion.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: Nuestro recorrido en las competencias FIRST desde 2015. Cada temporada representa aprendizaje, innovación y crecimiento como equipo.
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: temporadas.introduccion.image
+    kind: image
+    area: temporadas
+    section: introduccion
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.introduccion.image.src
+    locales:
+      - es
+    publication_target: github_content
+    sample: ../../../assets/images/temporadas-fondo.avif
+    alt_locator: github:src/content/pages/es/temporadas.yaml#sections.introduccion.image.alt
+    presentation: img
+    notes: "Componente: src/components/sections/SectionHero.astro"
+  - bf_id: temporadas.cifras.shell
+    kind: container
+    area: temporadas
+    section: cifras
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.cifras
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionMetrics.astro"
+  - bf_id: temporadas.archivo.shell
+    kind: container
+    area: temporadas
+    section: archivo
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.archivo
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionSeasons.astro"
+  - bf_id: temporadas.archivo.currentHeading
+    kind: style_target
+    area: temporadas
+    section: archivo
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.archivo.currentHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Temporada Actual
+    notes: "Componente: src/components/sections/SectionSeasons.astro"
+  - bf_id: temporadas.archivo.previousHeading
+    kind: style_target
+    area: temporadas
+    section: archivo
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.archivo.previousHeading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Temporadas Anteriores
+    notes: "Componente: src/components/sections/SectionSeasons.astro"
+  - bf_id: temporadas.archivo.previousNote
+    kind: copy
+    area: temporadas
+    section: archivo
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.archivo.previousNote
+    locales:
+      - es
+    publication_target: github_content
+    sample: + indica un mínimo documentado
+    notes: "Componente: src/components/sections/SectionSeasons.astro"
+  - bf_id: temporadas.archivo.cta
+    kind: chrome_denied
+    area: temporadas
+    section: archivo
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.archivo.cta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Ver Detalles de la Temporada
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionSeasons.astro"
+  - bf_id: temporadas.cierre.shell
+    kind: container
+    area: temporadas
+    section: cierre
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.cierre
+    locales:
+      - es
+    publication_target: github_content
+    sample: ""
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: temporadas.cierre.heading
+    kind: style_target
+    area: temporadas
+    section: cierre
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.cierre.heading
+    locales:
+      - es
+    publication_target: github_content
+    sample: Cada temporada, nuevos retos
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: temporadas.cierre.body
+    kind: copy
+    area: temporadas
+    section: cierre
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.cierre.body
+    locales:
+      - es
+    publication_target: github_content
+    sample: Las competencias FIRST cambian cada año, presentando nuevos desafíos que nos impulsan a innovar, aprender y crecer como equipo. Únete a nosotros para la próxima temporada.
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: temporadas.cierre.cta
+    kind: chrome_denied
+    area: temporadas
+    section: cierre
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.cierre.cta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Conocer los Equipos
+    deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
+    notes: "Componente: src/components/sections/SectionCta.astro"
+  - bf_id: temporadas.cierre.secondaryCta
+    kind: chrome_denied
+    area: temporadas
+    section: cierre
+    path: src/content/pages/es/temporadas.yaml
+    locator: github:src/content/pages/es/temporadas.yaml#sections.cierre.secondaryCta
+    locales:
+      - es
+    publication_target: github_content
+    sample: Ver Cobertura de Eventos
     deny_reason: "Etiqueta o URL de CTA: es chrome, no texto editable."
     notes: "Componente: src/components/sections/SectionCta.astro"
   - bf_id: privacidad.document.shell

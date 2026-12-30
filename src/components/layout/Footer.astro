@@ -32,12 +32,14 @@ function socialIcon(label: string): string | undefined {
   const name = label.toLowerCase()
   if (name.includes("facebook")) return "facebook"
   if (name.includes("instagram")) return "instagram"
+  if (name.includes("youtube")) return "youtube"
+  if (name.includes("github")) return "github"
   if (name.includes("correo") || name.includes("mail")) return "mail"
   return undefined
 }
 ---
 
-<footer class="border-line bg-surface-muted border-t">
+<footer class="bg-surface-muted">
   <div class="container-page py-12">
     <div class="grid gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-4">
       <div>

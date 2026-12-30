@@ -1,0 +1,68 @@
+# Perfil de Ragnarok. Datos de la ficha de Equipos y del historial de temporadas
+# (corte: 29 de diciembre de 2026). Sin organigrama ni robots: no hay registro público.
+title: Ragnarok 24198, equipo de secundaria
+description: >-
+  Ragnarok es el equipo FTC 24198 de Vitronik en Tecmilenio San Luis Potosí.
+  Compite en FIRST Tech Challenge desde la temporada 2023-2024.
+sections:
+  - type: profile
+    id: perfil
+    crumb: "Equipos / Ragnarok #24198"
+    badge: FTC
+    heading: "Ragnarok #24198"
+    level: Secundaria
+    image:
+      src: ../../../../assets/images/equipo-ftc-ragnarok.avif
+      alt: Integrantes de Ragnarok ajustan su robot de FTC, con el número 24198.
+    metrics:
+      - value: "#24198"
+        label: Número de equipo
+        icon: users
+      - value: "Desde\n2023"
+        label: Fundación del equipo FTC
+        icon: calendar-days
+      - value: "3"
+        label: Premios y reconocimientos
+        icon: trophy
+      - value: "4"
+        label: Temporadas
+        icon: award
+    aboutHeading: Acerca del Equipo
+    aboutBody: >-
+      Ragnarok es el equipo FTC #24198 del ecosistema Vitronik en Tecmilenio
+      San Luis Potosí. Desarrollamos habilidades de diseño, construcción,
+      programación y estrategia mediante los retos de FIRST Tech Challenge,
+      con acompañamiento y trabajo colaborativo. Se fundó en la temporada
+      2023-2024 como Vitronik Jr. #24198; el cambio de nombre no crea un
+      segundo equipo.
+    facts:
+      - label: Categoría
+        value: FTC
+      - label: Nivel
+        value: Secundaria
+      - label: Institución
+        value: Tecmilenio SLP
+    seasonsHeading: Temporadas
+    seasons:
+      - year: 2026-2027
+        status: En curso
+        detail: Participó en el Regional FTC de Guadalajara.
+        award: 0 premios y reconocimientos
+      - year: 2025-2026
+        status: Completada
+        detail: >-
+          Innovate Award, Judges' Choice Award y participación en el
+          Campeonato Nacional de FTC.
+        award: 2 premios
+      - year: 2024-2025
+        status: Completada
+        detail: >-
+          Design Award en el Regional FTC de Monterrey. El 100% de los
+          integrantes contaban con beca; cinco estudiantes avanzaron a FRC.
+        award: 1 premio
+      - year: 2023-2024
+        status: Completada
+        detail: >-
+          Fundación como Vitronik Jr. #24198, con 32 integrantes de seis
+          escuelas y ocho estudiantes becados. Participó en los regionales
+          de Toluca y Ciudad de México.

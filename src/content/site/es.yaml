@@ -11,15 +11,15 @@ nav:
   - label: Equipos
     href: /equipos
   - label: Proyectos
-    href: /#proyectos-sociales
+    href: /proyectos
   - label: Temporadas
-    href: /#temporadas
+    href: /temporadas
   - label: Comunidad
-    href: /#comunidad
+    href: /comunidad
   - label: Blog
     href: /#blog
   - label: Contacto
-    href: /#contacto
+    href: /contacto
 
 footer:
   tagline: |-
@@ -37,15 +37,15 @@ footer:
     - label: Equipos
       href: /equipos
     - label: Proyectos Sociales
-      href: /#proyectos-sociales
+      href: /proyectos
     - label: Temporadas
-      href: /#temporadas
+      href: /temporadas
     - label: Comunidad
-      href: /#comunidad
+      href: /comunidad
     - label: Blog
       href: /#blog
     - label: Contacto
-      href: /#contacto
+      href: /contacto
     - label: Privacidad
       href: /privacidad
     - label: Términos
@@ -55,7 +55,10 @@ footer:
 contact:
   email: oficialvitronik6170@gmail.com
   phone: "444 129 2200"
-  address: Av. Parque Chapultepec 1550, 78299 San Luis Potosí, S.L.P.
+  address: |-
+    Tecmilenio Campus San Luis Potosí
+    Av. Parque Chapultepec 1450
+    78295 San Luis Potosí, S.L.P.
 
 social:
   - label: Facebook

@@ -13,19 +13,19 @@ const { id, area, items } = Astro.props
 const programs = {
   frc: {
     badge: "bg-brand-50 text-program-frc",
-    border: "border-program-frc",
+    card: "card-gradient-frc",
   },
   ftc: {
     badge: "bg-program-ftc-soft text-program-ftc",
-    border: "border-program-ftc",
+    card: "card-gradient-ftc",
   },
   "fll-challenge": {
     badge: "bg-program-fll-challenge-soft text-program-fll-challenge",
-    border: "border-program-fll-challenge",
+    card: "card-gradient-fll",
   },
   "fll-explore": {
     badge: "bg-program-fll-explore-soft text-program-fll-explore",
-    border: "border-program-fll-explore",
+    card: "card-gradient-fll",
   },
 }
 ---
@@ -37,11 +37,14 @@ const programs = {
         <li
           id={item.id}
           class:list={[
-            "bg-surface flex flex-col overflow-hidden rounded-card border",
-            programs[item.program].border,
+            "border-line has-[:focus-visible]:ring-brand-500 relative flex flex-col overflow-hidden rounded-card border has-[:focus-visible]:ring-2",
+            programs[item.program].card,
+            item.program === "frc" || item.program === "ftc"
+              ? "md:min-h-[724px]"
+              : "md:min-h-[656px]",
           ]}
         >
-          <div class="bg-surface-muted aspect-video">
+          <div class="bg-surface-muted h-[234px] overflow-hidden">
             {item.image ? (
               <Image
                 src={item.image.src}
@@ -59,7 +62,7 @@ const programs = {
           <div class="flex flex-1 flex-col gap-4 p-6">
             <div class="flex flex-col gap-2">
               <div class="flex items-baseline justify-between gap-3">
-                <h2 class="text-ink text-xl leading-7 font-medium">
+                <h2 class="text-ink text-xl leading-7 font-bold">
                   {item.title}
                 </h2>
                 <p class="text-muted shrink-0 text-sm leading-5">{item.meta}</p>
@@ -99,7 +102,7 @@ const programs = {
                 <ul class="mt-2 flex flex-col gap-1">
                   {item.awards.items.map((award) => (
                     <li class="text-muted flex gap-2 text-sm leading-5">
-                      <span class="text-brand-600" aria-hidden="true">
+                      <span class="text-brand-500" aria-hidden="true">
                         •
                       </span>
                       <span>{award}</span>
@@ -110,9 +113,12 @@ const programs = {
             )}
             <a
               href={item.link.href}
-              class="text-muted mt-auto inline-flex items-center justify-between pt-2 text-sm leading-5"
+              class="text-muted mt-auto inline-flex items-center justify-between pt-2 text-sm leading-5 after:absolute after:inset-0"
             >
-              {item.link.label}
+              <span class="inline-flex items-center gap-2">
+                <Icon name="users" class="size-4" />
+                {item.link.label}
+              </span>
               <span class="sr-only"> {item.title}</span>
               <Icon name="arrow-right" class="size-4" />
             </a>

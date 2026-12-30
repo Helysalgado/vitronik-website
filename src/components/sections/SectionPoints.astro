@@ -17,7 +17,7 @@ const { id, area, isFirst, eyebrow, heading, body, cta, points } = Astro.props
       <div class="contents">
         {eyebrow && (
           <p
-            class="text-brand-600 text-xs leading-4 font-medium"
+            class="text-brand-500 text-xs leading-4 font-medium"
             {...bf(area, id, "eyebrow", "copy")}
           >
             {eyebrow}
@@ -25,7 +25,7 @@ const { id, area, isFirst, eyebrow, heading, body, cta, points } = Astro.props
         )}
         <Heading
           isFirst={isFirst}
-          class="text-ink text-2xl leading-8 font-semibold tracking-tight"
+          class="text-ink text-[26px] leading-8 font-medium tracking-tight"
           {...bf(area, id, "heading", "style_target")}
         >
           {heading}
@@ -55,7 +55,7 @@ const { id, area, isFirst, eyebrow, heading, body, cta, points } = Astro.props
           {point.icon && (
             <Icon
               name={point.icon}
-              class="text-brand-600 mt-0.5 size-6 shrink-0"
+              class="text-brand-500 mt-0.5 size-6 shrink-0"
             />
           )}
           <div>

@@ -1,70 +1,73 @@
 @import "tailwindcss";
 
 /*
- * Tokens de diseño Vitronik (extraídos del Design System de Figma).
+ * Tokens de diseño Vitronik (Design System de Figma, base nocturna).
  * Es el ÚNICO lugar con colores y tipografía: los componentes usan clases
  * como `bg-surface`, `text-ink` o `bg-brand-600`.
  * Ver docs/guias/diseno-y-marca.md
  *
- * Tipografía: Inter Variable (@fontsource-variable/inter en BaseLayout).
- * Escala tipográfica de referencia (tamaño / interlínea · peso):
- *   Display 48/56 · 700 | H1 32/40 · 700 | H2 24/32 · 600
- *   H3 20/28 · 500 | H4 18/24 · 500 | cuerpo 16/24 · 400
- * Espaciado base: múltiplos de 4 px (4–64). Breakpoints móvil aún no están
- * en Figma; se definirán al construir las páginas.
+ * Tipografía: Exo 2 para títulos y Urbanist para texto
+ * (@fontsource-variable/exo-2 y urbanist en BaseLayout).
+ * Escala: exhibición 52/56 · 500 | H1 36/40 · 500 | H2 26/32 · 500
+ * H3 20/28 · 600 | cuerpo 16/24 · 400 | apoyo 14/20 · 400
  */
 @theme {
   --font-sans:
-    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    "Urbanist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
     sans-serif;
+  --font-display:
+    "Exo 2 Variable", "Urbanist Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Marca: azul #0066CC como acción primaria */
-  --color-brand-50: #e6f0fa;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #99c2eb;
-  --color-brand-300: #66a3e0;
-  --color-brand-400: #3385d6;
-  --color-brand-500: #0066cc;
-  --color-brand-600: #0066cc;
-  --color-brand-700: #0052a3;
-  --color-brand-800: #003d7a;
-  --color-brand-900: #002952;
+  /* Acento #65A5FF y acción primaria #285FC2 */
+  --color-brand-50: #10233d;
+  --color-brand-100: #163056;
+  --color-brand-200: #1d4278;
+  --color-brand-300: #2a5aa8;
+  --color-brand-400: #3d78d4;
+  --color-brand-500: #65a5ff;
+  --color-brand-600: #285fc2;
+  --color-brand-700: #65a5ff;
+  --color-brand-800: #8fbcff;
+  --color-brand-900: #c5ddff;
 
   /* Superficies y texto */
-  --color-surface: #ffffff;
-  --color-surface-muted: #f8f9fb;
-  --color-surface-inverse: #101828;
-  /* Velo del hero (degradado sobre la fotografía, #071525) */
+  --color-surface: #060d16;
+  --color-surface-muted: #0c1724;
+  --color-surface-card: #122131;
+  --color-surface-inverse: #0c1724;
   --color-hero-scrim: #071525;
-  --color-ink: #101828;
+  --color-banner-glow: #1a2028;
+  --color-circuit: #c6b49e;
+  --shadow-card: 0 6px 16px rgb(0 0 0 / 0.29);
+  --color-ink: #f1f2f4;
   --color-ink-inverse: #ffffff;
-  --color-muted: #626274;
-  --color-line: #e5e7eb;
+  --color-muted: #b4bfcc;
+  --color-line: #25384b;
 
-  /* Estados (texto principal + énfasis + fondo suave) */
-  --color-success: #008236;
-  --color-success-emphasis: #00a63e;
-  --color-success-soft: #dcfce7;
-  --color-warning: #956000;
-  --color-warning-emphasis: #f59e0b;
-  --color-warning-soft: #ffedd4;
-  --color-danger: #dc2626;
-  --color-info-soft: #dbeafe;
+  /* Estados */
+  --color-success: #87d6b0;
+  --color-success-emphasis: #71c69e;
+  --color-success-soft: #132c28;
+  --color-warning: #ffd16a;
+  --color-warning-emphasis: #e5aa32;
+  --color-warning-soft: #302616;
+  --color-danger: #ff626b;
+  --color-info-soft: #10233d;
 
   /* Programas FIRST (el nombre va siempre con el color) */
-  --color-program-frc: #0066cc;
-  --color-program-ftc: #dc2626;
-  --color-program-ftc-soft: #fce9e9;
-  --color-program-fll-challenge: #10b981;
-  --color-program-fll-challenge-soft: #e7f8f2;
-  --color-program-fll-explore: #f59e0b;
-  --color-program-fll-explore-soft: #fef5e7;
+  --color-program-frc: #3478e5;
+  --color-program-ftc: #d83d49;
+  --color-program-ftc-soft: #32151d;
+  --color-program-fll-challenge: #e5aa32;
+  --color-program-fll-challenge-soft: #302616;
+  --color-program-fll-explore: #e5aa32;
+  --color-program-fll-explore-soft: #302616;
 
   /* Radios según función en Figma */
   --radius-field: 0.25rem; /* 4px · campos */
-  --radius-control: 0.625rem; /* 10px · botones */
-  --radius-card: 0.625rem; /* 10px · tarjetas */
-  --radius-feature: 0.875rem; /* 14px · bloques destacados */
+  --radius-control: 0.5rem; /* 8px · botones */
+  --radius-card: 0.5rem; /* 8px · tarjetas */
+  --radius-feature: 0.5rem; /* 8px · bloques destacados */
   --radius-pill: 999px; /* insignias y filtros */
 }
 
@@ -81,11 +84,17 @@
   }
 
   :focus-visible {
-    @apply outline-brand-600 outline-2 outline-offset-2;
+    @apply outline-brand-500 outline-2 outline-offset-2;
   }
 
   [id] {
     scroll-margin-top: 5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
 }
 
@@ -97,9 +106,146 @@
 @utility hero-scrim {
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--color-hero-scrim) 86%, transparent),
-    color-mix(in srgb, var(--color-hero-scrim) 27%, transparent)
+    color-mix(in srgb, var(--color-surface) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface) 78%, transparent) 52%,
+    color-mix(in srgb, var(--color-surface) 19%, transparent) 100%
   );
+}
+
+@utility banner-scrim {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-surface) 92%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface) 78%, transparent) 52%,
+    color-mix(in srgb, var(--color-surface) 19%, transparent) 100%
+  );
+}
+
+@utility banner-fade-proyectos {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-surface) 0%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface) 4%, transparent) 50%,
+    color-mix(in srgb, var(--color-surface) 28%, transparent) 78%,
+    color-mix(in srgb, var(--color-surface) 89%, transparent) 100%
+  );
+}
+
+@utility banner-fade-temporadas {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-surface) 8%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface) 11%, transparent) 48%,
+    color-mix(in srgb, var(--color-surface) 26%, transparent) 70%,
+    color-mix(in srgb, var(--color-surface) 89%, transparent) 100%
+  );
+}
+
+@utility banner-fade-comunidad {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-surface) 3%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface) 14%, transparent) 17%,
+    color-mix(in srgb, var(--color-surface) 29%, transparent) 34%,
+    color-mix(in srgb, var(--color-surface) 17%, transparent) 50%,
+    color-mix(in srgb, var(--color-surface) 19%, transparent) 67%,
+    color-mix(in srgb, var(--color-surface) 55%, transparent) 86%,
+    color-mix(in srgb, var(--color-surface) 96%, transparent) 100%
+  );
+}
+
+@utility profile-scrim {
+  background: linear-gradient(
+    0deg,
+    color-mix(in srgb, var(--color-surface) 90%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface) 6%, transparent) 100%
+  );
+}
+
+@utility hero-radial {
+  background:
+    radial-gradient(
+      ellipse 64% 56% at 53% 51%,
+      color-mix(in srgb, var(--color-brand-50) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-surface-muted) 48%, transparent) 57%,
+      transparent 100%
+    ),
+    var(--color-surface);
+}
+
+@utility banner-radial-proyectos {
+  background: radial-gradient(
+    ellipse 55% 59% at 52% 49%,
+    color-mix(in srgb, var(--color-banner-glow) 96%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface-muted) 62%, transparent) 56%,
+    transparent 100%
+  );
+}
+
+@utility banner-radial-temporadas {
+  background: radial-gradient(
+    ellipse 64% 56% at 53% 51%,
+    color-mix(in srgb, var(--color-brand-50) 88%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface-muted) 48%, transparent) 57%,
+    transparent 100%
+  );
+}
+
+@utility card-gradient-frc {
+  background: linear-gradient(
+    98.5deg,
+    var(--color-brand-50) 0%,
+    var(--color-surface-card) 42%,
+    var(--color-surface-muted) 100%
+  );
+}
+
+@utility card-gradient-ftc {
+  background: linear-gradient(
+    98.5deg,
+    var(--color-program-ftc-soft) 0%,
+    var(--color-surface-card) 42%,
+    var(--color-surface-muted) 100%
+  );
+}
+
+@utility card-gradient-fll {
+  background: linear-gradient(
+    98.5deg,
+    var(--color-program-fll-challenge-soft) 0%,
+    var(--color-surface-card) 42%,
+    var(--color-surface-muted) 100%
+  );
+}
+
+@utility card-gradient-surface {
+  background: linear-gradient(
+    113deg,
+    var(--color-surface-card) 0%,
+    var(--color-surface-muted) 100%
+  );
+}
+
+@utility card-radial-proyectos {
+  background:
+    radial-gradient(
+      ellipse 55% 59% at 52% 49%,
+      color-mix(in srgb, var(--color-banner-glow) 96%, transparent) 0%,
+      color-mix(in srgb, var(--color-surface-muted) 62%, transparent) 56%,
+      transparent 100%
+    ),
+    var(--color-surface);
+}
+
+@utility card-radial-temporadas {
+  background:
+    radial-gradient(
+      ellipse 64% 56% at 53% 51%,
+      color-mix(in srgb, var(--color-brand-50) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-surface-muted) 48%, transparent) 57%,
+      transparent 100%
+    ),
+    var(--color-surface);
 }
 
 /* Tipografía para Markdown (páginas legales y secciones `prose`). */
@@ -124,7 +270,7 @@
     @apply list-decimal pl-6;
   }
   & a {
-    @apply text-brand-700 underline underline-offset-2;
+    @apply text-brand-500 underline underline-offset-2;
   }
   & strong {
     @apply text-ink font-semibold;

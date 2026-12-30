@@ -5,6 +5,10 @@ import type { Locale } from "~/config/locales"
 import type { SectionType } from "~/lib/bsi-fields"
 
 import { sectionCardsSchema } from "./SectionCards.schema"
+import { sectionCatalogSchema } from "./SectionCatalog.schema"
+import { sectionLibrarySchema } from "./SectionLibrary.schema"
+import { sectionProfileSchema } from "./SectionProfile.schema"
+import { sectionSeasonsSchema } from "./SectionSeasons.schema"
 import { sectionContactSchema } from "./SectionContact.schema"
 import { sectionCtaSchema } from "./SectionCta.schema"
 import { sectionFaqSchema } from "./SectionFaq.schema"
@@ -40,6 +44,10 @@ export const sectionsSchema = (ctx: SchemaContext) =>
         sectionPointsSchema(),
         sectionLogosSchema(ctx),
         sectionTeamsSchema(ctx),
+        sectionCatalogSchema(),
+        sectionSeasonsSchema(),
+        sectionLibrarySchema(),
+        sectionProfileSchema(ctx),
       ]),
     )
     .min(1, "La página necesita al menos una sección.")

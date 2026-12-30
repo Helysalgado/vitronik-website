@@ -1,0 +1,127 @@
+---
+import Icon from "~/components/ui/Icon.astro"
+import { bf } from "~/lib/bf"
+
+import type { SectionProps } from "./registry"
+
+type Props = SectionProps<"library">
+
+const {
+  id,
+  area,
+  categoryLabel,
+  categories,
+  areaLabel,
+  areas,
+  subareaLabel,
+  subareas,
+  countLabel,
+  actionLabel,
+  items,
+} = Astro.props
+
+const chip = (label: string) => {
+  if (label === "FRC") return "bg-program-frc text-white"
+  if (label === "FTC") return "bg-program-ftc text-white"
+  if (label === "FLL") return "bg-program-fll-challenge text-surface"
+  return "bg-surface-card text-ink"
+}
+
+const itemIcon = (kind: string) => {
+  if (kind === "Guía") return "file-text"
+  if (kind === "Plantilla") return "clipboard-list"
+  if (kind === "Proceso") return "file-code"
+  return "book-open"
+}
+---
+
+<section
+  id={id}
+  class="relative z-10 pb-10 md:-mt-[132px]"
+  {...bf(area, id, "shell", "container")}
+>
+  <div class="container-page flex flex-col gap-6">
+    <div class="grid gap-6 md:grid-cols-3 md:gap-6">
+      <div>
+        <p
+          class="text-muted text-xs leading-4 font-medium"
+          {...bf(area, id, "categoryLabel", "copy")}
+        >
+          {categoryLabel}
+        </p>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {categories.map((item) => (
+            <li
+              class:list={[
+                "rounded-pill px-3 py-1 text-sm leading-5 font-medium",
+                chip(item),
+              ]}
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p
+          class="text-muted text-xs leading-4 font-medium"
+          {...bf(area, id, "areaLabel", "copy")}
+        >
+          {areaLabel}
+        </p>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {areas.map((item) => (
+            <li class="bg-surface-card text-ink rounded-pill px-3 py-1 text-sm leading-5 font-medium">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <p
+          class="text-muted text-xs leading-4 font-medium"
+          {...bf(area, id, "subareaLabel", "copy")}
+        >
+          {subareaLabel}
+        </p>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {subareas.map((item) => (
+            <li class="bg-surface-card text-ink rounded-pill px-3 py-1 text-sm leading-5 font-medium">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <p
+      class="text-muted text-sm leading-5"
+      {...bf(area, id, "countLabel", "copy")}
+    >
+      {countLabel}
+    </p>
+    <span class="sr-only" {...bf(area, id, "actionLabel", "copy")}>
+      {actionLabel}
+    </span>
+
+    <ul class="flex flex-col gap-3">
+      {items.map((item) => (
+        <li class="border-line bg-surface-card flex min-h-[102px] flex-col gap-4 rounded-card border px-5 py-5 sm:flex-row sm:items-center">
+          <span class="bg-brand-50 text-brand-500 flex size-11 shrink-0 items-center justify-center rounded-control">
+            <Icon name={itemIcon(item.kind)} />
+          </span>
+          <div class="min-w-0 flex-1">
+            <h2 class="text-ink text-lg leading-6">{item.title}</h2>
+            <p class="text-muted mt-1 text-sm leading-5">
+              {[item.kind, ...item.tags].join("  ·  ")}
+            </p>
+          </div>
+          <p class="bg-brand-600 inline-flex h-10 items-center gap-2 rounded-control px-4 text-sm leading-5 font-medium text-white">
+            <Icon name="download" class="size-4" />
+            {actionLabel}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

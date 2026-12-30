@@ -1,6 +1,6 @@
 import { z } from "astro/zod"
 
-import { sectionId, text } from "./fields"
+import { sectionIcon, sectionId, text } from "./fields"
 
 export const sectionFeaturesSchema = () =>
   z.object({
@@ -10,6 +10,8 @@ export const sectionFeaturesSchema = () =>
     heading: text,
     body: text.optional(),
     items: z
-      .array(z.object({ title: text, body: text }))
+      .array(
+        z.object({ icon: sectionIcon.optional(), title: text, body: text }),
+      )
       .min(1, "Agrega al menos un elemento."),
   })

@@ -61,6 +61,47 @@ export function sectionToText(section: SectionData): string {
         .join("\n")
     case "logos":
       return section.heading
+    case "catalog":
+      return [
+        section.heading,
+        section.body,
+        ...section.pillars.map((item) => `- ${item.title}: ${item.body}`),
+        section.initiativesHeading,
+        ...section.initiatives.map((item) => `- ${item.title}: ${item.body}`),
+        section.timelineHeading,
+        ...section.timeline.map((item) => `- ${item.when}: ${item.body}`),
+        section.reachHeading,
+        section.reachBody,
+      ]
+        .filter(Boolean)
+        .join("\n")
+    case "seasons":
+      return [
+        section.currentHeading,
+        section.current.title,
+        section.current.period,
+        ...section.current.highlights,
+        section.previousHeading,
+        ...section.previous.flatMap((season) => [
+          season.title,
+          season.period,
+          ...season.highlights,
+        ]),
+      ].join("\n")
+    case "library":
+      return [
+        section.countLabel,
+        ...section.items.map((item) => item.title),
+      ].join("\n")
+    case "profile":
+      return [
+        section.heading,
+        section.level,
+        section.aboutBody,
+        ...(section.robots ?? []).map(
+          (robot) => `${robot.name}: ${robot.body}`,
+        ),
+      ].join("\n\n")
     case "teams":
       return section.items
         .map((item) =>

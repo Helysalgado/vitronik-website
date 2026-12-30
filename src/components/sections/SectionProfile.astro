@@ -1,0 +1,340 @@
+---
+import { Image } from "astro:assets"
+
+import portrait from "~/assets/images/retrato-placeholder-organigrama.avif"
+import CircuitDecor from "~/components/ui/CircuitDecor.astro"
+import Heading from "~/components/ui/Heading.astro"
+import Icon from "~/components/ui/Icon.astro"
+import { bf } from "~/lib/bf"
+
+import type { SectionProps } from "./registry"
+
+type Props = SectionProps<"profile">
+
+const {
+  id,
+  area,
+  isFirst,
+  crumb,
+  badge,
+  heading,
+  level,
+  image,
+  metrics,
+  aboutHeading,
+  aboutBody,
+  facts,
+  orgHeading,
+  orgEyebrow,
+  coaches,
+  groups,
+  robotsHeading,
+  robots,
+  seasonsHeading,
+  seasons,
+  postsHeading,
+  postsLink,
+  posts,
+} = Astro.props
+
+const coachList = coaches ?? []
+const groupList = groups ?? []
+const robotList = robots ?? []
+const showOrg = Boolean(
+  orgHeading && coachList.length > 0 && groupList.length > 0,
+)
+const showRobots = Boolean(robotsHeading && robotList.length > 0)
+const areas = [...new Set(groupList.map((group) => group.area))]
+let nextPortrait = coachList.length
+const grouped = areas.map((areaName) => ({
+  areaName,
+  groups: groupList
+    .filter((group) => group.area === areaName)
+    .map((group) => ({
+      ...group,
+      people: group.people.map((person) => ({
+        name: person,
+        portrait: nextPortrait++,
+      })),
+    })),
+}))
+
+/** Recortes del collage de Figma, en el mismo orden que coaches + groups. */
+const portraitCrops: Array<[number, number]> = [
+  [0, 0],
+  [1, 0],
+  [2, 0],
+  [3, 0],
+  [0, 1],
+  [1, 1],
+  [2, 1],
+  [3, 1],
+  [0, 2],
+  [1, 1],
+  [1, 2],
+  [0, 1],
+  [2, 2],
+  [3, 2],
+  [2, 1],
+  [0, 3],
+  [0, 3],
+]
+
+const portraitStyle = (index: number) => {
+  const [col, row] = portraitCrops[index] ?? [0, 0]
+  return `width:400%;height:400%;left:-${col * 100}%;top:-${row * 100}%`
+}
+---
+
+<section id={id} {...bf(area, id, "shell", "container")}>
+  <div class="relative min-h-[320px] overflow-hidden">
+    <Image
+      src={image.src}
+      alt={image.alt}
+      widths={[640, 960, 1280, 1840]}
+      sizes="100vw"
+      priority={isFirst}
+      class="absolute inset-0 size-full object-cover"
+      {...bf(area, id, "image", "image", { presentation: "img" })}
+    />
+    <div class="profile-scrim absolute inset-0" aria-hidden="true"></div>
+    <CircuitDecor
+      variant="profile"
+      class="absolute top-8 right-0 hidden h-[203px] w-[598px] md:block"
+    />
+    <div class="container-page relative flex min-h-[320px] flex-col justify-end gap-3 py-10">
+      <p
+        class="text-sm leading-5 text-white"
+        {...bf(area, id, "crumb", "copy")}
+      >
+        {crumb}
+      </p>
+      <p class="bg-brand-50 text-brand-500 w-fit rounded-pill px-3 py-1 text-xs leading-4 font-medium">
+        {badge}
+      </p>
+      <Heading
+        isFirst={isFirst}
+        class="text-[2rem] leading-10 font-bold text-white sm:text-[48px] sm:leading-[48px]"
+        {...bf(area, id, "heading", "style_target")}
+      >
+        {heading}
+      </Heading>
+      <p
+        class="text-lg leading-7 text-white"
+        {...bf(area, id, "level", "copy")}
+      >
+        {level}
+      </p>
+    </div>
+  </div>
+
+  <div class="container-page flex flex-col gap-8 py-10">
+    <ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
+      {metrics.map((item) => (
+        <li class="border-line bg-surface-card min-h-[190px] rounded-card border p-6">
+          {item.icon && (
+            <Icon name={item.icon} class="text-brand-500 mb-4 size-7" />
+          )}
+          <p class="text-ink text-[30px] leading-9 font-semibold whitespace-pre-line">
+            {item.value}
+          </p>
+          <p class="text-muted mt-1 text-sm leading-5">{item.label}</p>
+        </li>
+      ))}
+    </ul>
+
+    <article class="border-line bg-surface-card rounded-card border p-6">
+      <h2
+        class="text-ink text-xl leading-7 font-semibold"
+        {...bf(area, id, "aboutHeading", "style_target")}
+      >
+        {aboutHeading}
+      </h2>
+      <p
+        class="text-muted mt-3 text-base leading-6"
+        {...bf(area, id, "aboutBody", "copy")}
+      >
+        {aboutBody}
+      </p>
+      <dl class="mt-6 grid gap-4 sm:grid-cols-3">
+        {facts.map((fact) => (
+          <div>
+            <dt class="text-muted text-sm leading-5">{fact.label}</dt>
+            <dd class="text-ink mt-1 text-base leading-6">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </article>
+
+    {showOrg && (
+      <article class="border-line bg-surface-card rounded-card border p-6">
+        <h2
+          class="text-ink text-[26px] leading-8 font-medium"
+          {...bf(area, id, "orgHeading", "style_target")}
+        >
+          {orgHeading}
+        </h2>
+        {orgEyebrow && (
+          <p
+            class="text-brand-500 mt-2 text-xs leading-4 font-medium"
+            {...bf(area, id, "orgEyebrow", "copy")}
+          >
+            {orgEyebrow}
+          </p>
+        )}
+        <ul class="bg-brand-50 mt-6 grid gap-4 rounded-card p-4 sm:grid-cols-2">
+          {coachList.map((coach, index) => (
+            <li class="flex items-center gap-3 rounded-card p-2">
+              <span class="relative size-10 shrink-0 overflow-hidden rounded-pill">
+                <Image
+                  src={portrait}
+                  alt=""
+                  width={160}
+                  height={160}
+                  class="absolute max-w-none"
+                  style={portraitStyle(index)}
+                />
+              </span>
+              <div>
+                <p class="text-ink text-sm leading-5 font-semibold">
+                  {coach.name}
+                </p>
+                <p class="text-muted text-xs leading-4">{coach.role}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-6 grid gap-4 md:grid-cols-2">
+          {grouped.map((areaGroup) => (
+            <div class="border-line bg-surface-muted rounded-card border p-4">
+              <p class="text-ink text-lg leading-6">{areaGroup.areaName}</p>
+              <ul class="mt-3 flex flex-col gap-3">
+                {areaGroup.groups.map((group) => (
+                  <li class="border-line flex flex-col gap-2 border-t pt-3 sm:flex-row sm:items-center">
+                    <p class="text-brand-500 w-24 shrink-0 text-xs leading-4 font-medium">
+                      {group.name}
+                    </p>
+                    <ul class="flex flex-nowrap gap-2">
+                      {group.people.map((person) => (
+                        <li class="flex w-11 flex-col items-center gap-1 text-center">
+                          <span class="relative size-8 overflow-hidden rounded-pill">
+                            <Image
+                              src={portrait}
+                              alt=""
+                              width={128}
+                              height={128}
+                              class="absolute max-w-none"
+                              style={portraitStyle(person.portrait)}
+                            />
+                          </span>
+                          <span class="text-muted text-xs leading-4">
+                            {person.name}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </article>
+    )}
+
+    {showRobots && (
+      <article class="border-line bg-surface-card rounded-card border p-6">
+        <h2
+          class="text-ink text-xl leading-7 font-semibold"
+          {...bf(area, id, "robotsHeading", "style_target")}
+        >
+          {robotsHeading}
+        </h2>
+        <ul class="mt-4 flex flex-col gap-4">
+          {robotList.map((robot) => (
+            <li class="bg-surface-muted rounded-card p-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-ink text-lg leading-7">{robot.name}</h3>
+                  <p class="text-muted mt-1 text-sm leading-5">
+                    {robot.season}
+                  </p>
+                </div>
+                <p class="text-muted text-xs leading-4">{robot.systems}</p>
+              </div>
+              <p class="text-muted mt-2 text-sm leading-5">{robot.body}</p>
+              <ul class="mt-3 flex flex-wrap gap-2">
+                {robot.tags.map((tag) => (
+                  <li class="bg-surface-card text-muted rounded-pill px-3 py-1 text-xs leading-4">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
+      </article>
+    )}
+
+    <article class="border-line bg-surface-card rounded-card border p-6">
+      <h2
+        class="text-ink text-lg leading-7"
+        {...bf(area, id, "seasonsHeading", "style_target")}
+      >
+        {seasonsHeading}
+      </h2>
+      <ul class="mt-4 grid gap-3">
+        {seasons.map((season) => (
+          <li class="bg-surface-muted rounded-card p-4">
+            <div class="flex items-center justify-between gap-3">
+              <p class="text-ink text-base leading-6">{season.year}</p>
+              {season.status && (
+                <p class="bg-brand-50 text-brand-500 rounded-pill px-3 py-1 text-xs leading-4">
+                  {season.status}
+                </p>
+              )}
+            </div>
+            <p class="text-muted mt-2 text-xs leading-4">{season.detail}</p>
+            {season.award && (
+              <p class="text-muted mt-1 text-xs leading-4">{season.award}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </article>
+
+    {postsHeading && posts && posts.length > 0 && (
+      <article>
+        <div class="flex items-end justify-between gap-4">
+          <h2
+            class="text-ink text-xl leading-7 font-semibold"
+            {...bf(area, id, "postsHeading", "style_target")}
+          >
+            {postsHeading}
+          </h2>
+          {postsLink && (
+            <a
+              href={postsLink.href}
+              class="text-brand-500 text-sm leading-5"
+              {...bf(area, id, "postsLink", "chrome_denied")}
+            >
+              {postsLink.label}
+            </a>
+          )}
+        </div>
+        <ul class="mt-4 grid gap-4 md:grid-cols-2">
+          {posts.map((post) => (
+            <li class="border-line bg-surface-card rounded-card border p-5">
+              <p class="text-muted text-xs leading-4">{post.status}</p>
+              <p class="text-brand-500 mt-2 text-sm leading-5">{post.team}</p>
+              <h3 class="text-ink mt-2 text-lg leading-7">{post.title}</h3>
+              <p class="text-muted mt-2 text-sm leading-5">{post.body}</p>
+              <p class="text-muted mt-4 text-xs leading-4">{post.author}</p>
+              <p class="text-muted text-xs leading-4">{post.date}</p>
+            </li>
+          ))}
+        </ul>
+      </article>
+    )}
+  </div>
+</section>

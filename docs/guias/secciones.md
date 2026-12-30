@@ -35,15 +35,19 @@ ni estructuras sugeridas.
 
 Bloque principal al inicio de la página.
 
-| Campo          | Obligatorio | Descripción                                          |
-| -------------- | ----------- | ---------------------------------------------------- |
-| `eyebrow`      | no          | Texto corto sobre el título                          |
-| `heading`      | sí          | Título                                               |
-| `body`         | no          | Texto de apoyo                                       |
-| `image`        | no          | Imagen a un lado (`src`, `alt` y `caption` opcional) |
-| `tone`         | no          | `default` o `inverse` (fondo azul, sin foto)         |
-| `cta`          | no          | Botón principal                                      |
-| `secondaryCta` | no          | Botón secundario                                     |
+| Campo          | Obligatorio | Descripción                                                         |
+| -------------- | ----------- | ------------------------------------------------------------------- |
+| `eyebrow`      | no          | Texto corto sobre el título                                         |
+| `eyebrowIcon`  | no          | Icono junto al eyebrow                                              |
+| `align`        | no          | En banner: `start` o `end`                                          |
+| `tall`         | no          | En banner: `true` sube la foto a 312 px                             |
+| `circuit`      | no          | Circuito decorativo: `home`, `temporadas`, `proyectos`, `comunidad` |
+| `heading`      | sí          | Título                                                              |
+| `body`         | no          | Texto de apoyo                                                      |
+| `image`        | no          | Imagen a un lado (`src`, `alt` y `caption` opcional)                |
+| `tone`         | no          | `default` o `inverse` (fondo con degradado radial, sin foto)        |
+| `cta`          | no          | Botón principal                                                     |
+| `secondaryCta` | no          | Botón secundario                                                    |
 
 ```yaml
 - type: hero
@@ -99,17 +103,24 @@ Genera también los datos estructurados `FAQPage` para Google.
 
 ### `cta` — Llamado a la acción
 
-| Campo     | Obligatorio | Descripción                                      |
-| --------- | ----------- | ------------------------------------------------ |
-| `heading` | sí          | Título                                           |
-| `body`    | no          | Texto                                            |
-| `cta`     | sí          | Botón                                            |
-| `variant` | no          | `band` (oscuro), `panel` (dos columnas) o `card` |
+| Campo          | Obligatorio | Descripción                                      |
+| -------------- | ----------- | ------------------------------------------------ |
+| `heading`      | sí          | Título                                           |
+| `icon`         | no          | Icono centrado en la variante `card`             |
+| `body`         | no          | Texto                                            |
+| `cta`          | sí          | Botón                                            |
+| `secondaryCta` | no          | Botón secundario                                 |
+| `variant`      | no          | `band` (oscuro), `panel` (dos columnas) o `card` |
+
+La variante `panel` usa el fondo azul oscuro de marca. La variante `card` usa el
+degradado de superficie; con icono `heart` o `trophy` usa el degradado radial de
+Proyectos o Temporadas.
 
 ### `contact` — Formulario de contacto
 
-Muestra el formulario del proveedor configurado. Sin configuración, muestra un enlace de correo
-al email de `src/content/site/es.yaml`. Ver [Formularios y email](formularios-y-email.md).
+Muestra el formulario del proveedor configurado. Sin configuración, el mismo formulario abre
+el correo del visitante hacia el email de `src/content/site/es.yaml`. Ver
+[Formularios y email](formularios-y-email.md).
 
 | Campo     | Obligatorio | Descripción |
 | --------- | ----------- | ----------- |
@@ -130,10 +141,11 @@ sección no aparece y no deja huecos.
 
 Franja de indicadores. `strip` los pone en fila; `cards` los pone en tarjetas centradas.
 
-| Campo     | Obligatorio | Descripción                           |
-| --------- | ----------- | ------------------------------------- |
-| `variant` | no          | `strip` (por defecto) o `cards`       |
-| `items`   | sí (1 a 6)  | Lista de `{ value, label?, detail? }` |
+| Campo     | Obligatorio | Descripción                         |
+| --------- | ----------- | ----------------------------------- |
+| `variant` | no          | `strip` (por defecto) o `cards`     |
+| `overlap` | no          | Sube las tarjetas sobre la portada  |
+| `items`   | sí (1 a 6)  | `{ value, label?, detail?, tone? }` |
 
 ### `cards` — Cuadrícula de tarjetas
 
@@ -163,15 +175,46 @@ Columna de texto (y botón) junto a una lista de `{ title, body }`.
 
 ### `logos` — Franja de logotipos
 
-| Campo     | Obligatorio | Descripción             |
-| --------- | ----------- | ----------------------- |
-| `heading` | sí          | Título                  |
-| `items`   | sí (1 a 12) | Imágenes `{ src, alt }` |
+| Campo     | Obligatorio | Descripción                  |
+| --------- | ----------- | ---------------------------- |
+| `heading` | sí          | Título                       |
+| `layout`  | no          | `row` (por defecto) o `grid` |
+| `items`   | sí (1 a 12) | Imágenes `{ src, alt }`      |
+
+### `catalog` — Proyectos e iniciativas
+
+Pilares, iniciativas documentadas y una línea de tiempo. Lo usa la página de
+proyectos sociales.
+
+| Campo         | Obligatorio | Descripción                          |
+| ------------- | ----------- | ------------------------------------ |
+| `heading`     | sí          | Título de los pilares                |
+| `pillars`     | sí          | `{ index, title, body }`             |
+| `initiatives` | sí          | `{ badge, title, body, highlight? }` |
+| `timeline`    | sí          | `{ when, body }`                     |
+
+### `seasons` — Archivo de temporadas
+
+Temporada actual y temporadas anteriores, con cifras y logros.
+
+### `library` — Biblioteca de recursos
+
+Filtros visuales y lista de recursos. El botón de descarga se muestra como
+etiqueta mientras no haya un archivo publicado.
+
+### `profile` — Perfil de un equipo
+
+Portada con foto, cifras, presentación y temporadas (hasta 10). El
+organigrama, los robots y las publicaciones son opcionales: si no hay datos,
+no se muestran.
+El organigrama recorta el collage de relleno del frame de Figma mientras no
+haya fotos individuales.
 
 ### `teams` — Fichas de equipo
 
-Foto, programa, datos y un enlace por equipo. El color del borde sale del programa
-(`frc`, `ftc`, `fll-challenge`, `fll-explore`).
+Foto, programa, datos y un enlace por equipo. Toda la ficha lleva a la página
+del equipo (`link.href`). El degradado de la ficha sale del programa (`frc`,
+`ftc`, `fll-challenge`, `fll-explore`); el borde es el de las demás tarjetas.
 
 | Campo   | Obligatorio | Descripción                                                           |
 | ------- | ----------- | --------------------------------------------------------------------- |

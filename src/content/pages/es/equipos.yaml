@@ -55,7 +55,7 @@ sections:
           alt: Robot de competencia FRC del equipo Vitronik, con el número 6170 en el parachoques azul.
         link:
           label: Ver perfil
-          href: "#vitronik"
+          href: /equipos/vitronik
 
       - id: ragnarok
         program: ftc
@@ -81,12 +81,12 @@ sections:
           alt: Integrantes de Ragnarok ajustan su robot de FTC, con el número 24198.
         link:
           label: Ver perfil
-          href: "#ragnarok"
+          href: /equipos/ragnarok
 
       - id: vitronik-junior-challenge
         program: fll-challenge
         badge: FLL Challenge
-        title: Vitronik Junior Challenge
+        title: FLL Challenge
         meta: FLL Challenge
         season: Última temporada 2026–2027
         body: >-
@@ -105,15 +105,14 @@ sections:
           alt: Mesa de FIRST LEGO League Challenge con un robot LEGO sobre el tapete de misiones.
         link:
           label: Ver perfil
-          href: "#vitronik-junior-challenge"
+          href: /equipos/vitronik-junior-challenge
 
       - id: vitronik-junior-explore
         program: fll-explore
         badge: FLL Explore
-        title: Vitronik Junior Explore
+        title: Mini Vitronik
         meta: FLL Explore
         season: Última temporada 2026–2027
-        imageNote: Imagen pendiente
         body: >-
           Descubrimos la ciencia y la tecnología mediante construcciones LEGO,
           exploración y actividades colaborativas que desarrollan la creatividad
@@ -123,9 +122,12 @@ sections:
             value: Primaria
           - label: Edades del programa
             value: 6–10 años
+        image:
+          src: ../../../assets/images/equipo-fll-explore-vitronik-junior.avif
+          alt: Construcciones LEGO de FIRST LEGO League Explore sobre una mesa azul, con piezas y etiquetas del equipo.
         link:
           label: Ver perfil
-          href: "#vitronik-junior-explore"
+          href: /equipos/vitronik-junior-explore
 
   - type: prose
     id: nota-fll
@@ -144,4 +146,4 @@ sections:
       disponibles.
     cta:
       label: Pedir informes
-      href: /#contacto
+      href: /contacto

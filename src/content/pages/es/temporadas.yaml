@@ -1,0 +1,170 @@
+title: Temporadas de Vitronik
+description: >-
+  Nuestro recorrido en las competencias FIRST desde 2015. Cada temporada
+  representa aprendizaje, innovación y crecimiento como equipo.
+sections:
+  - type: hero
+    id: introduccion
+    layout: banner
+    circuit: temporadas
+    eyebrow: Historial Competitivo
+    eyebrowIcon: calendar-days
+    heading: Temporadas
+    body: >-
+      Nuestro recorrido en las competencias FIRST desde 2015. Cada temporada
+      representa aprendizaje, innovación y crecimiento como equipo.
+    image:
+      src: ../../../assets/images/temporadas-fondo.avif
+      alt: Integrantes de Vitronik, de espaldas, observan la cancha de una competencia FIRST.
+
+  - type: metrics
+    id: cifras
+    variant: cards
+    overlap: true
+    items:
+      - value: "10"
+        label: Temporadas
+      - value: "4"
+        label: Equipos Activos
+      - value: "33"
+        label: Competencias Totales
+      - value: "+21"
+        label: Premios Ganados
+        tone: warning
+
+  - type: seasons
+    id: archivo
+    currentHeading: Temporada Actual
+    current:
+      title: Temporada 2026–2027
+      period: Agosto 2026 – Mayo 2027  ·  FIRST CANOPY
+      status: En curso
+      games:
+        - "FRC: BIOCORE"
+        - "FTC: BIOBUZZ"
+        - "FLL: BIOGLOW"
+      stats:
+        teams: 2+
+        teamsLabel: Equipos
+        events: "1"
+        eventsLabel: Competencias y eventos
+        awards: "0"
+        awardsLabel: Premios y reconocimientos
+      highlightsHeading: Logros destacados al 29 de diciembre de 2026
+      highlights:
+        - Ragnarok participó en el Regional FTC de Guadalajara.
+        - Vitronik 6170 se prepara para BIOCORE, cuyo lanzamiento está previsto para enero de 2027.
+        - Vitronik 6170 figura en el registro del próximo Regional FRC de Monterrey.
+    cta:
+      label: Ver Detalles de la Temporada
+      href: /temporadas
+    previousHeading: Temporadas Anteriores
+    previousNote: + indica un mínimo documentado
+    previous:
+      - title: Temporada 2025–2026
+        status: Completada
+        period: Agosto 2025 – Mayo 2026  ·  FIRST AGE
+        games:
+          - "FRC: REBUILT"
+          - "FTC: DECODE"
+          - "FLL: UNEARTHED"
+        stats:
+          teams: 3+
+          teamsLabel: Equipos
+          events: 4+
+          eventsLabel: Competencias y eventos
+          awards: "3"
+          awardsLabel: Premios y reconocimientos
+        highlightsHeading: Logros destacados
+        highlights:
+          - Ragnarok obtuvo el Innovate Award y el Judges’ Choice Award.
+          - Ragnarok compitió en el Nacional de FTC. Vitronik fue sede del Regional FTC de San Luis Potosí, con 18 equipos participantes.
+          - Ana Sofía García fue FIRST Leadership Award Finalist. Vitronik 6170 fue capitán de la alianza 6 en el Regional de Monterrey.
+          - Se impartieron cinco meses de mentorías a un equipo FLL.
+        cta:
+          label: Ver detalles completos
+          href: /temporadas
+      - title: Temporada 2024–2025
+        status: Completada
+        period: Agosto 2024 – Abril 2025  ·  FIRST DIVE
+        games:
+          - "FRC: REEFSCAPE"
+          - "FTC: INTO THE DEEP"
+          - "FLL: SUBMERGED"
+        stats:
+          teams: "4"
+          teamsLabel: Equipos
+          events: "7"
+          eventsLabel: Competencias y eventos
+          awards: "3"
+          awardsLabel: Premios y reconocimientos
+        highlightsHeading: Logros destacados
+        highlights:
+          - Se fundó el primer equipo FLL Challenge, con 9 estudiantes y mentoría de jóvenes del ecosistema.
+          - Mini Vitronik obtuvo Show Me Poster. En Monterrey, Ragnarok obtuvo el Design Award (FTC) y Vitronik 6170 el Quality Award (FRC).
+          - El 100% de Ragnarok contaba con beca; 5 estudiantes avanzaron de FTC a FRC.
+          - "Vitronik 6170 participó en Mexico ALL-STAR en León: 1 encuentro fuera de temporada, incluido en los 7 eventos."
+        cta:
+          label: Ver detalles completos
+          href: /temporadas
+      - title: Temporada 2023–2024
+        status: Completada
+        period: Agosto 2023 – Abril 2024  ·  FIRST IN SHOW
+        games:
+          - "FRC: CRESCENDO"
+          - "FTC: CENTERSTAGE"
+          - "FLL: MASTERPIECE"
+        stats:
+          teams: 3+
+          teamsLabel: Equipos
+          events: 5+
+          eventsLabel: Competencias y eventos
+          awards: "2"
+          awardsLabel: Premios y reconocimientos
+        highlightsHeading: Logros destacados
+        highlights:
+          - "Se fundó Vitronik Jr. #24198, primer equipo FTC del ecosistema: 32 integrantes de 6 escuelas, con 8 estudiantes becados."
+          - Mini Vitronik obtuvo Show Me Poster en el Regional FLL Explore de Toluca.
+          - Vitronik 6170 obtuvo el Creativity Award en el Regional FRC Laguna.
+          - En Laguna, Vitronik 6170 quedó sexto en la clasificación y fue capitán de la alianza 4.
+        cta:
+          label: Ver detalles completos
+          href: /temporadas
+      - title: Temporada 2022–2023
+        status: Completada
+        period: Agosto 2022 – Abril 2023  ·  FIRST ENERGIZE
+        games:
+          - "FRC: CHARGED UP"
+          - "FLL: SUPERPOWERED"
+        stats:
+          teams: "3"
+          teamsLabel: Equipos
+          events: 3+
+          eventsLabel: Competencias y eventos
+          awards: "2"
+          awardsLabel: Premios y reconocimientos
+        highlightsHeading: Logros destacados
+        highlights:
+          - El programa FLL Explore se amplió con un segundo equipo.
+          - El programa FLL Explore obtuvo el reconocimiento Show Me Poster.
+          - Vitronik 6170 obtuvo el Team Sustainability Award en Monterrey.
+          - Vitronik 6170 participó en los regionales FRC de Monterrey y Puebla.
+        cta:
+          label: Ver detalles completos
+          href: /temporadas
+
+  - type: cta
+    id: cierre
+    variant: card
+    icon: trophy
+    heading: Cada temporada, nuevos retos
+    body: >-
+      Las competencias FIRST cambian cada año, presentando nuevos desafíos que
+      nos impulsan a innovar, aprender y crecer como equipo. Únete a nosotros
+      para la próxima temporada.
+    cta:
+      label: Conocer los Equipos
+      href: /equipos
+    secondaryCta:
+      label: Ver Cobertura de Eventos
+      href: /temporadas

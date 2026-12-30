@@ -30,7 +30,7 @@ const note = variant === "note"
       text={body}
       class:list={[
         note
-          ? "flex flex-col gap-3 text-sm leading-5 text-ink [&_p]:m-0"
+          ? "text-muted flex flex-col gap-3 text-sm leading-5 [&_p]:m-0"
           : "prose-content mt-6",
       ]}
       {...bf(area, id, "body", "copy")}

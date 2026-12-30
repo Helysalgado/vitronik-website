@@ -25,6 +25,14 @@ export const sectionIcon = z.enum([
   "clipboard-list",
   "book-open",
   "file-code",
+  "heart",
+  "trophy",
+  "award",
+  "zap",
+  "clock",
+  "wrench",
+  "file-text",
+  "cpu",
 ])
 
 export const link = z.object({

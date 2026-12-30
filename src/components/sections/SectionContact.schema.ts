@@ -4,7 +4,7 @@ import { sectionId, text } from "./fields"
 
 /**
  * Formulario de contacto. El proveedor sale de PUBLIC_FORMS_PROVIDER; sin
- * configuración muestra un enlace mailto al correo de src/content/site/.
+ * configuración el mismo formulario abre el correo del visitante (mailto).
  */
 export const sectionContactSchema = () =>
   z.object({
@@ -12,4 +12,7 @@ export const sectionContactSchema = () =>
     id: sectionId,
     heading: text,
     body: text.optional(),
+    addressLabel: text.optional(),
+    emailLabel: text.optional(),
+    socialLabel: text.optional(),
   })

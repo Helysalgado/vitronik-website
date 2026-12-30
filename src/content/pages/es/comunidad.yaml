@@ -1,0 +1,87 @@
+title: Comunidad de Vitronik
+description: >-
+  Caja de herramientas de Vitronik: recursos, manuales, guías y plantillas
+  organizados por categoría y área.
+sections:
+  - type: hero
+    id: introduccion
+    layout: banner
+    align: start
+    circuit: comunidad
+    heading: Comunidad
+    body: >-
+      Caja de herramientas: recursos, manuales, guías y plantillas organizados
+      por categoría y área
+    image:
+      src: ../../../assets/images/comunidad-fondo.avif
+      alt: Integrantes de Vitronik trabajan juntos en el robot dentro del taller.
+
+  - type: library
+    id: recursos
+    categoryLabel: Categoría
+    categories:
+      - FRC
+      - FTC
+      - FLL
+    areaLabel: Área
+    areas:
+      - Ingeniería
+      - Administración
+    subareaLabel: Subárea
+    subareas:
+      - Mecánica
+      - Programación
+      - Electrónica
+      - Patrocinios
+      - Comunicación
+    countLabel: 6 recursos encontrados
+    actionLabel: Descargar
+    items:
+      - title: Manual de Construcción Mecánica FRC
+        kind: Manual
+        tags:
+          - FRC
+          - ingenieria
+          - mecanica
+          - PDF
+          - 2.4 MB
+      - title: Guía de Programación en Java
+        kind: Guía
+        tags:
+          - FRC
+          - ingenieria
+          - programacion
+          - PDF
+          - 1.8 MB
+      - title: Plantilla de Propuesta de Patrocinio
+        kind: Plantilla
+        tags:
+          - FRC
+          - administracion
+          - patrocinios
+          - DOCX
+          - 450 KB
+      - title: Proceso de Diseño Iterativo
+        kind: Proceso
+        tags:
+          - FTC
+          - ingenieria
+          - mecanica
+          - PDF
+          - 1.2 MB
+      - title: Checklist Pre-Competencia
+        kind: Plantilla
+        tags:
+          - FRC
+          - ingenieria
+          - mecanica
+          - PDF
+          - 320 KB
+      - title: Manual de Comunicación y Redes Sociales
+        kind: Manual
+        tags:
+          - FRC
+          - administracion
+          - comunicacion
+          - PDF
+          - 1.5 MB

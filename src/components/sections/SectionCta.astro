@@ -14,14 +14,22 @@ const {
   isFirst,
   variant,
   eyebrow,
+  icon,
   heading,
   body,
   email,
   location,
   cta,
+  secondaryCta,
 } = Astro.props
 const panel = variant === "panel"
 const card = variant === "card"
+const cardFill =
+  icon === "heart"
+    ? "card-radial-proyectos"
+    : icon === "trophy"
+      ? "card-radial-temporadas"
+      : "card-gradient-surface"
 ---
 
 <section
@@ -34,10 +42,10 @@ const card = variant === "card"
       class:list={[
         "rounded-card",
         card
-          ? "border-line flex flex-col gap-6 border p-8"
+          ? `flex flex-col gap-6 p-8 ${cardFill} ${icon ? "" : "border-line border"}`
           : panel
             ? "bg-brand-50 grid items-start gap-10 p-8 md:grid-cols-[minmax(0,1fr)_290px]"
-            : "bg-surface-inverse text-ink-inverse px-6 py-14 text-center sm:px-16",
+            : "bg-surface-card text-ink px-6 py-14 text-center sm:px-16",
       ]}
     >
       <div
@@ -50,7 +58,7 @@ const card = variant === "card"
           <p
             class:list={[
               panel
-                ? "text-brand-600 text-xs leading-4 font-medium"
+                ? "text-brand-500 text-xs leading-4 font-medium"
                 : "text-sm font-medium opacity-80",
             ]}
             {...bf(area, id, "eyebrow", "copy")}
@@ -58,13 +66,14 @@ const card = variant === "card"
             {eyebrow}
           </p>
         )}
+        {card && icon && <Icon name={icon} class="text-ink mx-auto size-10" />}
         <Heading
           isFirst={isFirst}
           class:list={[
             card
-              ? "text-ink w-full text-center text-2xl leading-8 font-semibold tracking-tight"
+              ? "text-ink w-full text-center text-[26px] leading-8 font-medium tracking-tight"
               : panel
-                ? "text-ink text-2xl leading-8 font-semibold tracking-tight"
+                ? "text-ink text-[26px] leading-8 font-medium tracking-tight"
                 : "text-3xl font-bold tracking-tight text-balance sm:text-4xl",
           ]}
           {...bf(area, id, "heading", "style_target")}
@@ -87,14 +96,32 @@ const card = variant === "card"
         )}
       </div>
       <div class:list={[panel && "flex flex-col items-start gap-4"]}>
-        <ButtonLink
-          href={cta.href}
-          variant={panel || card ? "primary" : "inverse"}
-          class:list={[!panel && !card && "mt-8"]}
-          {...bf(area, id, "cta", "chrome_denied")}
+        <div
+          class:list={[
+            "flex flex-wrap items-center gap-4",
+            !panel && !card && "mt-8 justify-center",
+            card && (icon || secondaryCta ? "justify-center" : "justify-start"),
+          ]}
         >
-          {cta.label}
-        </ButtonLink>
+          <ButtonLink
+            href={cta.href}
+            variant={panel || (card && !secondaryCta) ? "primary" : "inverse"}
+            class={card && secondaryCta ? "shadow-card" : undefined}
+            {...bf(area, id, "cta", "chrome_denied")}
+          >
+            {cta.label}
+          </ButtonLink>
+          {secondaryCta && (
+            <ButtonLink
+              href={secondaryCta.href}
+              variant="secondary"
+              class={card ? "border-ink backdrop-blur-[16px]" : undefined}
+              {...bf(area, id, "secondaryCta", "chrome_denied")}
+            >
+              {secondaryCta.label}
+            </ButtonLink>
+          )}
+        </div>
         {email && (
           <a
             href={`mailto:${email}`}
@@ -105,7 +132,7 @@ const card = variant === "card"
             ]}
             {...bf(area, id, "email", "copy")}
           >
-            {panel && <Icon name="mail" class="text-brand-600 size-[18px]" />}
+            {panel && <Icon name="mail" class="text-brand-500 size-[18px]" />}
             {email}
           </a>
         )}

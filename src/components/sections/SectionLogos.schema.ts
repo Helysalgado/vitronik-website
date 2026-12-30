@@ -8,5 +8,6 @@ export const sectionLogosSchema = (ctx: SchemaContext) =>
     type: z.literal("logos"),
     id: sectionId,
     heading: text,
+    layout: z.enum(["row", "grid"]).default("row"),
     items: z.array(imageWithAlt(ctx)).min(1).max(12),
   })

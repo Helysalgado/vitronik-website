@@ -8,35 +8,54 @@ import type { SectionProps } from "./registry"
 
 type Props = SectionProps<"logos">
 
-const { id, area, isFirst, heading, items } = Astro.props
+const { id, area, isFirst, heading, items, layout } = Astro.props
 ---
 
 <section
   id={id}
-  class="bg-surface-muted py-16"
+  class:list={[layout === "grid" ? "py-6" : "bg-surface-muted py-16"]}
   {...bf(area, id, "shell", "container")}
 >
   <div class="container-page">
     <Heading
       isFirst={isFirst}
-      class="text-ink text-center text-2xl leading-8 font-semibold tracking-tight"
+      class="text-ink text-center text-[26px] leading-8 font-medium tracking-tight"
       {...bf(area, id, "heading", "style_target")}
     >
       {heading}
     </Heading>
-    <ul class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5 md:gap-8">
-      {items.map((item) => (
-        <li class="border-line bg-surface flex h-32 items-center justify-center rounded-card border p-4">
-          <Image
-            src={item.src}
-            alt={item.alt}
-            widths={[120, 200, 320]}
-            sizes="128px"
-            loading="eager"
-            class="h-16 w-28 object-contain"
-          />
-        </li>
-      ))}
-    </ul>
+    {layout === "grid" ? (
+      <div class="border-line bg-surface-card mt-6 rounded-card border p-6">
+        <ul class="mx-auto grid max-w-xl grid-cols-2 gap-4">
+          {items.map((item) => (
+            <li class="flex h-32 items-center justify-center">
+              <Image
+                src={item.src}
+                alt={item.alt}
+                widths={[120, 200, 320]}
+                sizes="128px"
+                loading="eager"
+                class="h-20 w-20 object-contain"
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <ul class="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5 md:gap-8">
+        {items.map((item) => (
+          <li class="border-line bg-surface-card flex h-32 items-center justify-center rounded-card border p-4">
+            <Image
+              src={item.src}
+              alt={item.alt}
+              widths={[120, 200, 320]}
+              sizes="128px"
+              loading="eager"
+              class="h-20 w-20 object-contain"
+            />
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </section>

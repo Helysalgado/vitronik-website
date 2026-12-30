@@ -1,5 +1,6 @@
 ---
 import Heading from "~/components/ui/Heading.astro"
+import Icon from "~/components/ui/Icon.astro"
 import { bf } from "~/lib/bf"
 
 import type { SectionProps } from "./registry"
@@ -7,14 +8,21 @@ import type { SectionProps } from "./registry"
 type Props = SectionProps<"features">
 
 const { id, area, isFirst, eyebrow, heading, body, items } = Astro.props
+
+const iconTone = (icon?: string) => {
+  if (icon === "heart") return "bg-success-soft text-success"
+  if (icon === "users") return "bg-brand-50 text-brand-800"
+  if (icon === "calendar-days") return "bg-warning-soft text-warning"
+  return "bg-brand-50 text-brand-500"
+}
 ---
 
-<section id={id} class="py-16 md:py-24" {...bf(area, id, "shell", "container")}>
+<section id={id} class="py-16" {...bf(area, id, "shell", "container")}>
   <div class="container-page">
-    <div class="max-w-2xl">
+    <div class="mx-auto max-w-2xl text-center">
       {eyebrow && (
         <p
-          class="text-brand-700 text-sm font-semibold tracking-wide uppercase"
+          class="text-brand-500 text-sm font-semibold tracking-wide uppercase"
           {...bf(area, id, "eyebrow", "copy")}
         >
           {eyebrow}
@@ -22,22 +30,35 @@ const { id, area, isFirst, eyebrow, heading, body, items } = Astro.props
       )}
       <Heading
         isFirst={isFirst}
-        class="text-ink mt-2 text-3xl font-bold tracking-tight sm:text-4xl"
+        class="text-ink text-[26px] leading-8 font-medium tracking-tight"
         {...bf(area, id, "heading", "style_target")}
       >
         {heading}
       </Heading>
       {body && (
-        <p class="text-muted mt-4 text-lg" {...bf(area, id, "body", "copy")}>
+        <p
+          class="text-muted mt-4 text-base leading-6"
+          {...bf(area, id, "body", "copy")}
+        >
           {body}
         </p>
       )}
     </div>
-    <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
       {items.map((item) => (
-        <li class="border-line bg-surface rounded-card border p-6">
-          <h3 class="text-ink text-lg font-semibold">{item.title}</h3>
-          <p class="text-muted mt-2 leading-7">{item.body}</p>
+        <li class="border-line bg-surface-card flex flex-col items-center rounded-card border p-6 text-center">
+          {item.icon && (
+            <span
+              class:list={[
+                "mb-4 flex size-11 items-center justify-center rounded-pill",
+                iconTone(item.icon),
+              ]}
+            >
+              <Icon name={item.icon} class="size-5" />
+            </span>
+          )}
+          <h3 class="text-ink text-lg leading-6 font-semibold">{item.title}</h3>
+          <p class="text-muted mt-2 text-sm leading-5">{item.body}</p>
         </li>
       ))}
     </ul>

@@ -1,0 +1,251 @@
+title: Proyectos sociales de Vitronik
+description: >-
+  Acercamos la ciencia, la tecnología y la robótica a nuestras comunidades.
+  Nuestras iniciativas continúan entre temporadas y se organizan en tres
+  pilares.
+sections:
+  - type: hero
+    id: introduccion
+    layout: banner
+    tall: true
+    circuit: proyectos
+    eyebrow: Impacto Social
+    eyebrowIcon: heart
+    heading: Proyectos Sociales
+    body: >-
+      Acercamos la ciencia, la tecnología y la robótica a nuestras comunidades.
+      Nuestras iniciativas continúan entre temporadas y se organizan en tres
+      pilares.
+    image:
+      src: ../../../assets/images/proyectos-fondo.avif
+      alt: Integrantes de Vitronik posan con mujeres de la comunidad frente a un mural de San Luis Potosí.
+
+  - type: metrics
+    id: cifras
+    variant: cards
+    overlap: true
+    items:
+      - value: "+5,000"
+        label: Estudiantes alcanzados
+        tone: success
+      - value: ≈21,800
+        label: Personas alcanzadas por Ciclo Digno
+      - value: "152"
+        label: Mujeres capacitadas en TransformArte
+        tone: success
+      - value: "+650 kg"
+        label: Materiales reciclables recolectados
+
+  - type: prose
+    id: corte
+    variant: note
+    body: >-
+      Corte: 29 de diciembre de 2026. El alcance de Ciclo Digno corresponde a su
+      trayectoria y no equivale a personas que recibieron toallas. En el
+      Regional FTC SLP 2026 asistieron 18 de los 20 equipos registrados.
+
+  - type: catalog
+    id: iniciativas
+    eyebrow: NUESTRO ENFOQUE
+    heading: Tres pilares para generar impacto
+    body: Así se organiza el trabajo social de Vitronik, según la Bitácora 2026.
+    pillars:
+      - index: "01"
+        title: Ciencia con Propósito de Vida
+        body: Acerca la ciencia y la robótica a niñas, niños y jóvenes de 5 a 17 años.
+      - index: "02"
+        title: Inspirando Inspiradores
+        body: Acerca la ciencia y la tecnología a docentes y comunidades para que puedan compartirlas.
+      - index: "03"
+        title: Trascender para Transformar
+        body: Impulsa iniciativas comunitarias de inclusión, salud, equidad y sustentabilidad.
+    initiativesEyebrow: INICIATIVAS
+    initiativesHeading: Proyectos y actividades documentados
+    initiativesBody: >-
+      Las temporadas y fechas indican cuándo hay evidencia de actividad; no
+      establecen el inicio ni el cierre de cada iniciativa.
+    initiatives:
+      - badge: SALUD MENSTRUAL
+        title: Ciclo Digno
+        body: >-
+          Promueve la salud y el conocimiento menstrual en lugares de difícil
+          acceso. Al 29 de diciembre de 2026 se habían recolectado más de 12,000
+          toallas sanitarias y entregado 5,000.
+        highlight: ≈21,800 personas alcanzadas a lo largo del proyecto. No es una cifra de receptoras directas.
+      - badge: INCLUSIÓN
+        title: JUNTOS, Intégrame Down y Fundación Saya
+        body: >-
+          Con JUNTOS se reportaron 7 eventos. Intégrame Down realizó talleres
+          introductorios de robótica para personas con síndrome de Down; con
+          Fundación Saya se trabajaron habilidades sociales y personales con
+          personas con TEA.
+        highlight: JUNTOS · Más de 500 personas alcanzadas directamente y más de 3,000 de forma indirecta (Bitácora 2026).
+      - badge: EDUCACIÓN STEAM
+        title: Ruta de Inspiradores
+        body: >-
+          Visitas a escuelas, Astro Camp NASA (uno de los tres primeros
+          facilitadores en México) y conferencias con el Consejo Nacional
+          Juvenil de Ciencia y Humanidades, Bosch Innovation Week y ABB Quality
+          Week (más de 400 personas, Bitácora 2026).
+        highlight: "Con Bosch: 515 estudiantes y 4 docentes de secundarias técnicas en programación y electrónica con Arduino (Bitácora 2026)."
+      - badge: EDUCACIÓN STEAM
+        title: Inspirando Inspiradores
+        body: >-
+          Acompañamiento a docentes y visitas a escuelas y comunidades. Hasta la
+          tercera temporada se reportaron más de 30 docentes. En 2021–2022,
+          #SomosFirst reunió a 10 equipos y hubo actividades con más de 80
+          estudiantes de la Telesecundaria Manuel José Othón.
+        highlight: "Más de 5,000 estudiantes y 42 lugares hasta 2025: alcance compartido con Ruta de Inspiradores, no adicional."
+      - badge: MENTORÍA FIRST
+        title: Ciencia con Propósito de Vida y Robosonrisas
+        body: >-
+          En 2018–2019, con Dr. Sonrisas, 15 niñas y niños participaron en dos
+          equipos FLL Jr. de San Luis Potosí y Monterrey. Sus sesiones
+          incluyeron programación WeDo, una maqueta lunar y el Show Me Poster.
+          El equipo 6652 colaboró en la implementación del proyecto.
+        highlight: Estrellas Ascendentes y Team Spirit Award en 2019; Judges’ Award 2020 para Ciencia con Propósito de Vida.
+      - badge: MENTORÍA FIRST
+        title: FLL Explore y FLL Challenge
+        body: >-
+          Mentorías híbridas en 2020–2021. En la etapa documentada se incorporó
+          otro equipo en 2022–2023; en 2023–2024 hubo participación en Toluca,
+          con 83% de integrantes de zonas rurales. Mini Vitronik compitió en
+          línea en 2024–2025 y obtuvo Show Me Poster. En 2025–2026 hubo cinco
+          meses de mentoría para un equipo.
+        highlight: "Primer equipo FLL Challenge: 9 estudiantes en el regional de Guadalajara (2025). La bitácora también registra una beca de tres años y capacitación de mentores sobre niñez neurodivergente."
+      - badge: MENTORÍA FIRST
+        title: "FTC: de Vitronik Jr. a Ragnarok"
+        body: >-
+          En 2024, Vitronik Jr. (24198) reunió a 32 estudiantes, 8 becados. En
+          2025 pasó a Ragnarok: 100% con beca y 5 avanzaron a FRC. En 2026
+          obtuvo Innovate Award y Judges Award. La prioridad es consolidar el
+          equipo antes de apoyar la formación de un segundo.
+        highlight: "Regional FTC SLP 2026: 18 equipos asistentes de 20 registrados, más de 270 estudiantes y más de 60 voluntarios."
+      - badge: EQUIDAD
+        title: Mujeres en STEAM y TransformArte
+        body: >-
+          Mujeres en STEAM impulsa la equidad y ofrece capacitaciones en
+          programación y emprendimiento en comunidades terapéuticas y centros de
+          justicia para mujeres. TransformArte capacitó a 152 mujeres privadas
+          de la libertad en artesanías y costura (Bitácora 2026).
+        highlight: ≈55% del equipo Vitronik son mujeres al 29 de diciembre de 2026.
+      - badge: SUSTENTABILIDAD
+        title: STEP y Héroes con Hogar
+        body: >-
+          STEP promueve hábitos sustentables con reforestación, 13 hoteles para
+          insectos, más de 650 kg de reciclables y 500 colillas. Héroes con
+          Hogar, con Zynergia, capacitó a 5 voluntarios en carpintería.
+        highlight: "Héroes con Hogar: 25 casas para perros (5 de materiales reciclados y 20 de MDF), según la Bitácora 2026."
+      - badge: CIENCIA Y CULTURA
+        title: ExpresArte y Ferias STEAM
+        body: >-
+          ExpresArte realizó talleres en el Museo de la Máscara. Las ferias
+          ofrecieron experimentos, actividades de robótica y demostraciones del
+          robot de competencia.
+        highlight: Más de 40 personas reportadas en ExpresArte y más de 40 en las Ferias STEAM (Bitácora 2026). No se suman ambos públicos.
+      - badge: EDUCACIÓN STEAM
+        title: Ciencia Conciencia y Presencia, Semana Vitronik y V-TECH
+        body: >-
+          Ciencia Conciencia y Presencia llevó actividades a más de 8 escuelas y
+          más de 600 estudiantes de primaria y secundaria. Semana Vitronik llegó
+          a aproximadamente 300 estudiantes en la escuela Rafael Nieto.
+        highlight: "V-TECH: 550 participantes en dos ediciones del concurso de robótica para preparatoria. Cifras reportadas hasta la tercera temporada (2017–2018)."
+      - badge: CIENCIA Y COMUNIDAD
+        title: KUNDEK, huerto sustentable y Día Bosch
+        body: >-
+          KUNDEK amplió su club de matemáticas a otras ciencias y reportó un
+          aumento de matrícula del 625%. El huerto se presentó en el Museo
+          Laberinto y alcanzó a más de 1,800 personas.
+        highlight: "Día Bosch: más de 500 estudiantes en pláticas de ingeniería y liderazgo. Datos del discurso de 2017–2018."
+      - badge: COMUNIDAD
+        title: Casa Hogar Betesda y actividades comunitarias
+        body: >-
+          Entre septiembre y diciembre de 2018 hubo talleres de robótica con
+          LEGO NXT en Betesda. También se documentaron una plática en Villa de
+          Reyes, visitas al Hospital Central y una posada con Dr. Sonrisas.
+        highlight: En enero de 2019, con el Palacio Municipal, se presentaron el robot, experimentos y talleres en el Centro Histórico.
+      - badge: MENTORÍA FIRST
+        title: Red FIRST y colaboración internacional
+        body: >-
+          Hasta la tercera temporada se documentaron tutorías al FTC 4751 de
+          Texas, apoyo a equipos novatos de México y Chile y mentoría al equipo
+          7046. Con The Compass Alliance se difundieron recursos en español;
+          FIRST Help Now registró 54 horas en línea.
+        highlight: "The Compass Alliance: 19 recursos y más de 8,000 visitas al sitio, según el discurso de 2017–2018."
+      - badge: BIENESTAR
+        title: Bienestar
+        body: >-
+          El equipo integró actividades de atención plena en la comunidad FIRST.
+          El informe General 2022 reportó un aumento del 65% en el rendimiento
+          académico de los alumnos.
+        highlight: Más de 200 eventos FIRST con actividades de atención plena, según General 2022.
+      - badge: COMUNIDAD
+        title: Mini Vitronik y Ayudando desde casa
+        body: >-
+          Mini Vitronik acercó la ciencia y la tecnología a niñas y niños de 5 a
+          10 años en su segunda edición. El equipo también brindó apoyo al
+          comercio local con publicidad digital.
+        highlight: Ayudando desde casa documentó reciclaje y apoyo a microempresas mediante sesiones en línea.
+    timelineEyebrow: TRAYECTORIA
+    timelineHeading: Una historia de continuidad
+    timelineBody: Hitos de Vitronik y temporadas con actividad documentada.
+    timeline:
+      - when: Otoño de 2015
+        body: Doce estudiantes fundaron Vitronik, según el discurso histórico de Chairman’s.
+      - when: 2016–2017
+        body: Primeras dos temporadas. Inspirando Inspiradores ya estaba en marcha durante las tres primeras temporadas, aunque no se dispone de bitácoras anuales para precisar sus actividades en 2016 y 2017.
+      - when: 2017–2018
+        body: Actividades de V-TECH, Ciencia Conciencia y Presencia, Semana Vitronik, KUNDEK, el huerto y la red FIRST. Finalistas del Chairman’s Award en el Regional de Monterrey (2018).
+      - when: 2018–2019
+        body: Sesiones documentadas de Casa Hogar Betesda desde el 29 de septiembre y de Ciencia con Propósito de Vida desde el 17 de noviembre de 2018. Actividades con Robosonrisas, Dr. Sonrisas y el Palacio Municipal.
+      - when: 2019–2020
+        body: Bienestar, Ciencia con Propósito de Vida, Inspirando Inspiradores, FLL Jr. y empoderamiento femenino.
+      - when: 2020–2021
+        body: Temporada del Chairman’s Award; Mini Vitronik y apoyo al comercio local.
+      - when: 2021–2022
+        body: "Ayudando desde casa, STEP, Inspirando Inspiradores, #SomosFirst, Bienestar y equidad de género."
+      - when: 2022–2024
+        body: Segunda incorporación de un equipo FLL Explore en la etapa documentada, regional de Toluca y Team Sustainability Award en 2023.
+      - when: 2024–2026
+        body: Evidencia de Ruta de Inspiradores, JUNTOS, Ciclo Digno, TransformArte, Mujeres en STEAM, STEP, hoteles para insectos y ExpresArte. Las bitácoras no fijan su fecha de inicio.
+    reachHeading: Alcance histórico reportado
+    reachBody: >-
+      A lo largo de sus primeras temporadas, Vitronik llegó a sus comunidades
+      mediante proyectos sociales, actividades públicas y difusión en medios.
+      Una presentación del equipo de alrededor de 2019 reportó un alcance
+      combinado de 2,026,000. La cifra reúne el alcance directo e indirecto,
+      incluida la difusión mediática, y no representa un conteo de personas
+      únicas.
+
+  - type: cta
+    id: colaborar
+    variant: card
+    icon: heart
+    heading: ¿Tu institución está interesada?
+    body: >-
+      Colaboramos con escuelas, universidades y organizaciones para acercar la
+      ciencia y la robótica a más comunidades. Cuéntanos qué le interesa a tu
+      institución.
+    cta:
+      label: Solicitar Proyecto Social
+      href: /contacto
+    secondaryCta:
+      label: Contactar al Equipo
+      href: /contacto
+
+  - type: features
+    id: programas
+    heading: Tipos de Programas que Ofrecemos
+    items:
+      - icon: heart
+        title: Talleres de Robótica
+        body: Introducción práctica a la robótica educativa
+      - icon: lightbulb
+        title: Demostraciones
+        body: Presentación del robot de competencia y su funcionamiento
+      - icon: users
+        title: Mentoría
+        body: Acompañamiento a equipos FIRST novatos durante la temporada
+      - icon: calendar-days
+        title: Pláticas STEM
+        body: Charlas motivacionales sobre carreras en ciencia y tecnología

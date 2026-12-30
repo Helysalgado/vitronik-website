@@ -27,6 +27,7 @@ export const sectionCardsSchema = () =>
           body: text,
           meta: text.optional(),
           author: text.optional(),
+          note: text.optional(),
         }),
       )
       .min(1)
@@ -34,4 +35,6 @@ export const sectionCardsSchema = () =>
     cta: link.optional(),
     secondaryCta: link.optional(),
     footnote: text.optional(),
+    note: text.optional(),
+    noteCta: link.optional(),
   })

@@ -9,9 +9,9 @@ type Props = HTMLAttributes<"a"> & {
 const { href, variant = "primary", class: className, ...rest } = Astro.props
 
 const styles = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700",
-  secondary: "border border-line bg-surface text-ink hover:bg-surface-muted",
-  inverse: "bg-surface text-ink hover:bg-brand-50",
+  primary: "bg-brand-600 text-white hover:bg-brand-400",
+  secondary: "border border-line bg-transparent text-ink hover:bg-surface-card",
+  inverse: "bg-surface-card text-ink hover:bg-brand-50",
 }
 const isExternal = /^https?:\/\//.test(href)
 ---
