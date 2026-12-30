@@ -9,6 +9,8 @@ sitios que actualizan desde el template (ver
 
 ### Cambiado
 
+- El organigrama del perfil de Vitronik muestra los retratos de relleno, y
+  las tarjetas de Temporadas siguen el borde y la altura del diseño.
 - El sitio adopta el tema nocturno del Design System de Figma, el copy
   actualizado y las páginas de Proyectos, Temporadas, Comunidad, Contacto y el
   perfil de Vitronik 6170.
