@@ -207,8 +207,8 @@ etiqueta mientras no haya un archivo publicado.
 Portada con foto, cifras, presentación y temporadas (hasta 10). El
 organigrama, los robots y las publicaciones son opcionales: si no hay datos,
 no se muestran.
-El organigrama recorta el collage de relleno del frame de Figma mientras no
-haya fotos individuales.
+El organigrama usa retratos de relleno recortados del collage de Figma
+mientras no haya fotos individuales.
 
 ### `teams` — Fichas de equipo
 
