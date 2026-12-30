@@ -2,7 +2,9 @@
 import { Image } from "astro:assets"
 
 import ButtonLink from "~/components/ui/ButtonLink.astro"
+import CircuitDecor from "~/components/ui/CircuitDecor.astro"
 import Heading from "~/components/ui/Heading.astro"
+import Icon from "~/components/ui/Icon.astro"
 import LinkArrow from "~/components/ui/LinkArrow.astro"
 import { bf } from "~/lib/bf"
 
@@ -15,20 +17,44 @@ const {
   area,
   isFirst,
   tone,
+  layout,
+  align,
   eyebrow,
+  eyebrowIcon,
   heading,
   body,
   image,
   cta,
   secondaryCta,
+  tall,
+  circuit,
 } = Astro.props
 const inverse = tone === "inverse"
+const banner = layout === "banner"
+const bannerStart = banner && align === "start"
+const bannerTall = banner && tall
+const bannerMin = bannerTall ? "min-h-[312px]" : "min-h-[284px]"
+const bannerFade =
+  circuit === "proyectos"
+    ? "banner-fade-proyectos"
+    : circuit === "comunidad"
+      ? "banner-fade-comunidad"
+      : "banner-fade-temporadas"
+const bannerRadial =
+  circuit === "proyectos"
+    ? "banner-radial-proyectos"
+    : circuit === "temporadas"
+      ? "banner-radial-temporadas"
+      : undefined
 ---
 
 {image ? (
   <section
     id={id}
-    class="relative min-h-[490px] overflow-hidden"
+    class:list={[
+      "relative overflow-hidden",
+      banner ? bannerMin : "min-h-[490px]",
+    ]}
     {...bf(area, id, "shell", "container")}
   >
     <Image
@@ -37,29 +63,72 @@ const inverse = tone === "inverse"
       widths={[640, 960, 1280, 1840]}
       sizes="100vw"
       priority={isFirst}
-      class="absolute inset-0 size-full object-cover"
+      class:list={["absolute inset-0 size-full object-cover", "object-center"]}
       {...bf(area, id, "image", "image", { presentation: "img" })}
     />
-    <div class="hero-scrim absolute inset-0" aria-hidden="true" />
-    <div class="container-page relative flex min-h-[490px] flex-col gap-6 py-12">
+    {banner && bannerRadial && (
+      <div class:list={["absolute inset-0", bannerRadial]} aria-hidden="true" />
+    )}
+    <div
+      class:list={["absolute inset-0", banner ? "banner-scrim" : "hero-scrim"]}
+      aria-hidden="true"
+    />
+    {banner && (
+      <div class:list={["absolute inset-0", bannerFade]} aria-hidden="true" />
+    )}
+    {!banner && (
+      <CircuitDecor
+        variant="home"
+        class="absolute top-12 right-0 hidden h-[194px] w-[571px] md:block"
+      />
+    )}
+    {banner && circuit && (
+      <CircuitDecor
+        variant={circuit}
+        class="absolute top-6 right-0 hidden h-[196px] w-[626px] md:block"
+      />
+    )}
+    <div
+      class:list={[
+        "container-page relative flex flex-col gap-4",
+        bannerStart
+          ? `${bannerMin} justify-start gap-3 pt-12 pb-24`
+          : banner
+            ? `${bannerMin} justify-end gap-3 pt-8 pb-12`
+            : "min-h-[490px] justify-center gap-6 py-12",
+      ]}
+    >
       {eyebrow && (
         <p
-          class="text-sm leading-5 font-semibold text-white"
+          class="flex items-center gap-2 text-sm leading-5 font-semibold text-white"
           {...bf(area, id, "eyebrow", "copy")}
         >
+          {eyebrowIcon && <Icon name={eyebrowIcon} class="size-4" />}
           {eyebrow}
         </p>
       )}
       <Heading
         isFirst={isFirst}
-        class="max-w-[700px] text-[2rem] leading-10 font-bold tracking-tight text-balance text-white sm:text-[48px] sm:leading-[56px]"
+        class:list={[
+          "max-w-[700px] font-medium tracking-tight text-balance text-white",
+          banner
+            ? "text-[2rem] leading-10 sm:text-[36px] sm:leading-10"
+            : "text-[2rem] leading-10 sm:text-[52px] sm:leading-[56px]",
+        ]}
         {...bf(area, id, "heading", "style_target")}
       >
         {heading}
       </Heading>
       {body && (
         <p
-          class="max-w-[620px] text-lg leading-7 text-white"
+          class:list={[
+            "text-white",
+            bannerStart
+              ? "max-w-[653px] text-base leading-6"
+              : banner
+                ? "max-w-[768px] text-[20px] leading-7"
+                : "max-w-[620px] text-lg leading-7",
+          ]}
           {...bf(area, id, "body", "copy")}
         >
           {body}
@@ -97,16 +166,24 @@ const inverse = tone === "inverse"
   <section
     id={id}
     class:list={[
-      inverse ? "bg-gradient-to-br from-brand-600 to-brand-400 py-16" : "py-16",
+      inverse
+        ? "hero-radial relative min-h-[236px] overflow-hidden pt-16 pb-9"
+        : "py-16",
     ]}
     {...bf(area, id, "shell", "container")}
   >
-    <div class="container-page">
+    {inverse && (
+      <CircuitDecor
+        variant="equipos"
+        class="absolute top-8 right-0 hidden h-[163px] w-[635px] md:block"
+      />
+    )}
+    <div class="container-page relative">
       {eyebrow && (
         <p
           class:list={[
             "text-sm leading-5 font-semibold",
-            inverse ? "text-white" : "text-brand-600",
+            inverse ? "text-brand-500" : "text-brand-500",
           ]}
           {...bf(area, id, "eyebrow", "copy")}
         >
@@ -116,9 +193,9 @@ const inverse = tone === "inverse"
       <Heading
         isFirst={isFirst}
         class:list={[
-          "font-bold tracking-tight",
+          "font-medium tracking-tight",
           inverse
-            ? "max-w-[768px] text-[2rem] leading-10 text-white"
+            ? "max-w-[768px] text-[2rem] leading-9 text-ink sm:text-[36px] sm:leading-9"
             : "text-ink mt-2 text-4xl",
         ]}
         {...bf(area, id, "heading", "style_target")}
@@ -130,7 +207,7 @@ const inverse = tone === "inverse"
           class:list={[
             "mt-4",
             inverse
-              ? "max-w-[768px] text-xl leading-7 text-white"
+              ? "text-ink max-w-[768px] text-xl leading-7"
               : "text-muted max-w-xl text-lg leading-7",
           ]}
           {...bf(area, id, "body", "copy")}

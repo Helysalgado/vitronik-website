@@ -2,7 +2,21 @@ import { readFileSync } from "node:fs"
 
 import { expect, test } from "@playwright/test"
 
-const PAGES = ["/", "/equipos", "/gracias", "/privacidad", "/terminos"]
+const PAGES = [
+  "/",
+  "/equipos",
+  "/equipos/vitronik",
+  "/equipos/ragnarok",
+  "/equipos/vitronik-junior-challenge",
+  "/equipos/vitronik-junior-explore",
+  "/proyectos",
+  "/temporadas",
+  "/comunidad",
+  "/contacto",
+  "/gracias",
+  "/privacidad",
+  "/terminos",
+]
 
 test.describe("páginas", () => {
   for (const path of PAGES) {

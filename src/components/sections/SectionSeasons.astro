@@ -1,0 +1,227 @@
+---
+import ButtonLink from "~/components/ui/ButtonLink.astro"
+import Heading from "~/components/ui/Heading.astro"
+import Icon from "~/components/ui/Icon.astro"
+import LinkArrow from "~/components/ui/LinkArrow.astro"
+import { bf } from "~/lib/bf"
+
+import type { SectionProps } from "./registry"
+
+type Props = SectionProps<"seasons">
+
+const {
+  id,
+  area,
+  isFirst,
+  currentHeading,
+  current,
+  cta,
+  previousHeading,
+  previousNote,
+  previous,
+} = Astro.props
+
+const gameTone = (game: string) => {
+  if (game.startsWith("FRC")) return "bg-brand-50 text-program-frc"
+  if (game.startsWith("FTC")) return "bg-program-ftc-soft text-program-ftc"
+  return "bg-program-fll-challenge-soft text-program-fll-challenge"
+}
+---
+
+<section
+  id={id}
+  class="bg-surface-muted pt-12 pb-8"
+  {...bf(area, id, "shell", "container")}
+>
+  <div class="container-page flex flex-col gap-12">
+    <div class="flex flex-col gap-6">
+      <Heading
+        isFirst={isFirst}
+        class="text-ink flex items-center gap-2 text-[26px] leading-8 font-medium"
+        {...bf(area, id, "currentHeading", "style_target")}
+      >
+        <Icon name="zap" class="text-success size-5" />
+        {currentHeading}
+      </Heading>
+      <article class="border-success-emphasis card-gradient-surface shadow-card min-h-[490px] rounded-card border-[1.67px] px-8 py-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 class="text-brand-500 text-xl leading-7 font-semibold">
+              {current.title}
+            </h3>
+            <p class="text-muted mt-2 text-base leading-6">{current.period}</p>
+          </div>
+          <p class="bg-success text-surface rounded-pill px-3 py-1 text-xs leading-4 font-medium">
+            {current.status}
+          </p>
+        </div>
+        <ul class="mt-4 flex flex-wrap gap-2">
+          {current.games.map((game) => (
+            <li
+              class:list={[
+                "rounded-pill px-3 py-1 text-xs leading-4 font-medium",
+                gameTone(game),
+              ]}
+            >
+              {game}
+            </li>
+          ))}
+        </ul>
+        <dl class="mt-6 grid gap-4 sm:grid-cols-3">
+          <div class="flex items-start gap-3">
+            <Icon name="users" class="text-brand-500 mt-1 size-5" />
+            <div>
+              <dt class="text-brand-500 text-2xl leading-8 font-semibold">
+                {current.stats.teams}
+              </dt>
+              <dd class="text-muted text-sm leading-5">
+                {current.stats.teamsLabel}
+              </dd>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <Icon name="calendar-days" class="text-brand-500 mt-1 size-5" />
+            <div>
+              <dt class="text-brand-500 text-2xl leading-8 font-semibold">
+                {current.stats.events}
+              </dt>
+              <dd class="text-muted text-sm leading-5">
+                {current.stats.eventsLabel}
+              </dd>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <Icon name="trophy" class="text-warning mt-1 size-5" />
+            <div>
+              <dt class="text-warning text-2xl leading-8 font-semibold">
+                {current.stats.awards}
+              </dt>
+              <dd class="text-muted text-sm leading-5">
+                {current.stats.awardsLabel}
+              </dd>
+            </div>
+          </div>
+        </dl>
+        <p class="text-ink mt-6 text-lg leading-6">
+          {current.highlightsHeading}
+        </p>
+        <ul class="mt-3 flex flex-col gap-2">
+          {current.highlights.map((item) => (
+            <li class="text-muted flex gap-2 text-sm leading-5">
+              <span class="text-success" aria-hidden="true">
+                ✓
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+        {cta && (
+          <ButtonLink
+            href={cta.href}
+            class="mt-6"
+            {...bf(area, id, "cta", "chrome_denied")}
+          >
+            {cta.label} →
+          </ButtonLink>
+        )}
+      </article>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <h2
+          class="text-ink flex items-center gap-2 text-[26px] leading-8 font-medium"
+          {...bf(area, id, "previousHeading", "style_target")}
+        >
+          <Icon name="clock" class="text-muted size-5" />
+          {previousHeading}
+        </h2>
+        {previousNote && (
+          <p
+            class="text-muted text-xs leading-4"
+            {...bf(area, id, "previousNote", "copy")}
+          >
+            {previousNote}
+          </p>
+        )}
+      </div>
+      <ol class="relative flex flex-col gap-4 pl-6">
+        <span
+          class="bg-line absolute top-3 bottom-3 left-[7px] w-px"
+          aria-hidden="true"
+        />
+        {previous.map((season) => (
+          <li class="border-line bg-surface-card relative min-h-[299px] rounded-card border px-4 py-3">
+            <span
+              class="bg-brand-500 absolute top-8 -left-[21px] size-3 rounded-pill"
+              aria-hidden="true"
+            />
+            <div class="flex flex-wrap items-baseline gap-3">
+              <h3 class="text-ink text-xl leading-7 font-semibold">
+                {season.title}
+              </h3>
+              <p class="text-muted text-xs leading-4">{season.status}</p>
+            </div>
+            <p class="text-muted mt-1 text-sm leading-5">{season.period}</p>
+            <ul class="mt-2 flex flex-wrap gap-2">
+              {season.games.map((game) => (
+                <li
+                  class:list={[
+                    "rounded-pill px-3 py-1 text-xs leading-4 font-medium",
+                    gameTone(game),
+                  ]}
+                >
+                  {game}
+                </li>
+              ))}
+            </ul>
+            <dl class="mt-1 grid gap-2 text-center sm:grid-cols-3">
+              <div>
+                <dt class="text-brand-500 text-2xl leading-8 font-semibold">
+                  {season.stats.teams}
+                </dt>
+                <dd class="text-muted text-xs leading-4">
+                  {season.stats.teamsLabel}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-brand-500 text-2xl leading-8 font-semibold">
+                  {season.stats.events}
+                </dt>
+                <dd class="text-muted text-xs leading-4">
+                  {season.stats.eventsLabel}
+                </dd>
+              </div>
+              <div>
+                <dt class="text-warning text-2xl leading-8 font-semibold">
+                  {season.stats.awards}
+                </dt>
+                <dd class="text-muted text-xs leading-4">
+                  {season.stats.awardsLabel}
+                </dd>
+              </div>
+            </dl>
+            <p class="text-brand-500 mt-2 text-xs leading-4 font-medium">
+              {season.highlightsHeading}
+            </p>
+            <ul class="mt-2 flex flex-col gap-1">
+              {season.highlights.map((item) => (
+                <li class="text-muted flex gap-2 text-xs leading-4">
+                  <span class="text-success" aria-hidden="true">
+                    ✓
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            {season.cta && (
+              <LinkArrow href={season.cta.href} class="mt-2">
+                {season.cta.label}
+              </LinkArrow>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

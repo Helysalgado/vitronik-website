@@ -9,6 +9,10 @@ import type { SectionType } from "~/lib/bsi-fields"
 
 import type { SectionData } from "./registry"
 import SectionCards from "./SectionCards.astro"
+import SectionCatalog from "./SectionCatalog.astro"
+import SectionLibrary from "./SectionLibrary.astro"
+import SectionProfile from "./SectionProfile.astro"
+import SectionSeasons from "./SectionSeasons.astro"
 import SectionContact from "./SectionContact.astro"
 import SectionCta from "./SectionCta.astro"
 import SectionFaq from "./SectionFaq.astro"
@@ -45,6 +49,10 @@ const components = {
   points: SectionPoints,
   logos: SectionLogos,
   teams: SectionTeams,
+  catalog: SectionCatalog,
+  seasons: SectionSeasons,
+  library: SectionLibrary,
+  profile: SectionProfile,
 } satisfies Record<SectionType, unknown>
 
 const Component = components[section.type] as (

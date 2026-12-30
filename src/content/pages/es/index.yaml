@@ -1,27 +1,28 @@
 title: Vitronik, equipo de robótica Tecmilenio
 description: >-
-  Somos Vitronik, el equipo de robótica de Tecmilenio San Luis Potosí.
-  Aprendemos tecnología, ingeniería y valores mediante programas FIRST.
+  Somos la comunidad de robótica de Tecmilenio San Luis Potosí. Desde 2015
+  aprendemos y compartimos ciencia, tecnología e ingeniería mediante programas
+  FIRST.
 sections:
   - type: hero
     id: presentacion
     eyebrow: VITRONIK · TECMILENIO · PROGRAMAS FIRST
-    heading: >-
-      Robótica educativa en San Luis Potosí
+    heading: Robótica educativa en San Luis Potosí
     body: >-
-      Somos Vitronik, el equipo de robótica de Tecmilenio San Luis Potosí.
-      Aprendemos tecnología, ingeniería y valores mediante programas FIRST, con
-      trabajo en equipo e impacto social.
+      Somos la comunidad de robótica de Tecmilenio San Luis Potosí. Desde 2015
+      aprendemos y compartimos ciencia, tecnología e ingeniería mediante
+      programas FIRST y proyectos con nuestra comunidad.
     image:
       src: ../../../assets/images/vitronik-robotica-educativa.avif
       alt: >-
-        Estudiantes de robótica trabajando en un robot en el taller de Vitronik
+        Robot 6170 de Vitronik en la cancha de FIRST Robotics Competition, con
+        el público al fondo
     cta:
       label: Conocer los equipos
-      href: "#equipos"
+      href: /equipos
     secondaryCta:
       label: Explorar proyectos sociales
-      href: "#proyectos-sociales"
+      href: /proyectos
 
   - type: metrics
     id: trayectoria
@@ -29,8 +30,7 @@ sections:
       - value: "4"
         label: equipos
       - value: Desde 2015
-      - value: 50+
-        label: miembros
+        label: trayectoria
 
   - type: cards
     id: equipos
@@ -46,26 +46,39 @@ sections:
         body: >-
           Ingeniería y tecnología para construir soluciones en FIRST Robotics
           Competition.
+        meta: Preparatoria
       - badge: "FTC #24198"
         title: Ragnarok
         body: >-
           Diseño, programación y colaboración en FIRST Tech Challenge.
+        meta: Secundaria
       - badge: FLL Challenge
-        title: Vitronik Junior Challenge
+        title: FLL Challenge
         body: >-
           Retos de robótica, innovación y valores a través de FIRST LEGO League
           Challenge.
+        meta: Primaria
+        note: Activos hasta el cierre de 2026.
       - badge: FLL Explore
-        title: Vitronik Junior Explore
+        title: Mini Vitronik
         body: >-
           Una introducción a la robótica y la exploración con FIRST LEGO League
           Explore.
+        meta: Primaria
+        note: Activos hasta el cierre de 2026.
     cta:
       label: Explorar Equipos
       href: /equipos
     secondaryCta:
       label: Consultar reclutamiento en Contacto
-      href: /#contacto
+      href: /contacto
+    note: >-
+      Vitronik nació en otoño de 2015 con 12 estudiantes de Tecmilenio San Luis
+      Potosí y debutó en FIRST Robotics Competition en 2016. Desde entonces, ha
+      ampliado su participación en programas FIRST y proyectos con la comunidad.
+    noteCta:
+      label: Conoce nuestra trayectoria
+      href: /temporadas
 
   - type: cards
     id: proyectos-sociales
@@ -73,30 +86,31 @@ sections:
     eyebrow: Proyectos sociales
     heading: La robótica también transforma nuestra comunidad
     body: >-
-      Llevamos lo que aprendemos más allá de la competencia: talleres,
-      demostraciones, mentoría y pláticas para acercar a más personas a STEM.
+      Compartimos lo que aprendemos mediante experiencias de ciencia y
+      tecnología, iniciativas de equidad de género y acciones de cuidado
+      ambiental.
     items:
       - icon: blocks
-        title: Talleres de robótica educativa
+        title: Inspirando Inspiradores
         body: >-
-          En la Escuela Primaria Benito Juárez, acercamos la robótica al aula
-          con LEGO EV3.
+          Acercamos la ciencia y la tecnología a niños, jóvenes y educadores
+          mediante talleres, charlas y experiencias participativas.
       - icon: lightbulb
-        title: Demostraciones y pláticas STEM
+        title: En pro de la equidad de género
         body: >-
-          Compartimos la tecnología con la comunidad, como en la Feria de
-          Ciencias Tecmilenio.
+          Promovemos la participación de niñas y mujeres en STEAM y
+          desarrollamos acciones de información y apoyo en nuestra comunidad.
       - icon: users
-        title: Mentoría a equipos FIRST
+        title: STEP
         body: >-
-          Acompañamos el aprendizaje de equipos novatos, como en la Mentoría a
-          Equipo FLL Novato.
+          Impulsamos el cuidado del entorno mediante acciones de recolección,
+          reciclaje y proyectos ambientales.
     cta:
-      label: Conocer Proyectos
-      href: /#proyectos-sociales
+      label: Conoce todos nuestros proyectos
+      href: /proyectos
     secondaryCta:
       label: Solicitar colaboración en Contacto
-      href: /#contacto
+      href: /contacto
     footnote: >-
       Escuelas, universidades y organizaciones: conozcan nuestras iniciativas y
       conversemos sobre cómo colaborar.
@@ -111,7 +125,7 @@ sections:
       FIRST.
     cta:
       label: Explorar el archivo de Temporadas
-      href: /#temporadas
+      href: /temporadas
     points:
       - icon: calendar-days
         title: Competencias
@@ -146,7 +160,7 @@ sections:
         body: Una base para organizar propuestas de colaboración.
     cta:
       label: Explorar recursos en Comunidad
-      href: /#comunidad
+      href: /comunidad
     footnote: >-
       También: Proceso de Diseño Iterativo, Checklist Pre-Competencia y Manual
       de Comunicación y Redes Sociales.
@@ -197,21 +211,21 @@ sections:
           conocer los equipos y consultar reclutamiento.
         link:
           label: Consultar incorporación en Contacto
-          href: /#contacto
+          href: /contacto
       - question: ¿Cómo solicito una colaboración?
         answer: >-
           Escuelas, universidades, organizaciones y empresas pueden conocer
           Proyectos y plantear su propuesta en Contacto.
         link:
           label: Conocer los proyectos sociales
-          href: /#proyectos-sociales
+          href: /proyectos
       - question: ¿Dónde encuentro recursos para mi equipo?
         answer: >-
           En Comunidad hay manuales, guías y plantillas de ingeniería,
           administración y otras áreas del equipo.
         link:
           label: Explorar la biblioteca de Comunidad
-          href: /#comunidad
+          href: /comunidad
 
   - type: logos
     id: patrocinadores
@@ -237,8 +251,8 @@ sections:
       ¿Quieres conocer los equipos o colaborar con Vitronik? Estudiantes,
       familias, instituciones y empresas tienen un punto de encuentro en
       Contacto.
-    email: oficialvitronik6170@gmail.com
+    email: 6170vitronik@gmail.com
     location: Tecmilenio San Luis Potosí
     cta:
       label: Ir a Contacto
-      href: /#contacto
+      href: /contacto

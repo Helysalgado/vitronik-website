@@ -1,0 +1,60 @@
+# Perfil de FLL Challenge. Datos del documento de historia
+# (corte: 29 de diciembre de 2026). Sin nombre oficial, número, robot,
+# premios ni integrantes identificables: no hay registro público confirmado.
+title: FIRST LEGO League Challenge de Vitronik
+description: >-
+  Descubre FIRST LEGO League Challenge de Vitronik, su debut en Guadalajara
+  en 2025, mentorías juveniles y formación en programación, innovación e
+  ingeniería.
+sections:
+  - type: profile
+    id: perfil
+    crumb: "Equipos / FLL Challenge"
+    badge: FLL Challenge
+    heading: FLL Challenge
+    level: 9–16 años
+    image:
+      src: ../../../../assets/images/equipo-fll-challenge-vitronik-junior.avif
+      alt: Mesa de FIRST LEGO League Challenge con un robot LEGO sobre el tapete de misiones.
+    metrics:
+      - value: "Desde\n2025"
+        label: Inicio de FLL Challenge
+        icon: calendar-days
+      - value: "9"
+        label: Estudiantes en el debut
+        icon: users
+      - value: 100%
+        label: Mentoría juvenil
+        icon: award
+      - value: "1"
+        label: Regional documentado
+        icon: trophy
+    aboutHeading: Acerca del Equipo
+    aboutBody: >-
+      FIRST LEGO League Challenge es la etapa del ecosistema Vitronik que
+      combina construcción y programación de robots LEGO con investigación,
+      innovación y resolución de problemas. El primer equipo nació en 2025,
+      durante la temporada 2024-2025, y participó en el Regional de
+      Guadalajara con nueve estudiantes, acompañados por mentores jóvenes de
+      preparatoria. El nombre oficial y el número de inscripción del equipo
+      siguen pendientes de confirmar.
+    facts:
+      - label: Programa
+        value: FLL Challenge
+      - label: Edades
+        value: 9–16 años
+      - label: Ubicación
+        value: San Luis Potosí
+      - label: Primera temporada
+        value: 2024-2025
+      - label: Debut
+        value: SUBMERGED
+    seasonsHeading: Temporadas
+    seasons:
+      - year: 2024-2025
+        status: Completada
+        detail: >-
+          Se formó el primer equipo. Nueve estudiantes participaron en el
+          Regional de Guadalajara, con mentoría íntegramente a cargo de
+          jóvenes de preparatoria. No hay premios verificables en las fuentes
+          consultadas.

@@ -13,13 +13,21 @@ nombres como `bg-surface`, `text-ink` o `bg-brand-600`. Cambiar la marca es camb
 | `--color-brand-50` … `--color-brand-900`   | Color principal de la marca (botones, enlaces) |
 | `--color-surface`, `--color-surface-muted` | Fondos                                         |
 | `--color-surface-inverse`                  | Fondos oscuros (CTA de cierre)                 |
-| `--color-hero-scrim`                       | Velo sobre la fotografía del hero              |
+| `--color-hero-scrim`                       | Token histórico del velo del hero              |
+| `--color-banner-glow`                      | Centro del degradado radial de Proyectos       |
+| `--color-circuit`                          | Líneas decorativas del diseño de Contacto      |
+| `--shadow-card`                            | Sombra de tarjetas superpuestas y CTA          |
 | `--color-ink`, `--color-ink-inverse`       | Texto principal sobre fondo claro / oscuro     |
 | `--color-muted`                            | Texto secundario                               |
 | `--color-line`                             | Bordes                                         |
 | `--color-success`, `--color-danger`        | Mensajes de éxito y error                      |
 | `--font-sans`                              | Tipografía                                     |
 | `--radius-card`                            | Redondeo de tarjetas                           |
+
+Los degradados de Figma (tarjetas de programa, velos de portada y CTA) viven como
+utilidades en el mismo `global.css`: `card-gradient-frc`, `card-gradient-ftc`,
+`card-gradient-fll`, `card-gradient-surface`, `hero-scrim`, `banner-scrim` y
+`profile-scrim`. Los componentes solo aplican esas clases.
 
 La escala `brand` debe tener buen contraste: el texto sobre `brand-600` es blanco, y `brand-700`
 se usa como texto sobre fondo claro. Verifica el contraste (mínimo 4.5:1) al cambiar colores.
@@ -32,8 +40,9 @@ bloque `@theme` siga siendo la única fuente.
 ## Tipografía
 
 La fuente se instala como paquete y se sirve desde el propio dominio: no hay peticiones a
-Google Fonts (más rápido y sin compartir datos de visitantes). Por defecto es Inter Variable
-(`@fontsource-variable/inter`, importada en `src/layouts/BaseLayout.astro`).
+Google Fonts (más rápido y sin compartir datos de visitantes). Vitronik usa Exo 2 para
+títulos y Urbanist para el texto (`@fontsource-variable/exo-2` y
+`@fontsource-variable/urbanist`, importadas en `src/layouts/BaseLayout.astro`).
 
 Para cambiarla:
 

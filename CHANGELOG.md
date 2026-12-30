@@ -9,6 +9,21 @@ sitios que actualizan desde el template (ver
 
 ### Cambiado
 
+- El sitio adopta el tema nocturno del Design System de Figma, el copy
+  actualizado y las páginas de Proyectos, Temporadas, Comunidad, Contacto y el
+  perfil de Vitronik 6170.
+- Las fichas de Equipos llevan a la página de cada equipo: Vitronik 6170,
+  Ragnarok, Vitronik Junior Challenge y Vitronik Junior Explore.
+- El perfil de Ragnarok usa la misma estructura que el de Vitronik, con las
+  temporadas y premios documentados del equipo FTC 24198.
+- El perfil de FLL Explore usa la misma estructura que el de Vitronik, con la
+  historia documentada de Mini Vitronik y Robosonrisas.
+- El perfil de FLL Challenge usa la misma estructura que el de Vitronik, con
+  el debut documentado en Guadalajara en 2025. En Temporadas solo queda
+  2024-2025.
+- Contacto muestra el formulario del diseño aunque no haya proveedor de envío:
+  al mandarlo se abre el correo del visitante.
+
 - Dependencias al día (Prettier para Astro 1.x, `sharp`, `jsdom`, `globals`, acciones de
   GitHub). TypeScript se queda en la 6 (ver
   [Actualizar dependencias](docs/guias/actualizar-dependencias.md)).

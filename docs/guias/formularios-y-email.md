@@ -1,9 +1,9 @@
 # Formularios y email
 
 El formulario de contacto y la newsletter son opcionales. Sin configurar nada, el sitio compila
-y la sección `contact` muestra un enlace para escribir por correo al email de
-`src/content/site/es.yaml`. Los servicios recomendados y sus enlaces están en
-[Servicios recomendados](servicios-recomendados.md).
+y la sección `contact` muestra el formulario del diseño; al enviarlo se abre el correo del
+visitante hacia el email de `src/content/site/es.yaml`. Los servicios recomendados y sus
+enlaces están en [Servicios recomendados](servicios-recomendados.md).
 
 ## Elegir proveedor
 
@@ -11,7 +11,7 @@ y la sección `contact` muestra un enlace para escribir por correo al email de
 
 | Valor       | Cómo funciona                                                                   | Necesita servidor    | Cuándo usarlo                            |
 | ----------- | ------------------------------------------------------------------------------- | -------------------- | ---------------------------------------- |
-| `none`      | Enlace `mailto:` al correo del sitio                                            | No                   | Sitio recién publicado o muy sencillo    |
+| `none`      | El formulario abre el correo del visitante (`mailto:`)                          | No                   | Sitio recién publicado o muy sencillo    |
 | `web3forms` | El navegador envía a Web3Forms, que reenvía a tu correo                         | No                   | La opción más simple con formulario      |
 | `sendgrid`  | El sitio recibe el envío en `/api/forms/contact` y manda el correo con SendGrid | Sí (Vercel Function) | Control total del correo y del remitente |
 

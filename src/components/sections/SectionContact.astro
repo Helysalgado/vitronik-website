@@ -1,7 +1,9 @@
 ---
 import FormEnhancer from "~/components/forms/FormEnhancer.astro"
 import PrivacyNotice from "~/components/forms/PrivacyNotice.astro"
+import CircuitDecor from "~/components/ui/CircuitDecor.astro"
 import Heading from "~/components/ui/Heading.astro"
+import Icon from "~/components/ui/Icon.astro"
 import { t } from "~/i18n/ui"
 import { bf } from "~/lib/bf"
 import { formsProvider, web3formsAccessKey } from "~/lib/forms"
@@ -13,144 +15,259 @@ import type { SectionProps } from "./registry"
 
 type Props = SectionProps<"contact">
 
-const { id, area, isFirst, heading, body, locale } = Astro.props
+const {
+  id,
+  area,
+  isFirst,
+  heading,
+  body,
+  addressLabel,
+  emailLabel,
+  socialLabel,
+  locale,
+} = Astro.props
 const chrome = await getSiteChrome(locale)
 const origin = Astro.site ?? new URL("http://localhost:4321")
 
-const hasForm = formsProvider !== "none"
-const action =
-  formsProvider === "web3forms" ? WEB3FORMS_ENDPOINT : CONTACT_ENDPOINT
-// Sin JavaScript el proveedor redirige a la página de agradecimiento.
+const hostedForm = formsProvider !== "none"
+const action = hostedForm
+  ? formsProvider === "web3forms"
+    ? WEB3FORMS_ENDPOINT
+    : CONTACT_ENDPOINT
+  : `mailto:${chrome.contact.email}`
 const redirectTo =
   formsProvider === "web3forms"
     ? absoluteUrl(chrome.thankYouHref, origin)
     : chrome.thankYouHref
 
 const inputClass =
-  "border-line bg-surface text-ink mt-2 block w-full rounded-lg border px-4 py-3 focus:border-brand-600"
+  "border-line bg-surface-card text-ink placeholder:text-ink block h-[50px] w-full rounded-field border px-4 text-base leading-6 focus:border-brand-500"
+
+function socialIcon(label: string): string | undefined {
+  const name = label.toLowerCase()
+  if (name.includes("facebook")) return "facebook"
+  if (name.includes("instagram")) return "instagram"
+  if (name.includes("youtube")) return "youtube"
+  if (name.includes("github")) return "github"
+  return undefined
+}
 ---
 
-<section
-  id={id}
-  class="bg-surface-muted py-16 md:py-24"
-  {...bf(area, id, "shell", "container")}
->
-  <div class="container-page grid gap-12 lg:grid-cols-2">
-    <div>
-      <Heading
-        isFirst={isFirst}
-        class="text-ink text-3xl font-bold tracking-tight sm:text-4xl"
-        {...bf(area, id, "heading", "style_target")}
-      >
-        {heading}
-      </Heading>
-      {body && (
-        <p class="text-muted mt-4 text-lg" {...bf(area, id, "body", "copy")}>
-          {body}
-        </p>
-      )}
-      <p class="text-muted mt-6">
-        {`${t(locale, "form.fallback")} `}
-        <a
-          href={`mailto:${chrome.contact.email}`}
-          class="text-brand-700 font-semibold underline underline-offset-2"
+<section id={id} class="relative py-12" {...bf(area, id, "shell", "container")}>
+  <div class="container-page">
+    {isFirst && (
+      <div class="relative mb-12 text-center">
+        <CircuitDecor
+          variant="contact"
+          class="absolute top-0 right-0 hidden h-12 w-[397px] md:block"
+        />
+        <Heading
+          isFirst={isFirst}
+          class="text-ink text-[36px] leading-10 font-medium"
+          {...bf(area, id, "heading", "style_target")}
         >
-          {chrome.contact.email}
-        </a>
-      </p>
-    </div>
+          {heading}
+        </Heading>
+        <span
+          class="bg-brand-500 mx-auto mt-4 block h-1 w-20"
+          aria-hidden="true"
+        />
+        {body && (
+          <p
+            class="text-muted mx-auto mt-6 max-w-[672px] text-base leading-6"
+            {...bf(area, id, "body", "copy")}
+          >
+            {body}
+          </p>
+        )}
+      </div>
+    )}
 
-    {hasForm && (
+    <div class="grid items-start gap-8 md:grid-cols-[269px_minmax(0,1fr)]">
+      <div class="flex flex-col gap-6">
+        {chrome.contact.address && addressLabel && (
+          <div class="border-line bg-surface-card rounded-card border p-6">
+            <div class="flex gap-4">
+              <span class="bg-brand-50 text-brand-500 flex size-12 shrink-0 items-center justify-center rounded-control">
+                <Icon name="map-pin" class="size-6" />
+              </span>
+              <div>
+                <p
+                  class="text-ink text-lg leading-6"
+                  {...bf(area, id, "addressLabel", "copy")}
+                >
+                  {addressLabel}
+                </p>
+                <p class="text-muted mt-2 text-sm leading-5 whitespace-pre-line">
+                  {chrome.contact.address}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+        <div class="border-line bg-surface-card rounded-card border p-6">
+          <div class="flex gap-4">
+            <span class="bg-brand-50 text-brand-500 flex size-12 shrink-0 items-center justify-center rounded-control">
+              <Icon name="mail" class="size-6" />
+            </span>
+            <div>
+              <p
+                class="text-ink text-lg leading-6"
+                {...(emailLabel ? bf(area, id, "emailLabel", "copy") : {})}
+              >
+                {emailLabel}
+              </p>
+              <a
+                href={`mailto:${chrome.contact.email}`}
+                class="text-brand-500 mt-2 block text-sm leading-5 break-all"
+              >
+                {chrome.contact.email}
+              </a>
+            </div>
+          </div>
+        </div>
+        {socialLabel && (
+          <div class="border-line bg-surface-card rounded-card border p-6">
+            <p
+              class="text-ink text-lg leading-6"
+              {...bf(area, id, "socialLabel", "copy")}
+            >
+              {socialLabel}
+            </p>
+            <ul class="mt-4 flex flex-wrap gap-3">
+              {chrome.social.map((item) => {
+                const icon = socialIcon(item.label)
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      class="border-line text-ink hover:text-brand-500 flex size-10 items-center justify-center rounded-control border"
+                      rel="noopener me"
+                      target="_blank"
+                    >
+                      {icon ? <Icon name={icon} class="size-[18px]" /> : null}
+                      <span class={icon ? "sr-only" : undefined}>
+                        {item.label}
+                      </span>
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+        )}
+      </div>
+
       <form
         action={action}
-        method="post"
-        class="border-line bg-surface rounded-card space-y-5 border p-6 sm:p-8"
-        data-enhanced-form
-        data-msg-submitting={t(locale, "form.submitting")}
-        data-msg-success={t(locale, "form.success")}
-        data-msg-error={t(locale, "form.error")}
+        method={hostedForm ? "post" : "get"}
+        enctype={hostedForm ? undefined : "text/plain"}
+        class="grid gap-6 sm:grid-cols-2"
+        data-enhanced-form={hostedForm ? true : undefined}
+        data-msg-submitting={
+          hostedForm ? t(locale, "form.submitting") : undefined
+        }
+        data-msg-success={hostedForm ? t(locale, "form.success") : undefined}
+        data-msg-error={hostedForm ? t(locale, "form.error") : undefined}
       >
-        {formsProvider === "web3forms" && (
+        {hostedForm && formsProvider === "web3forms" && (
           <>
             <input type="hidden" name="access_key" value={web3formsAccessKey} />
-            <input
-              type="hidden"
-              name="subject"
-              value={t(locale, "form.subject")}
-            />
             <input type="hidden" name="from_name" value={chrome.tagline} />
           </>
         )}
-        <input type="hidden" name="redirect" value={redirectTo} />
-        <input
-          type="checkbox"
-          name="botcheck"
-          class="hidden"
-          tabindex="-1"
-          autocomplete="off"
-          aria-hidden="true"
-        />
+        {hostedForm && (
+          <input type="hidden" name="redirect" value={redirectTo} />
+        )}
+        {hostedForm && (
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="hidden"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+        )}
 
-        <label class="text-ink block text-sm font-medium">
-          {t(locale, "form.name")}
+        <label class="block">
+          <span class="sr-only">{t(locale, "form.name")}</span>
           <input
             name="name"
             type="text"
             required
             maxlength="120"
             autocomplete="name"
+            placeholder={`${t(locale, "form.name")}*`}
             class={inputClass}
           />
         </label>
-        <label class="text-ink block text-sm font-medium">
-          {t(locale, "form.email")}
+        <label class="block">
+          <span class="sr-only">{t(locale, "form.email")}</span>
           <input
             name="email"
             type="email"
             required
             maxlength="254"
             autocomplete="email"
+            placeholder={`${t(locale, "form.email")}*`}
             class={inputClass}
           />
         </label>
-        <label class="text-ink block text-sm font-medium">
-          {t(locale, "form.phone")}
+        <label class="block">
+          <span class="sr-only">{t(locale, "form.subjectLabel")}</span>
+          <input
+            name="subject"
+            type="text"
+            required
+            maxlength="160"
+            placeholder={`${t(locale, "form.subjectLabel")}*`}
+            class={inputClass}
+          />
+        </label>
+        <label class="block">
+          <span class="sr-only">{t(locale, "form.phone")}</span>
           <input
             name="phone"
             type="tel"
             maxlength="40"
             autocomplete="tel"
+            placeholder={t(locale, "form.phone")}
             class={inputClass}
           />
         </label>
-        <label class="text-ink block text-sm font-medium">
-          {t(locale, "form.message")}
+        <label class="block sm:col-span-2">
+          <span class="sr-only">{t(locale, "form.message")}</span>
           <textarea
             name="message"
             required
-            rows="5"
+            rows="8"
             maxlength="5000"
-            class={inputClass}
+            placeholder={`${t(locale, "form.message")}*`}
+            class="border-line bg-surface-card text-ink placeholder:text-ink block min-h-[220px] w-full rounded-field border px-4 py-3 text-base leading-6 focus:border-brand-500"
           />
         </label>
 
-        <PrivacyNotice chrome={chrome} locale={locale} />
-
-        <button
-          type="submit"
-          class="bg-brand-600 hover:bg-brand-700 w-full rounded-full px-6 py-3 text-sm font-semibold text-white disabled:opacity-60"
-        >
-          {t(locale, "form.submit")}
-        </button>
-        <p
-          data-form-status
-          role="status"
-          aria-live="polite"
-          class="data-[state=error]:text-danger data-[state=success]:text-success text-sm"
-        />
+        <div class="sm:col-span-2">
+          <button
+            type="submit"
+            class="bg-brand-600 hover:bg-brand-400 h-12 min-w-[220px] rounded-control px-6 text-base leading-6 font-medium text-white disabled:opacity-60"
+          >
+            {t(locale, "form.submit")}
+          </button>
+          <PrivacyNotice chrome={chrome} locale={locale} class="mt-3" />
+          {hostedForm && (
+            <p
+              data-form-status
+              role="status"
+              aria-live="polite"
+              class="data-[state=error]:text-danger data-[state=success]:text-success mt-3 text-sm"
+            />
+          )}
+        </div>
       </form>
-    )}
+    </div>
   </div>
 </section>
 
-{hasForm && <FormEnhancer />}
+{hostedForm && <FormEnhancer />}

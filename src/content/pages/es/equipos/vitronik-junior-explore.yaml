@@ -1,0 +1,102 @@
+# Perfil de FLL Explore / Mini Vitronik. Datos del documento de historia
+# (corte: 29 de diciembre de 2026). Sin organigrama, robots ni datos personales
+# de menores: no hay registro público autorizado.
+title: Mini Vitronik, FIRST LEGO League Explore
+description: >-
+  Conoce Mini Vitronik, programa de FIRST LEGO League Explore en San Luis
+  Potosí, su historia desde Robosonrisas, mentorías, becas y reconocimientos.
+sections:
+  - type: profile
+    id: perfil
+    crumb: "Equipos / Mini Vitronik"
+    badge: FLL Explore
+    heading: Mini Vitronik
+    level: Primaria
+    image:
+      src: ../../../../assets/images/equipo-fll-explore-vitronik-junior.avif
+      alt: Construcciones LEGO de FIRST LEGO League Explore sobre una mesa azul, con piezas y etiquetas del equipo.
+    metrics:
+      - value: "Desde\n2018-2019"
+        label: Inicio documentado
+        icon: calendar-days
+      - value: "5"
+        label: Reconocimientos históricos
+        icon: trophy
+      - value: "3"
+        label: Show Me Poster
+        icon: award
+      - value: 6–10
+        label: Edades del programa
+        icon: users
+    aboutHeading: Acerca del Equipo
+    aboutBody: >-
+      Mini Vitronik es la etapa de FIRST LEGO League Explore del ecosistema
+      Vitronik en San Luis Potosí. Acerca a niñas y niños a la ingeniería, la
+      programación y la creatividad con experiencias prácticas de LEGO. La
+      historia local documentada comienza en 2018-2019 con Robosonrisas, una
+      iniciativa de Ciencia con Propósito de Vida. El nombre Mini Vitronik se
+      usa en la etapa reciente; no se asume que ambos nombres correspondan a
+      una misma inscripción oficial.
+    facts:
+      - label: Programa
+        value: FLL Explore
+      - label: Nivel
+        value: Primaria
+      - label: Institución
+        value: Tecmilenio SLP
+      - label: Antecedente
+        value: Robosonrisas
+      - label: Edades
+        value: 6–10 años
+    seasonsHeading: Temporadas
+    seasons:
+      - year: 2026-2027
+        status: En curso
+        detail: >-
+          FIRST lanzó BIOGLOW. Al 29 de diciembre de 2026 no hay confirmación
+          de registro, equipo o festival local.
+      - year: 2025-2026
+        status: Completada
+        detail: >-
+          Se formó un equipo de Explore que recibió cinco meses de mentorías.
+          No hay evidencia suficiente de festival o reconocimientos.
+      - year: 2024-2025
+        status: Completada
+        detail: >-
+          Mini Vitronik participó en el regional de FLL Explore y obtuvo el
+          reconocimiento Show Me Poster.
+        award: Show Me Poster
+      - year: 2023-2024
+        status: Completada
+        detail: >-
+          Mini Vitronik participó en el Regional de Toluca y obtuvo el
+          reconocimiento Show Me Poster.
+        award: Show Me Poster
+      - year: 2022-2023
+        status: Completada
+        detail: >-
+          El programa incorporó un segundo equipo y obtuvo el reconocimiento
+          Show Me Poster.
+        award: Show Me Poster
+      - year: 2021-2022
+        status: Completada
+        detail: >-
+          Temporada pendiente de reconstrucción histórica: no hay evidencia
+          suficiente de equipos, actividades o festival.
+      - year: 2020-2021
+        status: Completada
+        detail: >-
+          El programa se adaptó con mentorías híbridas. El 83% de los
+          integrantes documentados provenían de zonas rurales.
+      - year: 2019-2020
+        status: Completada
+        detail: >-
+          Hay continuidad referida de FLL Jr. No hay evento o resultados
+          verificados de este ciclo.
+      - year: 2018-2019
+        status: Completada
+        detail: >-
+          Robosonrisas participó en dos festivales de FLL Jr. en Ciudad de
+          México, con los reconocimientos Estrellas Ascendentes y Team Spirit
+          Award.
+        award: Estrellas Ascendentes y Team Spirit Award

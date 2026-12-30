@@ -5,21 +5,46 @@ import type { SectionProps } from "./registry"
 
 type Props = SectionProps<"metrics">
 
-const { id, area, variant, items } = Astro.props
+const { id, area, variant, items, overlap } = Astro.props
 const cards = variant === "cards"
+const columns =
+  items.length >= 4
+    ? "sm:grid-cols-2 md:grid-cols-4"
+    : items.length === 2
+      ? "sm:grid-cols-2"
+      : "sm:grid-cols-3"
+const valueTone = (tone?: string) => {
+  if (tone === "success") return "text-success"
+  if (tone === "warning") return "text-warning"
+  return "text-brand-500"
+}
 ---
 
 <section
   id={id}
-  class:list={[cards ? "pt-12" : "border-line bg-surface-muted border-y"]}
+  class:list={[
+    cards ? (overlap ? "relative z-10 -mt-8" : "pt-12") : "bg-surface-muted",
+  ]}
   {...bf(area, id, "shell", "container")}
 >
   <div class="container-page">
     {cards ? (
-      <ul class="grid gap-6 sm:grid-cols-3">
+      <ul class:list={["grid gap-6", columns]}>
         {items.map((item) => (
-          <li class="border-line flex flex-col items-center justify-center gap-1 rounded-card border p-6 text-center">
-            <p class="text-brand-600 text-[32px] leading-10 font-bold whitespace-nowrap sm:text-[22px] sm:leading-7 lg:text-[32px] lg:leading-10">
+          <li
+            class:list={[
+              "border-line bg-surface-card flex flex-col justify-center gap-1 rounded-card border",
+              overlap
+                ? "shadow-card min-h-[110px] items-start px-5 py-4 text-left"
+                : "min-h-[148px] items-center px-6 py-6 text-center",
+            ]}
+          >
+            <p
+              class:list={[
+                "text-[32px] leading-10 font-semibold whitespace-nowrap",
+                valueTone(item.tone),
+              ]}
+            >
               {item.value}
             </p>
             {item.label && (
@@ -32,11 +57,11 @@ const cards = variant === "cards"
         ))}
       </ul>
     ) : (
-      <ul class="grid gap-6 py-6 sm:grid-cols-3">
+      <ul class:list={["grid gap-6 py-6", columns]}>
         {items.map((item) => (
           <li class="flex flex-col gap-1">
             <div class="flex items-baseline gap-3">
-              <p class="text-brand-600 text-[32px] leading-10 font-bold tracking-tight">
+              <p class="text-brand-500 text-[32px] leading-10 font-semibold tracking-tight">
                 {item.value}
               </p>
               {item.label && (

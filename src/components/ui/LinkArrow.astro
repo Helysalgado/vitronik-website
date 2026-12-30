@@ -16,7 +16,7 @@ const isExternal = /^https?:\/\//.test(href)
   href={href}
   class:list={[
     "inline-flex items-center gap-2 text-sm leading-5 font-medium",
-    tone === "inverse" ? "text-white" : "text-brand-600",
+    tone === "inverse" ? "text-white" : "text-brand-500",
     className,
   ]}
   {...(isExternal ? { rel: "noopener", target: "_blank" } : {})}

@@ -18,16 +18,19 @@ const otherLanguages = alternates.filter((alt) => alt.locale !== locale)
 const hasNav = chrome.nav.length > 0
 ---
 
-<header class="border-line bg-surface sticky top-0 z-40 border-b">
-  <div class="container-page flex h-16 items-center justify-between gap-8">
+<header class="border-line bg-surface-muted/90 sticky top-0 z-40 border-b backdrop-blur-[16px]">
+  <div class="container-page flex h-[65px] items-center">
     <Mark href={homeHref} />
 
     {hasNav && (
-      <nav aria-label={t(locale, "a11y.mainNav")} class="hidden md:block">
+      <nav
+        aria-label={t(locale, "a11y.mainNav")}
+        class="ml-8 hidden md:ml-[61px] md:block"
+      >
         <ul class="flex items-center gap-3 text-sm leading-5 font-medium lg:gap-8 lg:text-base lg:leading-6">
           {chrome.nav.map((item) => (
             <li>
-              <a href={item.href} class="text-ink hover:text-brand-700">
+              <a href={item.href} class="text-ink hover:text-brand-500">
                 {item.label}
               </a>
             </li>
@@ -36,7 +39,7 @@ const hasNav = chrome.nav.length > 0
       </nav>
     )}
 
-    <div class="flex items-center gap-3">
+    <div class="ml-auto flex items-center gap-3">
       {otherLanguages.length > 0 && (
         <ul
           class="flex items-center gap-2 text-sm font-medium"
@@ -60,7 +63,7 @@ const hasNav = chrome.nav.length > 0
       {chrome.headerCta && (
         <a
           href={chrome.headerCta.href}
-          class="bg-brand-600 hover:bg-brand-700 hidden rounded-full px-4 py-2 text-sm font-semibold text-white sm:inline-block"
+          class="bg-brand-600 hover:bg-brand-400 hidden rounded-control px-4 py-2 text-sm font-semibold text-white sm:inline-block"
         >
           {chrome.headerCta.label}
         </a>
@@ -76,7 +79,7 @@ const hasNav = chrome.nav.length > 0
           </summary>
           <nav
             aria-label={t(locale, "a11y.mainNav")}
-            class="border-line bg-surface absolute right-0 mt-2 w-56 rounded-xl border p-3 shadow-lg"
+            class="border-line bg-surface-card absolute right-0 mt-2 w-56 rounded-xl border p-3"
           >
             <ul class="flex flex-col gap-1 text-sm">
               {chrome.nav.map((item) => (

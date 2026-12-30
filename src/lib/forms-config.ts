@@ -27,7 +27,7 @@ export function isValidWeb3FormsAccessKey(value: unknown): value is string {
 
 /**
  * Decide qué proveedor usar. Una configuración incompleta nunca rompe el
- * build: cae a "none" y el sitio muestra el correo de contacto (mailto).
+ * build: cae a "none" y el formulario abre el correo de contacto (mailto).
  */
 export function resolveFormsProvider(
   requested: string | undefined,

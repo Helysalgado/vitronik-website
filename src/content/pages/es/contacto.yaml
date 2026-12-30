@@ -1,0 +1,14 @@
+title: Contáctanos
+description: >-
+  ¿Tienes preguntas sobre nuestros equipos, proyectos o quieres colaborar con
+  nosotros? Envíanos un mensaje y te responderemos pronto.
+sections:
+  - type: contact
+    id: formulario
+    heading: Contáctanos
+    body: >-
+      ¿Tienes preguntas sobre nuestros equipos, proyectos o quieres colaborar
+      con nosotros? Envíanos un mensaje y te responderemos pronto.
+    addressLabel: Dirección
+    emailLabel: E-mail
+    socialLabel: Encuéntranos en

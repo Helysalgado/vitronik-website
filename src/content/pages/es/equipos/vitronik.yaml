@@ -1,0 +1,129 @@
+title: Vitronik 6170, equipo de preparatoria
+description: >-
+  Equipo principal del ecosistema de Vitronik en la categoría FRC, fundado en
+  2015 por estudiantes de Tecmilenio San Luis Potosí.
+sections:
+  - type: profile
+    id: perfil
+    crumb: "Equipos / Vitronik #6170"
+    badge: FRC
+    heading: "Vitronik #6170"
+    level: Preparatoria
+    image:
+      src: ../../../../assets/images/equipo-vitronik-portada.avif
+      alt: Robot 6170 de Vitronik en la cancha, rodeado de pelotas amarillas.
+    metrics:
+      - value: "25"
+        label: Miembros Activos
+        icon: users
+      - value: "Desde\n2015"
+        label: Año de Fundación
+        icon: calendar-days
+      - value: 15+
+        label: Premios Totales
+        icon: trophy
+      - value: "10"
+        label: Temporadas
+        icon: award
+    aboutHeading: Acerca del Equipo
+    aboutBody: >-
+      Equipo principal de el ecositema de vitronik en la categoria de FRC,
+      fundado en 2015  por 12 estudiantes de Tecmilenio San Luis Potosí. Nos
+      enfocamos en la innovación, vision  tecnologica y formación integral de
+      jóvenes ingenieros.
+    facts:
+      - label: Categoría
+        value: FRC
+      - label: Nivel
+        value: Preparatoria
+      - label: Institución
+        value: Tecmilenio SLP
+    orgHeading: Organigrama de mentores
+    orgEyebrow: FIRST Robotics Competition
+    coaches:
+      - name: Héctor
+        role: Head Coach
+      - name: Paola
+        role: Head Coach
+    groups:
+      - area: Ingeniería
+        name: Mecánica
+        people: [Ángel, Erick, Rodrigo, André, Castro]
+      - area: Ingeniería
+        name: Programación
+        people: [Cuau, Sebas, André]
+      - area: Ingeniería
+        name: Eléctrica
+        people: [Josué, Rodrigo]
+      - area: Administración
+        name: Proyectos
+        people: [Mariana, Norma, Castro]
+      - area: Administración
+        name: Imagen
+        people: [Imagen]
+      - area: Administración
+        name: Finanzas
+        people: [Imagen]
+    robotsHeading: Robots
+    robots:
+      - name: Pebbles 2026
+        season: 2025-2026
+        systems: 3 sistemas
+        body: >-
+          Robot para el juego Rebuilt. Sistema de recoleccion extensible y
+          lanzamiento de pelotas.
+        tags:
+          - Intake extensible
+          - Limelight
+          - Swerve
+      - name: Destiny 2025
+        season: 2024-2025
+        systems: 3 sistemas
+        body: >-
+          Robot para Reefscape. brazo robotico y elevador diseñado para colocar
+          en diferentes niveles del arrecife.
+        tags:
+          - Brazo robotico
+          - Autonomo
+          - Swerve
+    seasonsHeading: Temporadas
+    seasons:
+      - year: "2026"
+        status: Activa
+        detail: 1 competencia
+        award: 1 premio
+      - year: "2025"
+        detail: 2 competencias
+        award: 1 premio
+  - type: logos
+    id: patrocinadores
+    heading: Patrocinadores
+    layout: grid
+    items:
+      - src: ../../../../assets/images/logo-bosch.png
+        alt: Logotipo de Bosch
+      - src: ../../../../assets/images/logo-magna.png
+        alt: Logotipo de Magna
+      - src: ../../../../assets/images/logo-smip.png
+        alt: Logotipo de SMIP
+      - src: ../../../../assets/images/logo-tecmilenio.png
+        alt: Logotipo de Tecmilenio
+
+  - type: cards
+    id: publicaciones
+    layout: posts
+    heading: Publicaciones del Equipo
+    cta:
+      label: Ver todas →
+      href: /#blog
+    items:
+      - badge: Publicado
+        title: Competencia Regional 2026
+        body: Resumen de nuestra participación en la regional
+        meta: Vitronik
+        author: María González · 10 Abr 2026
+      - badge: Publicado
+        title: Workshop de Java
+        body: Capacitación interna del equipo
+        meta: Vitronik
+        author: Carlos Ruiz · 5 Abr 2026

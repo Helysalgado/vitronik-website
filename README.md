@@ -33,8 +33,9 @@ y `check:placeholders` exige sustituirlos después del bootstrap. Detalle en la
   reales y `noindex` automático en los previews.
 - **Rápido por diseño.** HTML estático, cero JavaScript por defecto, imágenes optimizadas y
   fuentes servidas desde el propio dominio.
-- **Formularios opcionales.** Web3Forms, SendGrid o un simple enlace `mailto:`, más newsletter
-  con MailerLite. Sin configurar nada, el sitio compila y funciona.
+- **Formularios opcionales.** Web3Forms, SendGrid o el mismo formulario abriendo el correo
+  del visitante (`mailto:`), más newsletter con MailerLite. Sin configurar nada, el sitio
+  compila y funciona.
 - **Medición opcional.** Google Tag Manager, Google Analytics 4 y Search Console con una
   variable de entorno cada uno.
 - **Listo para Binflow.** Marcadores BSI e inventario de superficies incluidos (ver abajo).
